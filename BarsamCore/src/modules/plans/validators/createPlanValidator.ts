@@ -1,0 +1,105 @@
+import { body, ValidationChain } from 'express-validator'
+import { PLAN_CATEGORIES, PLAN_ACCEPTANCE_STATUSES } from '../plan.model'
+
+export const createPlanValidator: ValidationChain[] = [
+	body('title').trim().notEmpty().withMessage('Title is required.'),
+
+	body('slug')
+		.trim()
+		.notEmpty()
+		.withMessage('Slug is required.')
+		.matches(/^[a-z0-9-]+$/)
+		.withMessage(
+			'Slug must contain only lowercase alphanumeric characters and hyphens.',
+		),
+
+	body('subtitle').trim().notEmpty().withMessage('Subtitle is required.'),
+
+	body('category')
+		.trim()
+		.notEmpty()
+		.withMessage('Category is required.')
+		.isIn(PLAN_CATEGORIES)
+		.withMessage(`Category must be one of: ${PLAN_CATEGORIES.join(', ')}.`),
+
+	body('maxAmountTomans')
+		.notEmpty()
+		.withMessage('Max amount in Tomans is required.')
+		.isNumeric()
+		.withMessage('Max amount in Tomans must be a valid number.')
+		.custom((val) => Number(val) >= 0)
+		.withMessage('Max amount in Tomans cannot be negative.'),
+
+	body('maxAmountText')
+		.trim()
+		.notEmpty()
+		.withMessage('Max amount text is required.'),
+
+	body('minRepaymentMonths')
+		.notEmpty()
+		.withMessage('Min repayment months is required.')
+		.isInt({ min: 1 })
+		.withMessage('Min repayment months must be an integer greater than 0.'),
+
+	body('maxRepaymentMonths')
+		.notEmpty()
+		.withMessage('Max repayment months is required.')
+		.isInt({ min: 1 })
+		.withMessage('Max repayment months must be an integer greater than 0.'),
+
+	body('repaymentText')
+		.trim()
+		.notEmpty()
+		.withMessage('Repayment text is required.'),
+
+	body('acceptanceStatus')
+		.optional()
+		.trim()
+		.isIn(PLAN_ACCEPTANCE_STATUSES)
+		.withMessage(
+			`Acceptance status must be one of: ${PLAN_ACCEPTANCE_STATUSES.join(', ')}.`,
+		),
+
+	body('acceptanceStatusText')
+		.trim()
+		.notEmpty()
+		.withMessage('Acceptance status text is required.'),
+
+	body('description')
+		.optional({ nullable: true })
+		.isString()
+		.withMessage('Description must be a string.'),
+
+	body('requiredDocuments')
+		.optional()
+		.isArray()
+		.withMessage('Required documents must be an array of strings.'),
+
+	body('requiredDocuments.*')
+		.optional()
+		.trim()
+		.isString()
+		.withMessage('Each document item must be a string.'),
+
+	body('coverImage')
+		.optional({ nullable: true })
+		.trim()
+		.isString()
+		.withMessage('Cover image must be a valid string URL or path.'),
+
+	body('icon')
+		.optional({ nullable: true })
+		.trim()
+		.isString()
+		.withMessage('Icon must be a valid string URL or path.'),
+
+	body('priority')
+		.optional()
+		.isInt()
+		.withMessage('Priority must be an integer.'),
+
+	body('isActive')
+		.optional()
+		.isBoolean()
+		.withMessage('isActive must be a boolean value.'),
+]

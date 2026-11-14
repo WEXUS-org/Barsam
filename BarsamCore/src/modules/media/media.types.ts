@@ -29,6 +29,8 @@ export const ALLOWED_MEDIA_FOLDERS = [
 	'documents',
 	'articles',
 	'announcements',
+	'plans',
+	'banners',
 ] as const
 
 export type MediaFolder = (typeof ALLOWED_MEDIA_FOLDERS)[number]

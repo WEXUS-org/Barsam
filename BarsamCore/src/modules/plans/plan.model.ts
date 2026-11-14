@@ -1,0 +1,140 @@
+import { Schema, model, Document, Model } from 'mongoose'
+
+export type PlanCategory =
+	'VEHICLE_LEASING' | 'WORKING_CAPITAL' | 'COMMERCIAL_VEHICLE' | 'OTHER'
+
+export type PlanAcceptanceStatus = 'ACCEPTING' | 'PAUSED' | 'COMPLETED'
+
+export const PLAN_CATEGORIES: PlanCategory[] = [
+	'VEHICLE_LEASING',
+	'WORKING_CAPITAL',
+	'COMMERCIAL_VEHICLE',
+	'OTHER',
+]
+
+export const PLAN_ACCEPTANCE_STATUSES: PlanAcceptanceStatus[] = [
+	'ACCEPTING',
+	'PAUSED',
+	'COMPLETED',
+]
+
+export interface IPlan extends Document {
+	title: string
+	slug: string
+	subtitle: string
+	category: PlanCategory
+	maxAmountTomans: number
+	maxAmountText: string
+	minRepaymentMonths: number
+	maxRepaymentMonths: number
+	repaymentText: string
+	acceptanceStatus: PlanAcceptanceStatus
+	acceptanceStatusText: string
+	description?: string | null
+	requiredDocuments: string[]
+	coverImage?: string | null
+	icon?: string | null
+	priority: number
+	isActive: boolean
+	createdAt: Date
+	updatedAt: Date
+}
+
+const PlanSchema = new Schema<IPlan>(
+	{
+		title: {
+			type: String,
+			required: true,
+			trim: true,
+		},
+		slug: {
+			type: String,
+			required: true,
+			unique: true,
+			lowercase: true,
+			trim: true,
+		},
+		subtitle: {
+			type: String,
+			required: true,
+			trim: true,
+		},
+		category: {
+			type: String,
+			enum: PLAN_CATEGORIES,
+			required: true,
+			index: true,
+		},
+		maxAmountTomans: {
+			type: Number,
+			required: true,
+			min: 0,
+		},
+		maxAmountText: {
+			type: String,
+			required: true,
+			trim: true,
+		},
+		minRepaymentMonths: {
+			type: Number,
+			required: true,
+			min: 1,
+		},
+		maxRepaymentMonths: {
+			type: Number,
+			required: true,
+			min: 1,
+		},
+		repaymentText: {
+			type: String,
+			required: true,
+			trim: true,
+		},
+		acceptanceStatus: {
+			type: String,
+			enum: PLAN_ACCEPTANCE_STATUSES,
+			default: 'ACCEPTING',
+			index: true,
+		},
+		acceptanceStatusText: {
+			type: String,
+			required: true,
+			trim: true,
+		},
+		description: {
+			type: String,
+			default: null,
+		},
+		requiredDocuments: {
+			type: [String],
+			default: [],
+		},
+		coverImage: {
+			type: String,
+			default: null,
+		},
+		icon: {
+			type: String,
+			default: null,
+		},
+		priority: {
+			type: Number,
+			default: 0,
+			index: true,
+		},
+		isActive: {
+			type: Boolean,
+			default: true,
+			index: true,
+		},
+	},
+	{
+		timestamps: true,
+		versionKey: false,
+	},
+)
+
+PlanSchema.index({ category: 1, isActive: 1 })
+PlanSchema.index({ priority: -1, createdAt: -1 })
+
+export const PlanModel: Model<IPlan> = model<IPlan>('Plan', PlanSchema)

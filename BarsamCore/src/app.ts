@@ -3,6 +3,7 @@ import cors from 'cors'
 import helmet from 'helmet'
 import session from 'express-session'
 import MongoStore from 'connect-mongo'
+import mongoose from 'mongoose'
 import { env } from './common/config/env'
 import {
 	errorHandler404,
@@ -15,6 +16,11 @@ import { auditLogRouter } from './modules/audit-logs/audit-log.router'
 import { adminRouter } from './modules/admin/admin.router'
 import { smsRouter } from './modules/sms/sms.router'
 import { mediaRouter } from './modules/media/media.router'
+import { planRouter } from './modules/plans/plan.router'
+import { applicationRouter } from './modules/applications/application.router'
+import { articleRouter } from './modules/articles/article.router'
+import { announcementRouter } from './modules/announcements/announcement.router'
+import { contactRouter } from './modules/contacts/contact.router'
 
 const app: Application = express()
 
@@ -39,7 +45,9 @@ app.use(
 		resave: false,
 		saveUninitialized: false,
 		store: MongoStore.create({
-			mongoUrl: env.MONGO_URI,
+			clientPromise: mongoose.connection
+				.asPromise()
+				.then(() => mongoose.connection.getClient() as any),
 			collectionName: 'sessions',
 			ttl: 14 * 24 * 60 * 60, // 14 days
 			stringify: false,
@@ -68,6 +76,11 @@ app.use('/api/v1/admin', adminRouter)
 app.use('/api/v1/audit-logs', auditLogRouter)
 app.use('/api/v1/sms', smsRouter)
 app.use('/api/v1/media', mediaRouter)
+app.use('/api/v1/plans', planRouter)
+app.use('/api/v1/applications', applicationRouter)
+app.use('/api/v1/articles', articleRouter)
+app.use('/api/v1/announcements', announcementRouter)
+app.use('/api/v1/contacts', contactRouter)
 
 // 404 Handler
 app.use(errorHandler404)

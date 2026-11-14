@@ -41,6 +41,9 @@ export interface AppEnv {
 	ADMIN_DEFAULT_PASSWORD: string
 	ADMIN_DEFAULT_NAME: string
 	ADMIN_DEFAULT_EMAIL: string
+	APP_DAILY_LIMIT_PER_PHONE: number
+	APP_DAILY_LIMIT_PER_IP: number
+	CONTACT_DAILY_LIMIT_PER_IP: number
 	[key: string]: unknown
 }
 
@@ -111,6 +114,12 @@ const validateEnv = (): AppEnv => {
 		ADMIN_DEFAULT_PASSWORD: process.env.ADMIN_DEFAULT_PASSWORD!.trim(),
 		ADMIN_DEFAULT_NAME: process.env.ADMIN_DEFAULT_NAME!.trim(),
 		ADMIN_DEFAULT_EMAIL: process.env.ADMIN_DEFAULT_EMAIL!.trim(),
+		APP_DAILY_LIMIT_PER_PHONE:
+			Number(process.env.APP_DAILY_LIMIT_PER_PHONE) || 3,
+		APP_DAILY_LIMIT_PER_IP:
+			Number(process.env.APP_DAILY_LIMIT_PER_IP) || 10,
+		CONTACT_DAILY_LIMIT_PER_IP:
+			Number(process.env.CONTACT_DAILY_LIMIT_PER_IP) || 5,
 	}
 }
 

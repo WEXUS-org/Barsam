@@ -61,6 +61,8 @@ export class MediaService {
 							`arn:aws:s3:::${this.bucketName}/general/*`,
 							`arn:aws:s3:::${this.bucketName}/articles/*`,
 							`arn:aws:s3:::${this.bucketName}/announcements/*`,
+							`arn:aws:s3:::${this.bucketName}/plans/*`,
+							`arn:aws:s3:::${this.bucketName}/banners/*`,
 						],
 					},
 				],

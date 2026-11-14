@@ -66,10 +66,12 @@ test.before(async () => {
 	await connectRedis()
 	await seedAdmin()
 
-	const ipKeys = await redisClient.keys('auth:otp:ratelimit:ip:*')
+	const ipKeys = await redisClient.keys('auth:otp:ratelimit:*')
 	if (ipKeys.length > 0) {
 		await Promise.all(ipKeys.map((k) => redisClient.del(k)))
 	}
+	await redisClient.del('auth:otp:ratelimit:ip:::ffff:127.0.0.1')
+	await redisClient.del('auth:otp:ratelimit:ip:127.0.0.1')
 
 	// Start server on an ephemeral port
 	await new Promise((resolve) => {
@@ -81,14 +83,27 @@ test.before(async () => {
 	})
 })
 
+test.beforeEach(async () => {
+	const ipKeys = await redisClient.keys('auth:otp:ratelimit:*')
+	if (ipKeys.length > 0) {
+		await Promise.all(ipKeys.map((k) => redisClient.del(k)))
+	}
+	await redisClient.del('auth:otp:ratelimit:ip:::ffff:127.0.0.1')
+	await redisClient.del('auth:otp:ratelimit:ip:127.0.0.1')
+})
+
 test.after(async () => {
 	if (server) {
 		await new Promise((resolve) => server.close(resolve))
 	}
+	const ipKeys = await redisClient.keys('auth:otp:ratelimit:*')
+	if (ipKeys.length > 0) {
+		await Promise.all(ipKeys.map((k) => redisClient.del(k)))
+	}
+	await redisClient.del('auth:otp:ratelimit:ip:::ffff:127.0.0.1')
+	await redisClient.del('auth:otp:ratelimit:ip:127.0.0.1')
 	await disconnectDB()
 	await disconnectRedis()
-	setTimeout(() => process.exit(0), 200).unref?.()
-	process.exit(0)
 })
 
 test('1. Health Check Endpoint', async () => {

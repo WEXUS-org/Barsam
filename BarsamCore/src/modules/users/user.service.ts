@@ -9,6 +9,7 @@ import {
 import { CustomError } from '../../common/exceptions/customError'
 import { logger } from '../../common/tools/logger'
 import { cleanPayload } from '../../common/tools/object.util'
+import { escapeRegex } from '../../common/tools/string.util'
 import { auditLogService } from '../audit-logs/audit-log.service'
 import { redisClient } from '../../common/config/redis'
 import { SessionModel, IPreAuthRedisData } from '../auth/auth.model'
@@ -167,11 +168,7 @@ export class UserService {
 			query.status = filter.status
 		}
 		if (filter.search) {
-			const cleanSearch = filter.search.replace(
-				/[.*+?^${}()|[\]\\]/g,
-				'\\$&',
-			)
-			const searchRegex = new RegExp(cleanSearch, 'i')
+			const searchRegex = new RegExp(escapeRegex(filter.search), 'i')
 			query.$or = [{ name: searchRegex }, { phone: searchRegex }]
 		}
 
