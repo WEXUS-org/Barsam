@@ -473,7 +473,7 @@ export class ApplicationService {
 				applicantName: app.applicantName,
 				phone: app.phone,
 				nationalId: app.nationalId || '-',
-				planTitle: app.planTitle || 'درخواست عمومی',
+				planTitle: app.planTitle || 'General Application',
 				statusText,
 				notes: app.notes || '-',
 				adminNotes: app.adminNotes || '-',
@@ -530,6 +530,62 @@ export class ApplicationService {
 		}
 
 		return query
+	}
+
+	async trackApplication(trackingNumber: string, ip?: string) {
+		if (ip) {
+			const trackLimitKey = `app:track:ratelimit:ip:${ip}`
+			const currentCount = await redisClient.incr(trackLimitKey)
+			if (currentCount === 1) {
+				await redisClient.expire(trackLimitKey, 60)
+			}
+			if (currentCount > 30) {
+				throw new CustomError(
+					429,
+					'Too many tracking requests. Please try again in a minute.',
+				)
+			}
+		}
+
+		const application = await ApplicationModel.findOne({
+			trackingNumber: trackingNumber.trim().toUpperCase(),
+		})
+			.populate('planId', 'title category minAmount maxAmount')
+			.lean()
+
+		if (!application) {
+			throw new CustomError(
+				404,
+				'Application with this tracking number was not found.',
+			)
+		}
+
+		const nameParts = (application.applicantName || '').trim().split(/\s+/)
+		const maskedName = nameParts
+			.map((part) => (part.length > 1 ? `${part[0]}***` : part))
+			.join(' ')
+
+		let timelineStep = 1
+		if (application.status === 'IN_REVIEW') timelineStep = 2
+		else if (application.status === 'APPROVED') timelineStep = 4
+		else if (
+			application.status === 'REJECTED' ||
+			application.status === 'CANCELLED'
+		)
+			timelineStep = 5
+
+		return {
+			trackingNumber: application.trackingNumber,
+			status: application.status,
+			maskedName,
+			planTitle:
+				application.planTitle ||
+				(application.planId as any)?.title ||
+				'General Financing Plan',
+			notes: application.notes,
+			createdAt: application.createdAt,
+			timelineStep,
+		}
 	}
 }
 

@@ -564,3 +564,112 @@ test('Applications: 9. Empty query params on applications list and Excel export 
 	assert.equal(excelRes.statusCode, 200)
 	assert.ok(excelRes.buffer.length > 0)
 })
+
+test('Applications: 10. Public tracking endpoint returns masked data and valid timeline step without auth', async () => {
+	const user = await UserModel.create({
+		phone: '+989127779999',
+		name: 'رضا حسینی پور',
+		role: 'APPLICANT',
+		status: 'ACTIVE',
+	})
+
+	const appDoc = await ApplicationModel.create({
+		trackingNumber: 'BRS-1405-99887',
+		applicantName: 'رضا حسینی پور',
+		phone: '+989127779999',
+		nationalId: '0012345678',
+		notes: 'درخواست تسهیلات خودرو',
+		status: 'SUBMITTED',
+		userId: user._id,
+		ip: '127.0.0.1',
+		userAgent: 'Mozilla/5.0 TestAgent',
+	})
+
+	// Valid tracking request (No Cookie / Unauthenticated)
+	const trackRes = await request(
+		'GET',
+		`/api/v1/applications/track/${appDoc.trackingNumber}`,
+	)
+	assert.equal(trackRes.statusCode, 200)
+	assert.equal(trackRes.body.success, true)
+	assert.equal(trackRes.body.data.trackingNumber, 'BRS-1405-99887')
+	assert.equal(trackRes.body.data.status, 'SUBMITTED')
+	assert.equal(trackRes.body.data.timelineStep, 1)
+	assert.equal(trackRes.body.data.maskedName, 'ر*** ح*** پ***')
+	assert.equal(trackRes.body.data.planTitle, 'General Financing Plan')
+	// Verify sensitive fields are omitted
+	assert.equal(trackRes.body.data.phone, undefined)
+	assert.equal(trackRes.body.data.nationalId, undefined)
+	assert.equal(trackRes.body.data.ip, undefined)
+	assert.equal(trackRes.body.data.userAgent, undefined)
+
+	// Tracking an application with a linked plan resolves plan title and timeline step
+	const testPlan = await PlanModel.create({
+		title: 'طرح ویژه تسهیلات شرکتی',
+		slug: 'test-app-special-plan',
+		subtitle: 'تسهیلات ۳۶ ماهه',
+		category: 'WORKING_CAPITAL',
+		maxAmountTomans: 500000000,
+		maxAmountText: '۵۰۰ میلیون',
+		minRepaymentMonths: 12,
+		maxRepaymentMonths: 36,
+		repaymentText: '۱۲ الی ۳۶',
+		acceptanceStatus: 'ACCEPTING',
+		acceptanceStatusText: 'فعال',
+		priority: 5,
+		isActive: true,
+	})
+
+	const appWithPlanDoc = await ApplicationModel.create({
+		trackingNumber: 'BRS-1405-11223',
+		applicantName: 'رضا حسینی پور',
+		phone: '+989127779999',
+		nationalId: '0012345678',
+		status: 'IN_REVIEW',
+		planId: testPlan._id,
+		userId: user._id,
+		ip: '127.0.0.1',
+		userAgent: 'Mozilla/5.0 TestAgent',
+	})
+
+	const trackPlanRes = await request(
+		'GET',
+		`/api/v1/applications/track/${appWithPlanDoc.trackingNumber}`,
+	)
+	assert.equal(trackPlanRes.statusCode, 200)
+	assert.equal(trackPlanRes.body.data.timelineStep, 2)
+	assert.equal(trackPlanRes.body.data.planTitle, 'طرح ویژه تسهیلات شرکتی')
+
+	await ApplicationModel.deleteOne({ _id: appWithPlanDoc._id })
+	await PlanModel.deleteOne({ _id: testPlan._id })
+
+	// Invalid format returns 422 (validation error in BarsamCore)
+	const invalidRes = await request('GET', '/api/v1/applications/track/INVALID-123')
+	assert.equal(invalidRes.statusCode, 422)
+
+	// Non-existent tracking number returns 404
+	const notFoundRes = await request(
+		'GET',
+		'/api/v1/applications/track/BRS-1405-00000',
+	)
+	assert.equal(notFoundRes.statusCode, 404)
+
+	// Anti-scraping rate limit enforcement (>30 requests/minute per IP returns 429)
+	const ipKey = 'app:track:ratelimit:ip:::ffff:127.0.0.1'
+	const ipKeyPlain = 'app:track:ratelimit:ip:127.0.0.1'
+	await redisClient.set(ipKey, '30')
+	await redisClient.set(ipKeyPlain, '30')
+
+	const rateLimitedRes = await request(
+		'GET',
+		`/api/v1/applications/track/${appDoc.trackingNumber}`,
+	)
+	assert.equal(rateLimitedRes.statusCode, 429)
+
+	await redisClient.del(ipKey)
+	await redisClient.del(ipKeyPlain)
+
+	await ApplicationModel.deleteOne({ _id: appDoc._id })
+	await UserModel.deleteOne({ _id: user._id })
+})
+

@@ -1,0 +1,83 @@
+import React from 'react'
+import Link from 'next/link'
+import Image from 'next/image'
+import { Calendar, Clock, ArrowLeft } from 'lucide-react'
+import { formatJalaliDate } from '@/lib/utils'
+
+interface ArticleCardProps {
+	article: {
+		_id: string
+		title: string
+		slug: string
+		summary: string
+		coverImageUrl?: string
+		publishedAt?: string | Date
+		createdAt?: string | Date
+		readingTimeMinutes?: number
+	}
+}
+
+export function ArticleCard({ article }: ArticleCardProps) {
+	const publishedDate = article.publishedAt || article.createdAt || new Date()
+
+	return (
+		<article className="bg-surface rounded-3xl overflow-hidden shadow-sm border border-outline-variant/60 flex flex-col justify-between hover:shadow-md transition-shadow">
+			<div>
+				{/* Cover Image or Thematic Banner */}
+				<div className="relative aspect-[16/9] w-full bg-surface-container overflow-hidden">
+					{article.coverImageUrl ? (
+						<Image
+							src={article.coverImageUrl}
+							alt={article.title}
+							fill
+							className="object-cover"
+							sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 360px"
+						/>
+					) : (
+						<div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/5 to-secondary/10 text-primary font-bold text-sm px-4 text-center">
+							{article.title}
+						</div>
+					)}
+				</div>
+
+				<div className="p-6">
+					{/* Meta: Date & Read Time */}
+					<div className="flex items-center gap-4 text-xs text-text-muted mb-3">
+						<span className="flex items-center gap-1">
+							<Calendar className="w-3.5 h-3.5 text-secondary" />
+							<span>{formatJalaliDate(publishedDate)}</span>
+						</span>
+						<span className="flex items-center gap-1">
+							<Clock className="w-3.5 h-3.5 text-secondary" />
+							<span>{article.readingTimeMinutes || 5} دقیقه مطالعه</span>
+						</span>
+					</div>
+
+					{/* Title (h3 per semantic hierarchy) */}
+					<h3 className="font-bold text-base sm:text-lg text-primary mb-2 leading-snug line-clamp-2">
+						<Link
+							href={`/articles/${article.slug || article._id}`}
+							className="hover:text-secondary transition-colors"
+						>
+							{article.title}
+						</Link>
+					</h3>
+
+					<p className="text-xs sm:text-sm text-text-muted leading-relaxed line-clamp-3">
+						{article.summary}
+					</p>
+				</div>
+			</div>
+
+			<div className="px-6 pb-6 pt-2">
+				<Link
+					href={`/articles/${article.slug || article._id}`}
+					className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-secondary hover:text-secondary/80 transition-colors min-h-[44px]"
+				>
+					<span>مطالعه ادامه مقاله</span>
+					<ArrowLeft className="w-4 h-4" />
+				</Link>
+			</div>
+		</article>
+	)
+}

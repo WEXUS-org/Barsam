@@ -1,0 +1,133 @@
+import React from 'react'
+import Link from 'next/link'
+import { Landmark, Phone, Mail, MapPin, ShieldCheck } from 'lucide-react'
+
+export function Footer() {
+	return (
+		<footer className="bg-surface border-t border-outline-variant/60 pt-16 pb-12 mt-20">
+			<div className="max-w-[1120px] mx-auto px-4 sm:px-6">
+				<div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-12 border-b border-outline-variant/40">
+					{/* Brand Column */}
+					<div className="space-y-4 md:col-span-1">
+						<div className="flex items-center gap-3">
+							<div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary">
+								<Landmark className="w-5 h-5 text-secondary" />
+							</div>
+							<span className="font-extrabold text-lg text-primary">
+								برسام بازرگان ایرانیان
+							</span>
+						</div>
+						<p className="text-xs text-text-muted leading-relaxed">
+							ارائه دهنده خدمات تسهیلات مالی و لیزینگ انواع خودروهای سواری، کار و
+							تجاری با شفافیت کامل، کارمزد مصوب و فرآیند سریع آنلاین.
+						</p>
+						<div className="flex items-center gap-2 text-xs text-secondary font-medium">
+							<ShieldCheck className="w-4 h-4" />
+							<span>فعالیت تحت نظارت و با رعایت کلیه ضوابط قانونی</span>
+						</div>
+					</div>
+
+					{/* Navigation Links */}
+					<div className="space-y-3">
+						<h3 className="font-bold text-sm text-primary">دسترسی سریع</h3>
+						<ul className="space-y-2 text-xs text-text-muted">
+							<li>
+								<Link
+									href="/plans"
+									className="hover:text-primary transition-colors py-1 inline-block"
+								>
+									طرح‌های تسهیلاتی
+								</Link>
+							</li>
+							<li>
+								<Link
+									href="/tracking"
+									className="hover:text-primary transition-colors py-1 inline-block"
+								>
+									پیگیری وضعیت پرونده
+								</Link>
+							</li>
+							<li>
+								<Link
+									href="/articles"
+									className="hover:text-primary transition-colors py-1 inline-block"
+								>
+									مقالات و راهنمای تسهیلات
+								</Link>
+							</li>
+							<li>
+								<Link
+									href="/announcements"
+									className="hover:text-primary transition-colors py-1 inline-block"
+								>
+									اخبار و اطلاعیه‌های رسمی
+								</Link>
+							</li>
+						</ul>
+					</div>
+
+					{/* Company & Support */}
+					<div className="space-y-3">
+						<h3 className="font-bold text-sm text-primary">اطلاعات برسام</h3>
+						<ul className="space-y-2 text-xs text-text-muted">
+							<li>
+								<Link
+									href="/about"
+									className="hover:text-primary transition-colors py-1 inline-block"
+								>
+									درباره برسام بازرگان
+								</Link>
+							</li>
+							<li>
+								<Link
+									href="/contact"
+									className="hover:text-primary transition-colors py-1 inline-block"
+								>
+									تماس با کارشناسان
+								</Link>
+							</li>
+							<li>
+								<Link
+									href="/#apply"
+									className="hover:text-primary transition-colors py-1 inline-block"
+								>
+									ثبت نام و درخواست اولیه
+								</Link>
+							</li>
+						</ul>
+					</div>
+
+					{/* Contact Details */}
+					<div className="space-y-3">
+						<h3 className="font-bold text-sm text-primary">ارتباط با ما</h3>
+						<ul className="space-y-2.5 text-xs text-text-muted">
+							<li className="flex items-center gap-2">
+								<Phone className="w-4 h-4 text-secondary shrink-0" />
+								<span className="dir-ltr text-start">021-88000000</span>
+							</li>
+							<li className="flex items-center gap-2">
+								<Mail className="w-4 h-4 text-secondary shrink-0" />
+								<span>info@barsamco.ir</span>
+							</li>
+							<li className="flex items-start gap-2">
+								<MapPin className="w-4 h-4 text-secondary shrink-0 mt-0.5" />
+								<span className="leading-relaxed">
+									تهران، خیابان ولیعصر، برج تجاری و اداری برسام، طبقه ۴
+								</span>
+							</li>
+						</ul>
+					</div>
+				</div>
+
+				{/* Bottom Bar */}
+				<div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-text-muted gap-4">
+					<p>
+						© {new Date().getFullYear()} شرکت برسام بازرگان ایرانیان. تمامی حقوق محفوظ
+						است.
+					</p>
+					<p>طراحی شده با استانداردهای مدرن، امن و واکنش‌گرا</p>
+				</div>
+			</div>
+		</footer>
+	)
+}

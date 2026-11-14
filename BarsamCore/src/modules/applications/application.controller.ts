@@ -195,6 +195,29 @@ export class ApplicationController {
 			next(error)
 		}
 	}
+
+	trackApplication = async (
+		req: Request,
+		res: Response,
+		next: NextFunction,
+	): Promise<void> => {
+		try {
+			const { trackingNumber } = req.params
+			const clientContext = extractClientContext(req)
+			const result = await applicationService.trackApplication(
+				trackingNumber,
+				clientContext.ip,
+			)
+
+			sendResponse(res, {
+				statusCode: 200,
+				message: 'Application tracking status retrieved successfully.',
+				data: result,
+			})
+		} catch (error) {
+			next(error)
+		}
+	}
 }
 
 export const applicationController = new ApplicationController()

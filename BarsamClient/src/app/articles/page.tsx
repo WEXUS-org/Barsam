@@ -1,0 +1,74 @@
+import { serverFetch } from '@/lib/api-client'
+import { constructMetadata } from '@/lib/seo'
+import { JsonLd } from '@/components/common/JsonLd'
+import { ArticleCard } from '@/components/modules/articles/ArticleCard'
+
+export const metadata = constructMetadata({
+	title: 'مقالات و راهنمای جامع تسهیلات و لیزینگ خودرو',
+	description:
+		'آموزش‌ها و راهنماهای کاربردی پیرامون نحوه دریافت تسهیلات، اعتبارسنجی بانکی، مدارک لازم برای لیزینگ خودرو و سرمایه در گردش.',
+	canonicalUrl: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/articles`,
+})
+
+export default async function ArticlesPage() {
+	const { data: articles } = await serverFetch<any[]>('/articles')
+	const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
+
+	const articlesSchema = (articles || []).map((art) => ({
+		'@context': 'https://schema.org',
+		'@type': 'Article',
+		headline: art.title,
+		description: art.summary,
+		url: `${appUrl}/articles/${art.slug || art._id}`,
+		publisher: {
+			'@type': 'Organization',
+			name: 'برسام بازرگان ایرانیان',
+			url: appUrl,
+		},
+	}))
+
+	const breadcrumbSchema = {
+		'@context': 'https://schema.org',
+		'@type': 'BreadcrumbList',
+		itemListElement: [
+			{
+				'@type': 'ListItem',
+				position: 1,
+				name: 'صفحه اصلی',
+				item: appUrl,
+			},
+			{
+				'@type': 'ListItem',
+				position: 2,
+				name: 'مقالات و آموزش‌ها',
+				item: `${appUrl}/articles`,
+			},
+		],
+	}
+
+	return (
+		<div className="max-w-[1120px] mx-auto px-4 sm:px-6 py-12 md:py-16">
+			<JsonLd data={[...articlesSchema, breadcrumbSchema]} />
+
+			<header className="text-center max-w-2xl mx-auto mb-12">
+				<h1 className="text-3xl sm:text-4xl font-extrabold text-primary mb-3">
+					مقالات و راهنمای جامع تسهیلات مالی
+				</h1>
+				<p className="text-text-muted text-sm sm:text-base leading-relaxed">
+					آخرین تحلیل‌ها، راهنماهای گام‌به‌گام و نکات کلیدی در زمینه دریافت انواع تسهیلات
+					و خرید اقساطی خودرو را اینجا بخوانید.
+				</p>
+			</header>
+
+			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+				{articles && articles.length > 0 ? (
+					articles.map((article) => <ArticleCard key={article._id} article={article} />)
+				) : (
+					<div className="col-span-full bg-surface rounded-3xl p-12 text-center text-text-muted border border-outline-variant/60">
+						در حال حاضر مقاله‌ای منتشر نشده است.
+					</div>
+				)}
+			</div>
+		</div>
+	)
+}

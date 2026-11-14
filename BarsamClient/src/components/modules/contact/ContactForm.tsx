@@ -1,0 +1,146 @@
+'use client'
+
+import * as React from 'react'
+import { toast } from 'sonner'
+import { Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
+import { submitContactAction } from '@/actions/contact.actions'
+import { toLatinDigits } from '@/lib/utils'
+import { Send } from 'lucide-react'
+
+export function ContactForm() {
+	const [fullName, setFullName] = React.useState('')
+	const [phone, setPhone] = React.useState('')
+	const [subject, setSubject] = React.useState('leasing-plans')
+	const [message, setMessage] = React.useState('')
+	const [isSubmitting, setIsSubmitting] = React.useState(false)
+	const [errors, setErrors] = React.useState<Record<string, boolean>>({})
+
+	const handleSubmit = async (e: React.FormEvent) => {
+		e.preventDefault()
+		const newErrors: Record<string, boolean> = {}
+
+		if (!fullName || fullName.trim().length < 2) {
+			newErrors.fullName = true
+			toast.error('لطفاً نام و نام خانوادگی خود را وارد کنید.')
+		}
+		const cleanPhone = toLatinDigits(phone).trim()
+		if (!cleanPhone || !/^(?:09|\+989)\d{9}$/.test(cleanPhone)) {
+			newErrors.phone = true
+			toast.error('شماره تماس وارد شده معتبر نیست (مثال: 09123456789)')
+		}
+		if (!message || message.trim().length < 5) {
+			newErrors.message = true
+			toast.error('متن پیام باید حداقل ۵ کاراکتر باشد.')
+		}
+
+		if (Object.keys(newErrors).length > 0) {
+			setErrors(newErrors)
+			return
+		}
+
+		setErrors({})
+		setIsSubmitting(true)
+		const formData = new FormData()
+		formData.append('fullName', fullName.trim())
+		formData.append('phone', cleanPhone)
+		formData.append('subject', subject)
+		formData.append('message', message.trim())
+
+		const result = await submitContactAction(null, formData)
+		setIsSubmitting(false)
+
+		if (result.success) {
+			toast.success(
+				'پیام شما با موفقیت ارسال شد؛ کارشناسان برسام به‌زودی با شما تماس خواهند گرفت.',
+			)
+			setFullName('')
+			setPhone('')
+			setMessage('')
+		} else {
+			toast.error(
+				'خطا در ثبت پیام. لطفاً صحت اطلاعات وارد شده را بررسی نموده و مجدداً تلاش فرمایید.',
+			)
+		}
+	}
+
+	return (
+		<div className="bg-surface rounded-3xl p-6 sm:p-10 shadow-sm border border-outline-variant/60">
+			<h2 className="text-xl font-bold text-primary mb-6">ارسال پیام یا درخواست مشاوره</h2>
+
+			<form onSubmit={handleSubmit} noValidate className="space-y-4">
+				<div className="space-y-1.5">
+					<label className="block text-sm font-medium text-primary">
+						نام و نام خانوادگی
+					</label>
+					<Input
+						value={fullName}
+						hasError={errors.fullName}
+						onChange={(e) => {
+							setFullName(e.target.value)
+							if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: false }))
+						}}
+						placeholder="مثال: علی محمدی"
+						required
+					/>
+				</div>
+
+				<div className="space-y-1.5">
+					<label className="block text-sm font-medium text-primary">
+						شماره تماس (جهت بازخورد)
+					</label>
+					<Input
+						value={phone}
+						hasError={errors.phone}
+						onChange={(e) => {
+							setPhone(toLatinDigits(e.target.value).replace(/\D/g, '').slice(0, 11))
+							if (errors.phone) setErrors((prev) => ({ ...prev, phone: false }))
+						}}
+						placeholder="09123456789"
+						dir="ltr"
+						maxLength={11}
+						required
+					/>
+				</div>
+
+				<div className="space-y-1.5">
+					<label className="block text-sm font-medium text-primary">موضوع پیام</label>
+					<select
+						value={subject}
+						onChange={(e) => setSubject(e.target.value)}
+						className="w-full min-h-[44px] px-4 rounded-xl bg-canvas text-primary text-sm outline-none border border-outline-variant/60 focus:border-primary focus:bg-surface cursor-pointer"
+					>
+						<option value="leasing-plans">استعلام شرایط طرح‌های تسهیلاتی</option>
+						<option value="tracking">پیگیری وضعیت پرونده اعتباری</option>
+						<option value="partnership">همکاری تجاری و سازمانی</option>
+						<option value="other">سایر پیشنهادات و انتقادات</option>
+					</select>
+				</div>
+
+				<div className="space-y-1.5">
+					<label className="block text-sm font-medium text-primary">متن پیام شما</label>
+					<textarea
+						value={message}
+						onChange={(e) => {
+							setMessage(e.target.value)
+							if (errors.message) setErrors((prev) => ({ ...prev, message: false }))
+						}}
+						rows={4}
+						placeholder="متن پیام، سوال یا شرح درخواست خود را بنویسید..."
+						className={`w-full p-4 rounded-xl bg-canvas text-primary text-sm outline-none border transition-all ${
+							errors.message
+								? 'border-danger focus:border-danger focus:ring-1 focus:ring-danger animate-shake'
+								: 'border-outline-variant/60 focus:border-primary focus:bg-surface'
+						}`}
+						required
+					/>
+				</div>
+
+				<Button type="submit" size="lg" className="w-full" isLoading={isSubmitting}>
+					<Send className="w-4 h-4 me-2" />
+					ارسال پیام به کارشناسان
+				</Button>
+			</form>
+		</div>
+	)
+}

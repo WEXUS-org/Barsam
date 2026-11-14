@@ -2,6 +2,7 @@ import { Router } from 'express'
 import { applicationController } from './application.controller'
 import { requestApplicationOtpValidator } from './validators/requestApplicationOtpValidator'
 import { submitApplicationValidator } from './validators/submitApplicationValidator'
+import { trackApplicationValidator } from './validators/trackApplicationValidator'
 import { getApplicationsValidator } from './validators/getApplicationsValidator'
 import { updateApplicationStatusValidator } from './validators/updateApplicationStatusValidator'
 import { getApplicationByIdValidator } from './validators/getApplicationByIdValidator'
@@ -23,6 +24,13 @@ router.post(
 	submitApplicationValidator,
 	validationErrorhandler,
 	applicationController.submitApplication,
+)
+
+router.get(
+	'/track/:trackingNumber',
+	trackApplicationValidator,
+	validationErrorhandler,
+	applicationController.trackApplication,
 )
 
 // Authenticated Applicant Self-Service
