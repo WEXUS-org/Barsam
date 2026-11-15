@@ -1,0 +1,109 @@
+'use client'
+
+import React from 'react'
+import { ChevronRight, ChevronLeft } from 'lucide-react'
+import { toPersianDigits } from '@/lib/utils'
+
+export interface PaginationProps {
+	currentPage: number
+	totalPages: number
+	onPageChange: (page: number) => void
+}
+
+export function Pagination({
+	currentPage,
+	totalPages,
+	onPageChange,
+}: PaginationProps) {
+	if (totalPages <= 1) return null
+
+	const pages = Array.from({ length: totalPages }, (_, i) => i + 1)
+	const visiblePages = pages.filter(
+		(p) => p === 1 || p === totalPages || Math.abs(p - currentPage) <= 1,
+	)
+
+	return (
+		<div className="flex items-center justify-between border-t border-gray-100 px-2 py-4">
+			{/* Mobile Compact View */}
+			<div className="flex w-full items-center justify-between sm:hidden">
+				<button
+					type="button"
+					onClick={() => onPageChange(currentPage - 1)}
+					disabled={currentPage <= 1}
+					className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1 rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-medium text-gray-700 shadow-sm disabled:opacity-40"
+				>
+					<ChevronRight className="h-4 w-4" />
+					قبلی
+				</button>
+				<span className="text-xs text-gray-500">
+					صفحه {toPersianDigits(currentPage)} از{' '}
+					{toPersianDigits(totalPages)}
+				</span>
+				<button
+					type="button"
+					onClick={() => onPageChange(currentPage + 1)}
+					disabled={currentPage >= totalPages}
+					className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1 rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-medium text-gray-700 shadow-sm disabled:opacity-40"
+				>
+					بعدی
+					<ChevronLeft className="h-4 w-4" />
+				</button>
+			</div>
+
+			{/* Desktop Full View */}
+			<div className="hidden sm:flex sm:w-full sm:items-center sm:justify-between">
+				<p className="text-xs text-gray-500">
+					نمایش صفحه {toPersianDigits(currentPage)} از{' '}
+					{toPersianDigits(totalPages)}
+				</p>
+				<div className="flex items-center gap-1">
+					<button
+						type="button"
+						onClick={() => onPageChange(currentPage - 1)}
+						disabled={currentPage <= 1}
+						className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-gray-200 bg-white text-gray-600 shadow-sm transition hover:bg-gray-50 disabled:opacity-40"
+						aria-label="صفحه قبلی"
+					>
+						<ChevronRight className="h-4 w-4" />
+					</button>
+
+					{visiblePages.map((page, idx) => {
+						const prev = visiblePages[idx - 1]
+						const showEllipsis = prev && page - prev > 1
+
+						return (
+							<React.Fragment key={page}>
+								{showEllipsis && (
+									<span className="px-2 text-xs text-gray-400">
+										...
+									</span>
+								)}
+								<button
+									type="button"
+									onClick={() => onPageChange(page)}
+									className={`min-h-[44px] min-w-[44px] rounded-xl px-3 py-2 text-xs font-medium transition ${
+										page === currentPage
+											? 'bg-[#0B132B] text-white shadow-sm'
+											: 'border border-gray-200 bg-white text-gray-700 hover:bg-gray-50'
+									}`}
+								>
+									{toPersianDigits(page)}
+								</button>
+							</React.Fragment>
+						)
+					})}
+
+					<button
+						type="button"
+						onClick={() => onPageChange(currentPage + 1)}
+						disabled={currentPage >= totalPages}
+						className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-gray-200 bg-white text-gray-600 shadow-sm transition hover:bg-gray-50 disabled:opacity-40"
+						aria-label="صفحه بعدی"
+					>
+						<ChevronLeft className="h-4 w-4" />
+					</button>
+				</div>
+			</div>
+		</div>
+	)
+}
