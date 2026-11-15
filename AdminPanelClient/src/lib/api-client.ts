@@ -11,7 +11,10 @@ export async function serverFetch<T>(
 		let cookieHeader = ''
 		try {
 			const cookieStore = await cookies()
-			cookieHeader = cookieStore.toString()
+			cookieHeader = cookieStore
+				.getAll()
+				.map((c) => `${c.name}=${c.value}`)
+				.join('; ')
 		} catch {}
 
 		let clientIp = ''

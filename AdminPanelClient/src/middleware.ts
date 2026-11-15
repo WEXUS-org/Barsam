@@ -29,11 +29,6 @@ export function middleware(request: NextRequest) {
 		return NextResponse.redirect(loginUrl)
 	}
 
-	// Redirect authenticated users trying to access login back to dashboard
-	if (sessionToken && isAuthRoute) {
-		return NextResponse.redirect(new URL('/', request.url))
-	}
-
 	return response
 }
 
