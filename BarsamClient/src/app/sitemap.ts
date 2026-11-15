@@ -22,12 +22,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 			changeFrequency: 'daily',
 			priority: 0.9,
 		},
-		{
-			url: `${appUrl}/tracking`,
-			lastModified: new Date(),
-			changeFrequency: 'daily',
-			priority: 0.9,
-		},
+		// Temporarily commented out tracking page per user request
+		// {
+		// 	url: `${appUrl}/tracking`,
+		// 	lastModified: new Date(),
+		// 	changeFrequency: 'daily',
+		// 	priority: 0.9,
+		// },
 		{
 			url: `${appUrl}/articles`,
 			lastModified: new Date(),

@@ -53,13 +53,14 @@ export function ApplicationSuccessCard({ trackingNumber, onReset }: ApplicationS
 			</div>
 
 			<div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
-				<Link href="/tracking" className="w-full sm:w-auto">
+				{/* Temporarily commented out tracking link per user request */}
+				{/* <Link href="/tracking" className="w-full sm:w-auto">
 					<Button size="md" variant="primary" className="w-full">
 						<Search className="w-4 h-4 me-2" />
 						پیگیری وضعیت در سامانه
 					</Button>
-				</Link>
-				<Button size="md" variant="outline" onClick={onReset} className="w-full sm:w-auto">
+				</Link> */}
+				<Button size="md" variant="primary" onClick={onReset} className="w-full sm:w-auto">
 					<ArrowRight className="w-4 h-4 me-2" />
 					ثبت درخواست جدید
 				</Button>

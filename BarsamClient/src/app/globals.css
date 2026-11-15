@@ -9,8 +9,8 @@
 	}
 	/* Hide scrollbar for IE, Edge and Firefox */
 	.no-scrollbar {
-		-ms-overflow-style: none;  /* IE and Edge */
-		scrollbar-width: none;  /* Firefox */
+		-ms-overflow-style: none; /* IE and Edge */
+		scrollbar-width: none; /* Firefox */
 	}
 }
 
@@ -19,8 +19,9 @@ html {
 }
 
 body {
-	color: #0B132B;
-	background-color: #F4F5F7;
+	color: #0b132b;
+	background-color: #f4f5f7;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
+	overflow-x: clip;
 }

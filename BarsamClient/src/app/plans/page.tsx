@@ -55,28 +55,28 @@ export default async function PlansPage({
 	}
 
 	return (
-		<div className="max-w-[1120px] mx-auto px-4 sm:px-6 py-12 md:py-16">
+		<div className="w-full max-w-[1120px] mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-16">
 			<JsonLd data={[...productsSchema, breadcrumbSchema]} />
 
-			<header className="text-center max-w-2xl mx-auto mb-10">
-				<h1 className="text-3xl sm:text-4xl font-extrabold text-primary mb-3">
+			<header className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 px-2">
+				<h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-primary mb-3 leading-tight break-words">
 					طرح‌های تسهیلاتی و واسپاری برسام
 				</h1>
-				<p className="text-text-muted text-sm sm:text-base leading-relaxed">
+				<p className="text-text-muted text-xs sm:text-sm md:text-base leading-relaxed break-words">
 					تسهیلات متناسب با نیاز خود را انتخاب کرده و مراحل ثبت پرونده را در کمترین زمان
 					آغاز کنید.
 				</p>
 			</header>
 
-			<div className="mb-10 flex justify-center">
+			<div className="mb-8 sm:mb-10 w-full max-w-full min-w-0">
 				<PlanFilterTabs currentCategory={params.category} />
 			</div>
 
-			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 w-full max-w-full">
 				{plans && plans.length > 0 ? (
 					plans.map((plan) => <PlanCard key={plan._id} plan={plan} />)
 				) : (
-					<div className="col-span-full bg-surface rounded-3xl p-12 text-center text-text-muted border border-outline-variant/60">
+					<div className="col-span-full bg-surface rounded-2xl sm:rounded-3xl p-6 sm:p-12 text-center text-text-muted border border-outline-variant/60 break-words text-sm sm:text-base">
 						در این دسته‌بندی در حال حاضر طرحی تعریف نشده است.
 					</div>
 				)}

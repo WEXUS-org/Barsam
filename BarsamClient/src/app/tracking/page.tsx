@@ -1,3 +1,9 @@
+import { notFound } from 'next/navigation'
+
+// Temporarily disabled tracking page per user request.
+// The original code is preserved below for easy reactivation.
+
+/*
 import { constructMetadata } from '@/lib/seo'
 import { JsonLd } from '@/components/common/JsonLd'
 import { TrackingSearchBox } from '@/components/modules/tracking/TrackingSearchBox'
@@ -48,4 +54,9 @@ export default function TrackingPage() {
 			<TrackingSearchBox />
 		</div>
 	)
+}
+*/
+
+export default function TrackingPage() {
+	notFound()
 }

@@ -39,14 +39,15 @@ export function Footer() {
 									طرح‌های تسهیلاتی
 								</Link>
 							</li>
-							<li>
+							{/* Temporarily commented out tracking link per user request */}
+							{/* <li>
 								<Link
 									href="/tracking"
 									className="hover:text-primary transition-colors py-1 inline-block"
 								>
 									پیگیری وضعیت پرونده
 								</Link>
-							</li>
+							</li> */}
 							<li>
 								<Link
 									href="/articles"

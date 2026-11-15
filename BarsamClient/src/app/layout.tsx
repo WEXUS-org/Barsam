@@ -22,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 					}}
 				/>
 				<Navbar />
-				<main className="flex-1 pt-20">{children}</main>
+				<main className="flex-1 pt-20 w-full max-w-full overflow-x-clip">{children}</main>
 				<Footer />
 			</body>
 		</html>

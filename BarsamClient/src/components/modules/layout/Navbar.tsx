@@ -14,7 +14,8 @@ export function Navbar() {
 	const navLinks = [
 		{ href: '/', label: 'صفحه اصلی' },
 		{ href: '/plans', label: 'طرح‌های تسهیلاتی' },
-		{ href: '/tracking', label: 'پیگیری پرونده' },
+		// Temporarily commented out tracking link per user request
+		// { href: '/tracking', label: 'پیگیری پرونده' },
 		{ href: '/articles', label: 'مقالات و آموزش‌ها' },
 		{ href: '/announcements', label: 'اطلاعیه‌ها' },
 		{ href: '/about', label: 'درباره ما' },
