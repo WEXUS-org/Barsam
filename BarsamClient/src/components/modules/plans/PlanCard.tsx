@@ -1,7 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
-import { CheckCircle, Calendar, Percent, Banknote, ArrowLeft } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { ArrowLeft } from 'lucide-react'
 import { formatPrice } from '@/lib/utils'
 
 interface PlanCardProps {
@@ -9,109 +8,209 @@ interface PlanCardProps {
 		_id: string
 		title: string
 		slug?: string
+		subtitle?: string
 		category?: string
-		minAmountTomans?: number
+		acceptanceStatus?: string
 		maxAmountTomans?: number
+		maxAmountText?: string
 		minRepaymentMonths?: number
 		maxRepaymentMonths?: number
+		repaymentText?: string
 		interestRatePercent?: number
 		description?: string
 		requiredDocuments?: string[]
 	}
+	index?: number
 }
 
-const CATEGORY_MAP: Record<string, string> = {
-	VEHICLE_LEASING: 'لیزینگ خودروهای سواری',
-	WORKING_CAPITAL: 'سرمایه در گردش',
-	COMMERCIAL_VEHICLE: 'خودروهای کار و تجاری',
-	OTHER: 'تسهیلات ویژه',
+interface ThemeStyles {
+	cardBg: string
+	borderColor: string
+	shadow: string
+	statusDot: string
+	statusText: string
+	codeText: string
+	titleColor: string
+	descColor: string
+	divideColor: string
+	dtColor: string
+	amountColor: string
+	ddColor: string
+	buttonBg: string
+	buttonText: string
+	buttonHover: string
 }
 
-export function PlanCard({ plan }: PlanCardProps) {
-	const categoryTitle = CATEGORY_MAP[plan.category || ''] || 'تسهیلات اعتباری'
+const THEMES: ThemeStyles[] = [
+	// 0: White (سفید)
+	{
+		cardBg: 'bg-surface',
+		borderColor: 'border-outline-variant/60 hover:border-outline-variant',
+		shadow: 'shadow-[0_10px_30px_-10px_rgba(11,19,43,0.05)] hover:shadow-xl',
+		statusDot: 'bg-emerald-500',
+		statusText: 'text-text-muted',
+		codeText: 'text-text-muted font-normal',
+		titleColor: 'text-[#0B132B]',
+		descColor: 'text-text-muted',
+		divideColor: 'divide-surface-dim/70',
+		dtColor: 'text-text-muted',
+		amountColor: 'text-[#0B132B] font-bold text-base sm:text-lg',
+		ddColor: 'text-on-surface font-medium',
+		buttonBg: 'bg-[#0B132B]',
+		buttonText: 'text-white',
+		buttonHover: 'hover:bg-[#1C2541]',
+	},
+	// 1: Navy (سرمه‌ای)
+	{
+		cardBg: 'bg-[#0B132B]',
+		borderColor: 'border-[#1C2541]',
+		shadow: 'shadow-[0_10px_30px_-10px_rgba(11,19,43,0.2)] hover:shadow-2xl',
+		statusDot: 'bg-emerald-400',
+		statusText: 'text-emerald-400',
+		codeText: 'text-white/60 font-normal',
+		titleColor: 'text-white',
+		descColor: 'text-gray-300',
+		divideColor: 'divide-white/10',
+		dtColor: 'text-gray-400',
+		amountColor: 'text-[#fece57] font-bold text-base sm:text-lg',
+		ddColor: 'text-white font-medium',
+		buttonBg: 'bg-[#C59B27]',
+		buttonText: 'text-[#0B132B] font-bold',
+		buttonHover: 'hover:bg-[#d8ab2e]',
+	},
+	// 2: Gold (طلایی)
+	{
+		cardBg: 'bg-gradient-to-b from-[#FFFDF7] to-[#FFF9E8]',
+		borderColor: 'border-[#EAD7A6] hover:border-[#DEC384]',
+		shadow: 'shadow-[0_10px_30px_-10px_rgba(197,155,39,0.08)] hover:shadow-xl',
+		statusDot: 'bg-[#C59B27]',
+		statusText: 'text-[#7A6117]',
+		codeText: 'text-[#7A6117]/80 font-normal',
+		titleColor: 'text-[#0B132B]',
+		descColor: 'text-text-muted',
+		divideColor: 'divide-[#EFE1BD]',
+		dtColor: 'text-[#7A6117]',
+		amountColor: 'text-[#0B132B] font-bold text-base sm:text-lg',
+		ddColor: 'text-[#0B132B] font-medium',
+		buttonBg: 'bg-[#0B132B]',
+		buttonText: 'text-white',
+		buttonHover: 'hover:bg-[#1C2541]',
+	},
+]
+
+function getPlanCode(category?: string, index: number = 0): string {
+	switch (category) {
+		case 'VEHICLE_LEASING':
+			return 'کد طرح: ۰۱-پ'
+		case 'COMMERCIAL_VEHICLE':
+			return 'کد طرح: ۰۲-ت'
+		case 'WORKING_CAPITAL':
+			return 'کد طرح: ۰۳-س'
+		default:
+			return `کد طرح: ۰${((index % 9) + 1).toLocaleString('fa-IR')}-ب`
+	}
+}
+
+export function PlanCard({ plan, index = 0 }: PlanCardProps) {
+	const theme = THEMES[index % THEMES.length]
+	const planCode = getPlanCode(plan.category, index)
+
+	const maxAmount =
+		plan.maxAmountText ||
+		(plan.maxAmountTomans
+			? `تا ${formatPrice(plan.maxAmountTomans)} تومان`
+			: 'متناسب با اعتبارسنجی')
+
+	const repayment =
+		plan.repaymentText ||
+		(plan.minRepaymentMonths
+			? `${plan.minRepaymentMonths} الی ${plan.maxRepaymentMonths || 36} ماهه`
+			: '۱۲، ۲۴ یا ۳۶ ماهه')
+
+	const prepayment =
+		plan.category === 'VEHICLE_LEASING'
+			? 'حداقل ۴۰ درصد ارزش خودرو'
+			: plan.interestRatePercent
+				? `${plan.interestRatePercent}٪ مصوب سالیانه`
+				: 'متناسب با مدل و سال ساخت'
+
+	const guarantee =
+		plan.requiredDocuments && plan.requiredDocuments.length > 0
+			? plan.requiredDocuments[0]
+			: 'چک صیادی بنفش + اعتبارسنجی'
 
 	return (
-		<div className="bg-surface rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-sm border border-outline-variant/60 flex flex-col justify-between hover:shadow-md transition-shadow">
-			<div>
-				{/* Category Badge */}
-				<div className="flex items-center justify-between gap-2 mb-4 flex-wrap">
-					<span className="inline-flex items-center text-xs font-semibold px-3 py-1 rounded-full bg-secondary-container text-secondary">
-						{categoryTitle}
+		<article
+			className={`${theme.cardBg} ${theme.borderColor} ${theme.shadow} border rounded-3xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1`}
+		>
+			<div className="space-y-4">
+				{/* Top Status & Plan Code Row */}
+				<div className="flex items-center justify-between text-xs">
+					<span
+						className={`inline-flex items-center gap-2 font-medium ${theme.statusText}`}
+					>
+						<span className={`w-2 h-2 rounded-full ${theme.statusDot}`}></span>
+						<span>
+							{plan.acceptanceStatus === 'PAUSED'
+								? 'توقف موقت پذیرش'
+								: 'در حال پذیرش متقاضی'}
+						</span>
 					</span>
-					<span className="inline-flex items-center gap-1 text-xs text-tertiary font-medium">
-						<span className="w-2 h-2 rounded-full bg-tertiary"></span>
-						در حال پذیرش
-					</span>
+					<span className={theme.codeText}>{planCode}</span>
 				</div>
 
-				{/* Title (h3 per semantic hierarchy) */}
-				<h3 className="text-lg sm:text-xl font-bold text-primary mb-3 leading-snug break-words">
-					{plan.title}
-				</h3>
-
-				{plan.description && (
-					<p className="text-xs sm:text-sm text-text-muted mb-6 leading-relaxed line-clamp-2 break-words">
-						{plan.description}
-					</p>
-				)}
-
-				{/* Key Loan Specs Grid */}
-				<div className="grid grid-cols-2 gap-3 mb-6 p-3.5 sm:p-4 rounded-2xl bg-canvas text-xs">
-					<div className="space-y-1 min-w-0">
-						<div className="flex items-center gap-1.5 text-text-muted">
-							<Banknote className="w-3.5 h-3.5 text-secondary shrink-0" />
-							<span className="truncate">سقف تسهیلات</span>
-						</div>
-						<strong className="block text-primary font-bold text-xs sm:text-sm break-words">
-							تا {formatPrice(plan.maxAmountTomans || 0)} تومان
-						</strong>
-					</div>
-
-					<div className="space-y-1 min-w-0">
-						<div className="flex items-center gap-1.5 text-text-muted">
-							<Calendar className="w-3.5 h-3.5 text-secondary shrink-0" />
-							<span className="truncate">مدت بازپرداخت</span>
-						</div>
-						<strong className="block text-primary font-bold text-xs sm:text-sm break-words">
-							{plan.minRepaymentMonths || 6} تا {plan.maxRepaymentMonths || 60} ماه
-						</strong>
-					</div>
-
-					<div className="space-y-1 min-w-0">
-						<div className="flex items-center gap-1.5 text-text-muted">
-							<Percent className="w-3.5 h-3.5 text-secondary shrink-0" />
-							<span className="truncate">کارمزد سالیانه</span>
-						</div>
-						<strong className="block text-primary font-bold text-xs sm:text-sm break-words">
-							{plan.interestRatePercent || 23}%
-						</strong>
-					</div>
-
-					<div className="space-y-1 min-w-0">
-						<div className="flex items-center gap-1.5 text-text-muted">
-							<CheckCircle className="w-3.5 h-3.5 text-secondary shrink-0" />
-							<span className="truncate">نوع بازپرداخت</span>
-						</div>
-						<strong className="block text-primary font-bold text-xs sm:text-sm break-words">
-							اقساط ماهانه
-						</strong>
-					</div>
+				{/* Title & Description */}
+				<div className="space-y-1.5">
+					<h3
+						className={`text-lg sm:text-xl font-bold leading-snug break-words ${theme.titleColor}`}
+					>
+						{plan.title}
+					</h3>
+					{(plan.subtitle || plan.description) && (
+						<p
+							className={`text-xs sm:text-sm leading-relaxed line-clamp-2 break-words ${theme.descColor}`}
+						>
+							{plan.subtitle || plan.description}
+						</p>
+					)}
 				</div>
+
+				{/* Structured Key-Value Pairs */}
+				<dl className={`pt-2 divide-y ${theme.divideColor} text-xs sm:text-sm`}>
+					<div className="py-3 flex justify-between items-center">
+						<dt className={theme.dtColor}>سقف تسهیلات</dt>
+						<dd className={theme.amountColor}>{maxAmount}</dd>
+					</div>
+					<div className="py-3 flex justify-between items-center">
+						<dt className={theme.dtColor}>مدت بازپرداخت</dt>
+						<dd className={theme.ddColor}>{repayment}</dd>
+					</div>
+					<div className="py-3 flex justify-between items-center">
+						<dt className={theme.dtColor}>پیش‌پرداخت / کارمزد</dt>
+						<dd className={theme.ddColor}>{prepayment}</dd>
+					</div>
+					<div className="py-3 flex justify-between items-center">
+						<dt className={theme.dtColor}>نوع ضمانت</dt>
+						<dd
+							className={`${theme.ddColor} text-start max-w-[55%] truncate`}
+							title={guarantee}
+						>
+							{guarantee}
+						</dd>
+					</div>
+				</dl>
 			</div>
 
-			{/* Action Button */}
-			<div className="pt-2">
-				<Link href="/#apply" className="block w-full">
-					<Button
-						className="w-full flex items-center justify-center gap-2"
-						variant="primary"
-						size="md"
-					>
-						<span>ثبت درخواست تسهیلات</span>
-						<ArrowLeft className="w-4 h-4" />
-					</Button>
+			{/* Stadium CTA Button */}
+			<div className="mt-6 pt-2">
+				<Link
+					href="/#apply"
+					className={`w-full py-3.5 px-6 rounded-full font-semibold text-xs sm:text-sm text-center flex items-center justify-center gap-2 transition-colors min-h-[44px] select-none ${theme.buttonBg} ${theme.buttonText} ${theme.buttonHover}`}
+				>
+					<span>ثبت درخواست این طرح</span>
+					<ArrowLeft className="w-4 h-4" />
 				</Link>
 			</div>
-		</div>
+		</article>
 	)
 }

@@ -149,15 +149,15 @@ export function PlanForm({ plan }: PlanFormProps) {
 							required
 						>
 							<option value="VEHICLE_LEASING">
-								لیزینگ خودرو
+								لیزینگ خودروهای سواری
 							</option>
 							<option value="WORKING_CAPITAL">
 								سرمایه در گردش
 							</option>
 							<option value="COMMERCIAL_VEHICLE">
-								خودروهای تجاری
+								خودروهای کار و تجاری
 							</option>
-							<option value="OTHER">سایر</option>
+							<option value="OTHER">طرح‌های اختصاصی</option>
 						</Select>
 					</div>
 

@@ -61,44 +61,52 @@ export default async function AnnouncementsPage() {
 				</p>
 			</header>
 
-			<div className="max-w-3xl mx-auto space-y-4">
+			<div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
 				{announcements && announcements.length > 0 ? (
 					announcements.map((ann: any) => (
 						<article
 							key={ann._id}
-							className="bg-surface rounded-2xl p-6 sm:p-7 shadow-sm border border-outline-variant/60 hover:shadow-md transition-shadow"
+							className="bg-surface rounded-2xl p-6 sm:p-7 shadow-sm border border-outline-variant/60 hover:shadow-md transition-shadow flex flex-col justify-between"
 						>
-							<div className="flex items-center justify-between gap-3 mb-3">
-								<div className="flex items-center gap-2">
-									{ann.isPinned && (
-										<span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-secondary-container text-secondary">
-											<Pin className="w-3 h-3" />
-											مهم و فوری
+							<div>
+								<div className="flex items-center justify-between gap-3 mb-3">
+									<div className="flex items-center gap-2">
+										{ann.isPinned && (
+											<span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-secondary-container text-secondary">
+												<Pin className="w-3 h-3" />
+												مهم و فوری
+											</span>
+										)}
+										<span className="flex items-center gap-1 text-xs text-text-muted">
+											<Calendar className="w-3.5 h-3.5 text-secondary" />
+											<span>
+												{formatJalaliDate(
+													ann.publishedAt || ann.createdAt || new Date(),
+												)}
+											</span>
 										</span>
+									</div>
+									{ann.announcementNumber ? (
+										<span className="text-[11px] font-mono text-text-muted bg-canvas px-2 py-0.5 rounded-md">
+											{ann.announcementNumber}
+										</span>
+									) : (
+										<Bell className="w-4 h-4 text-text-muted" />
 									)}
-									<span className="flex items-center gap-1 text-xs text-text-muted">
-										<Calendar className="w-3.5 h-3.5 text-secondary" />
-										<span>
-											{formatJalaliDate(
-												ann.publishedAt || ann.createdAt || new Date(),
-											)}
-										</span>
-									</span>
 								</div>
-								<Bell className="w-4 h-4 text-text-muted" />
+
+								<h3 className="font-bold text-base sm:text-lg text-primary mb-2 leading-snug">
+									{ann.title}
+								</h3>
+
+								<p className="text-xs sm:text-sm text-text-muted leading-relaxed">
+									{ann.summary || ann.content}
+								</p>
 							</div>
-
-							<h3 className="font-bold text-base sm:text-lg text-primary mb-2 leading-snug">
-								{ann.title}
-							</h3>
-
-							<p className="text-xs sm:text-sm text-text-muted leading-relaxed">
-								{ann.summary || ann.content}
-							</p>
 						</article>
 					))
 				) : (
-					<div className="bg-surface rounded-3xl p-12 text-center text-text-muted border border-outline-variant/60">
+					<div className="col-span-full bg-surface rounded-3xl p-12 text-center text-text-muted border border-outline-variant/60">
 						در حال حاضر اطلاعیه جدیدی منتشر نشده است.
 					</div>
 				)}

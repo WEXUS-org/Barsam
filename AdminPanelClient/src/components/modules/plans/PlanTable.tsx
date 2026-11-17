@@ -11,10 +11,10 @@ interface PlanTableProps {
 }
 
 const categoryLabels: Record<string, string> = {
-	VEHICLE_LEASING: 'لیزینگ خودرو',
+	VEHICLE_LEASING: 'لیزینگ خودروهای سواری',
 	WORKING_CAPITAL: 'سرمایه در گردش',
-	COMMERCIAL_VEHICLE: 'خودروهای تجاری',
-	OTHER: 'سایر',
+	COMMERCIAL_VEHICLE: 'خودروهای کار و تجاری',
+	OTHER: 'طرح‌های اختصاصی',
 }
 
 export function PlanTable({ plans }: PlanTableProps) {

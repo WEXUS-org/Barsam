@@ -122,7 +122,9 @@ export default async function HomePage({
 
 				<div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 					{plans && plans.length > 0 ? (
-						plans.map((plan: any) => <PlanCard key={plan._id} plan={plan} />)
+						plans.map((plan: any, index: number) => (
+							<PlanCard key={plan._id} plan={plan} index={index} />
+						))
 					) : (
 						<div className="col-span-full bg-surface rounded-3xl p-8 text-center text-text-muted border border-outline-variant/60">
 							در حال حاضر طرح فعالی جهت نمایش وجود ندارد.
