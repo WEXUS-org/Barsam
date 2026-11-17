@@ -17,17 +17,15 @@ interface PlanOption {
 }
 
 interface ApplicationFormProps {
-	plans: PlanOption[]
+	plans?: PlanOption[]
 	preSelectedPlanId?: string
 }
 
-export function ApplicationForm({ plans = [], preSelectedPlanId }: ApplicationFormProps) {
-	const [selectedPlanId, setSelectedPlanId] = React.useState(preSelectedPlanId || '')
+export function ApplicationForm({}: ApplicationFormProps = {}) {
 	const [fullName, setFullName] = React.useState('')
 	const [nationalId, setNationalId] = React.useState('')
 	const [phone, setPhone] = React.useState('')
 	const [requestedAmount, setRequestedAmount] = React.useState('500000000')
-	const [repaymentMonths, setRepaymentMonths] = React.useState('24')
 	const [vehicleDetails, setVehicleDetails] = React.useState('')
 	const [description, setDescription] = React.useState('')
 
@@ -35,12 +33,6 @@ export function ApplicationForm({ plans = [], preSelectedPlanId }: ApplicationFo
 	const [isSubmittingOtp, setIsSubmittingOtp] = React.useState(false)
 	const [isOtpModalOpen, setIsOtpModalOpen] = React.useState(false)
 	const [trackingResult, setTrackingResult] = React.useState<string | null>(null)
-
-	React.useEffect(() => {
-		if (preSelectedPlanId) {
-			setSelectedPlanId(preSelectedPlanId)
-		}
-	}, [preSelectedPlanId])
 
 	const handleRequestOtp = async (e: React.FormEvent) => {
 		e.preventDefault()
@@ -50,9 +42,9 @@ export function ApplicationForm({ plans = [], preSelectedPlanId }: ApplicationFo
 			newErrors.fullName = true
 			toast.error('لطفاً نام و نام خانوادگی خود را کامل وارد نمایید.')
 		}
-		if (!nationalId || nationalId.length !== 10) {
+		if (nationalId && nationalId.length !== 10) {
 			newErrors.nationalId = true
-			toast.error('کد ملی باید دقیقاً ۱۰ رقم باشد.')
+			toast.error('کد ملی در صورت ورود باید دقیقاً ۱۰ رقم باشد.')
 		}
 		if (!phone || !/^(?:09|\+989)\d{9}$/.test(phone)) {
 			newErrors.phone = true
@@ -88,11 +80,9 @@ export function ApplicationForm({ plans = [], preSelectedPlanId }: ApplicationFo
 	const handleVerifyAndSubmit = async (otpCode: string) => {
 		const formData = new FormData()
 		formData.append('fullName', fullName)
-		formData.append('nationalId', nationalId)
+		if (nationalId) formData.append('nationalId', nationalId)
 		formData.append('phone', phone)
-		formData.append('planId', selectedPlanId)
 		formData.append('requestedAmount', requestedAmount)
-		formData.append('repaymentPeriodMonths', repaymentMonths)
 		formData.append('otpCode', otpCode)
 		if (vehicleDetails) formData.append('vehicleDetails', vehicleDetails)
 		if (description) formData.append('description', description)
@@ -110,12 +100,10 @@ export function ApplicationForm({ plans = [], preSelectedPlanId }: ApplicationFo
 
 	const handleReset = () => {
 		setTrackingResult(null)
-		setSelectedPlanId(preSelectedPlanId || '')
 		setFullName('')
 		setNationalId('')
 		setPhone('')
 		setRequestedAmount('500000000')
-		setRepaymentMonths('24')
 		setVehicleDetails('')
 		setDescription('')
 		setErrors({})
@@ -149,7 +137,8 @@ export function ApplicationForm({ plans = [], preSelectedPlanId }: ApplicationFo
 
 					<div className="space-y-1.5">
 						<label className="block text-sm font-medium text-primary">
-							کد ملی (۱۰ رقم)
+							کد ملی (۱۰ رقم){' '}
+							<span className="text-xs text-text-muted font-normal">(اختیاری)</span>
 						</label>
 						<Input
 							value={nationalId}
@@ -164,7 +153,6 @@ export function ApplicationForm({ plans = [], preSelectedPlanId }: ApplicationFo
 							placeholder="0012345678"
 							dir="ltr"
 							maxLength={10}
-							required
 						/>
 					</div>
 
@@ -190,24 +178,6 @@ export function ApplicationForm({ plans = [], preSelectedPlanId }: ApplicationFo
 
 					<div className="space-y-1.5">
 						<label className="block text-sm font-medium text-primary">
-							طرح تسهیلاتی مورد نظر
-						</label>
-						<select
-							value={selectedPlanId}
-							onChange={(e) => setSelectedPlanId(e.target.value)}
-							className="w-full min-h-[44px] px-4 rounded-xl bg-canvas text-primary text-sm outline-none border border-outline-variant/60 focus:border-primary focus:bg-surface cursor-pointer"
-						>
-							<option value="">طرح عمومی تسهیلات برسام</option>
-							{plans.map((p) => (
-								<option key={p._id} value={p._id}>
-									{p.title}
-								</option>
-							))}
-						</select>
-					</div>
-
-					<div className="space-y-1.5">
-						<label className="block text-sm font-medium text-primary">
 							مبلغ درخواستی (تومان):{' '}
 							<span className="text-secondary font-bold">
 								{formatPrice(requestedAmount)}
@@ -225,23 +195,6 @@ export function ApplicationForm({ plans = [], preSelectedPlanId }: ApplicationFo
 							placeholder="500000000"
 							required
 						/>
-					</div>
-
-					<div className="space-y-1.5">
-						<label className="block text-sm font-medium text-primary">
-							مدت بازپرداخت
-						</label>
-						<select
-							value={repaymentMonths}
-							onChange={(e) => setRepaymentMonths(e.target.value)}
-							className="w-full min-h-[44px] px-4 rounded-xl bg-canvas text-primary text-sm outline-none border border-outline-variant/60 focus:border-primary focus:bg-surface cursor-pointer"
-						>
-							<option value="12">۱۲ ماهه (۱ سال)</option>
-							<option value="24">۲۴ ماهه (۲ سال)</option>
-							<option value="36">۳۶ ماهه (۳ سال)</option>
-							<option value="48">۴۸ ماهه (۴ سال)</option>
-							<option value="60">۶۰ ماهه (۵ سال)</option>
-						</select>
 					</div>
 				</div>
 

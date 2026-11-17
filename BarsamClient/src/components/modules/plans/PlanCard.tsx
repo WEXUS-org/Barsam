@@ -101,13 +101,13 @@ export function PlanCard({ plan }: PlanCardProps) {
 
 			{/* Action Button */}
 			<div className="pt-2">
-				<Link href={`/?planId=${plan._id}#apply`} className="block w-full">
+				<Link href="/#apply" className="block w-full">
 					<Button
 						className="w-full flex items-center justify-center gap-2"
 						variant="primary"
 						size="md"
 					>
-						<span>ثبت درخواست این طرح</span>
+						<span>ثبت درخواست تسهیلات</span>
 						<ArrowLeft className="w-4 h-4" />
 					</Button>
 				</Link>

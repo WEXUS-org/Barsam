@@ -53,10 +53,15 @@ export async function requestApplicationOtpAction(
 
 const SubmitApplicationSchema = z.object({
 	fullName: z.string().min(3, 'Full name must be at least 3 characters'),
-	nationalId: z.string().length(10, 'National ID must be exactly 10 digits'),
+	nationalId: z
+		.string()
+		.optional()
+		.refine((val) => !val || val.length === 10, {
+			message: 'National ID must be exactly 10 digits',
+		}),
 	phone: z.string().regex(/^(?:09|\+989)\d{9}$/, 'Invalid mobile phone number format'),
 	requestedAmount: z.coerce.number().positive('Requested amount must be greater than zero'),
-	repaymentPeriodMonths: z.coerce.number().int().min(6).max(60),
+	repaymentPeriodMonths: z.coerce.number().int().min(6).max(60).optional(),
 	planId: z.string().optional(),
 	otpCode: z.string().length(5, 'OTP verification code must be exactly 5 digits'),
 	vehicleDetails: z.string().optional(),
@@ -111,8 +116,11 @@ export async function submitApplicationAction(
 		applicantName: fullName,
 		phone: normalizedPhone,
 		code: otpCode,
-		nationalId,
 		notes: consolidatedNotes || undefined,
+	}
+
+	if (nationalId && nationalId.trim() !== '') {
+		payload.nationalId = nationalId.trim()
 	}
 
 	if (planId && planId.trim() !== '') {

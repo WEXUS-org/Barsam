@@ -146,7 +146,7 @@ export default async function HomePage({
 					</p>
 				</div>
 				<div className="max-w-2xl mx-auto">
-					<ApplicationForm plans={plans || []} preSelectedPlanId={params.planId} />
+					<ApplicationForm />
 				</div>
 			</section>
 
