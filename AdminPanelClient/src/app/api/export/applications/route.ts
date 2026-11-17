@@ -5,7 +5,19 @@ import { env } from '@/config/env'
 export async function GET(request: NextRequest) {
 	try {
 		const cookieStore = await cookies()
-		const cookieHeader = cookieStore.toString()
+		const rawCookie = request.headers.get('cookie') || ''
+		const cookieHeader =
+			(rawCookie ? rawCookie.replace(/s%253A/g, 's:') : '') ||
+			cookieStore
+				.getAll()
+				.map((c) => {
+					let val = c.value
+					if (val.startsWith('s%3A') || val.startsWith('s%253A')) {
+						val = decodeURIComponent(decodeURIComponent(val))
+					}
+					return `${c.name}=${val}`
+				})
+				.join('; ')
 
 		const headersList = request.headers
 		const clientIp =

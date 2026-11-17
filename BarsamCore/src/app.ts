@@ -37,6 +37,14 @@ app.use(
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 
+// Normalize session cookies (e.g. from upstream proxies or Next.js clients that double URL-encode colons)
+app.use((req, _res, next) => {
+	if (req.headers.cookie && req.headers.cookie.includes('s%253A')) {
+		req.headers.cookie = req.headers.cookie.replace(/s%253A/g, 's%3A')
+	}
+	next()
+})
+
 // Session Management (MongoDB Store)
 app.use(
 	session({

@@ -22,7 +22,9 @@ export function ExcelExportButton({
 			})
 
 			const url = `/api/export/applications${params.toString() ? `?${params.toString()}` : ''}`
-			const response = await fetch(url)
+			const response = await fetch(url, {
+				credentials: 'include',
+			})
 
 			if (!response.ok) {
 				throw new Error('Export failed')

@@ -117,7 +117,11 @@ export async function loginPasswordAction(
 				new RegExp(`${env.SESSION_COOKIE_NAME}=([^;]+)`),
 			)
 			if (sidMatch) {
-				cookieStore.set(env.SESSION_COOKIE_NAME, sidMatch[1], {
+				const rawCookieVal = sidMatch[1]
+				const cookieVal = rawCookieVal.startsWith('s%3A')
+					? decodeURIComponent(rawCookieVal)
+					: rawCookieVal
+				cookieStore.set(env.SESSION_COOKIE_NAME, cookieVal, {
 					httpOnly: true,
 					secure: process.env.NODE_ENV === 'production',
 					sameSite: 'lax',
@@ -212,7 +216,11 @@ export async function verify2FaAction(
 				new RegExp(`${env.SESSION_COOKIE_NAME}=([^;]+)`),
 			)
 			if (sidMatch) {
-				cookieStore.set(env.SESSION_COOKIE_NAME, sidMatch[1], {
+				const rawCookieVal = sidMatch[1]
+				const cookieVal = rawCookieVal.startsWith('s%3A')
+					? decodeURIComponent(rawCookieVal)
+					: rawCookieVal
+				cookieStore.set(env.SESSION_COOKIE_NAME, cookieVal, {
 					httpOnly: true,
 					secure: process.env.NODE_ENV === 'production',
 					sameSite: 'lax',

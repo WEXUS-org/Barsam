@@ -13,7 +13,13 @@ export async function serverFetch<T>(
 			const cookieStore = await cookies()
 			cookieHeader = cookieStore
 				.getAll()
-				.map((c) => `${c.name}=${c.value}`)
+				.map((c) => {
+					let val = c.value
+					if (val.startsWith('s%3A') || val.startsWith('s%253A')) {
+						val = decodeURIComponent(decodeURIComponent(val))
+					}
+					return `${c.name}=${val}`
+				})
 				.join('; ')
 		} catch {}
 
