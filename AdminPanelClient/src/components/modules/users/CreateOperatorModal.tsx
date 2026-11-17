@@ -16,10 +16,40 @@ export function CreateOperatorModal() {
 		null,
 	)
 
+	const initialFormState = {
+		name: '',
+		phone: '',
+		email: '',
+		password: '',
+		status: 'ACTIVE',
+		twoFactorEnabled: false,
+	}
+	const [formData, setFormData] = useState(initialFormState)
+
+	const handleChange = (
+		e: React.ChangeEvent<
+			HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+		>,
+	) => {
+		const { name, value, type } = e.target
+		if (type === 'checkbox') {
+			setFormData((prev) => ({
+				...prev,
+				[name]: (e.target as HTMLInputElement).checked,
+			}))
+		} else {
+			setFormData((prev) => ({
+				...prev,
+				[name]: value,
+			}))
+		}
+	}
+
 	useEffect(() => {
 		if (state?.message) {
 			if (state.success) {
 				toast.success(state.message)
+				setFormData(initialFormState)
 				setIsOpen(false)
 			} else {
 				toast.error(state.message)
@@ -53,6 +83,8 @@ export function CreateOperatorModal() {
 						</label>
 						<Input
 							name="name"
+							value={formData.name}
+							onChange={handleChange}
 							placeholder="مثال: علی احمدی"
 							hasError={!!state?.errors?.name}
 							required
@@ -67,6 +99,8 @@ export function CreateOperatorModal() {
 							name="phone"
 							type="tel"
 							dir="ltr"
+							value={formData.phone}
+							onChange={handleChange}
 							placeholder="09120000000"
 							hasError={!!state?.errors?.phone}
 							required
@@ -81,6 +115,8 @@ export function CreateOperatorModal() {
 							name="email"
 							type="email"
 							dir="ltr"
+							value={formData.email}
+							onChange={handleChange}
 							placeholder="operator@barsam.ir"
 							hasError={!!state?.errors?.email}
 						/>
@@ -93,6 +129,8 @@ export function CreateOperatorModal() {
 						<Input
 							name="password"
 							type="password"
+							value={formData.password}
+							onChange={handleChange}
 							placeholder="••••••••"
 							hasError={!!state?.errors?.password}
 							required
@@ -103,7 +141,11 @@ export function CreateOperatorModal() {
 						<label className="mb-1.5 block text-xs font-semibold text-gray-700">
 							وضعیت حساب
 						</label>
-						<Select name="status" defaultValue="ACTIVE">
+						<Select
+							name="status"
+							value={formData.status}
+							onChange={handleChange}
+						>
 							<option value="ACTIVE">فعال</option>
 							<option value="DEACTIVATED">غیرفعال موقت</option>
 						</Select>
@@ -115,6 +157,8 @@ export function CreateOperatorModal() {
 								type="checkbox"
 								name="twoFactorEnabled"
 								value="true"
+								checked={formData.twoFactorEnabled}
+								onChange={handleChange}
 								className="h-4 w-4 rounded border-gray-300 text-[#0B132B] focus:ring-[#0B132B]"
 							/>
 							<span>

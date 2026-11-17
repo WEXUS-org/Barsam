@@ -32,6 +32,20 @@ export function ContactMessageModal({
 		null,
 	)
 
+	const [status, setStatus] = React.useState<ContactStatus>(
+		contact?.status || 'PENDING',
+	)
+	const [adminNotes, setAdminNotes] = React.useState(
+		contact?.adminNotes || '',
+	)
+
+	useEffect(() => {
+		if (contact) {
+			setStatus(contact.status)
+			setAdminNotes(contact.adminNotes || '')
+		}
+	}, [contact])
+
 	useEffect(() => {
 		if (state?.message) {
 			if (state.success) {
@@ -80,7 +94,10 @@ export function ContactMessageModal({
 						</label>
 						<Select
 							name="status"
-							defaultValue={contact.status}
+							value={status}
+							onChange={(e) =>
+								setStatus(e.target.value as ContactStatus)
+							}
 							required
 						>
 							{statusOptions.map((opt) => (
@@ -98,7 +115,8 @@ export function ContactMessageModal({
 						<textarea
 							name="adminNotes"
 							rows={3}
-							defaultValue={contact.adminNotes || ''}
+							value={adminNotes}
+							onChange={(e) => setAdminNotes(e.target.value)}
 							placeholder="ثبت نتیجه تماس تلفنی یا پاسخ داده شده..."
 							className="block w-full rounded-xl border border-gray-200 bg-white p-3 text-xs text-[#0B132B] placeholder:text-gray-400 focus:border-[#0B132B] focus:outline-none focus:ring-2 focus:ring-[#0B132B]/10"
 						/>

@@ -13,6 +13,9 @@ export function LoginForm() {
 	const router = useRouter()
 	const [requires2fa, setRequires2fa] = useState(false)
 	const [preAuthToken, setPreAuthToken] = useState('')
+	const [phone, setPhone] = useState('')
+	const [password, setPassword] = useState('')
+	const [code, setCode] = useState('')
 
 	// Password Login Action State
 	const [loginState, loginAction, isLoginPending] = useActionState(
@@ -98,6 +101,8 @@ export function LoginForm() {
 								<Input
 									name="phone"
 									type="tel"
+									value={phone}
+									onChange={(e) => setPhone(e.target.value)}
 									dir="ltr"
 									placeholder="09120000000"
 									hasError={!!loginState?.errors?.phone}
@@ -117,6 +122,10 @@ export function LoginForm() {
 								<Input
 									name="password"
 									type="password"
+									value={password}
+									onChange={(e) =>
+										setPassword(e.target.value)
+									}
 									placeholder="••••••••"
 									hasError={!!loginState?.errors?.password}
 									required
@@ -163,6 +172,8 @@ export function LoginForm() {
 								inputMode="numeric"
 								maxLength={5}
 								dir="ltr"
+								value={code}
+								onChange={(e) => setCode(e.target.value)}
 								placeholder="12345"
 								hasError={!!verifyState?.errors?.code}
 								required

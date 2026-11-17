@@ -30,6 +30,16 @@ export function UserStatusModal({
 		null,
 	)
 
+	const [status, setStatus] = React.useState<UserStatus>(
+		user?.status || 'ACTIVE',
+	)
+
+	useEffect(() => {
+		if (user) {
+			setStatus(user.status)
+		}
+	}, [user])
+
 	useEffect(() => {
 		if (state?.message) {
 			if (state.success) {
@@ -58,7 +68,14 @@ export function UserStatusModal({
 					<label className="mb-1.5 block text-xs font-semibold text-gray-700">
 						وضعیت جدید
 					</label>
-					<Select name="status" defaultValue={user.status} required>
+					<Select
+						name="status"
+						value={status}
+						onChange={(e) =>
+							setStatus(e.target.value as UserStatus)
+						}
+						required
+					>
 						{statusOptions.map((opt) => (
 							<option key={opt.value} value={opt.value}>
 								{opt.label}

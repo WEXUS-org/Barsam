@@ -28,6 +28,36 @@ export function ArticleForm({ article }: ArticleFormProps) {
 
 	const [state, formAction, isPending] = useActionState(boundAction, null)
 
+	const [formData, setFormData] = useState({
+		title: article?.title || '',
+		slug: article?.slug || '',
+		category: article?.category || 'راهنمای تسهیلات',
+		excerpt: article?.excerpt || '',
+		coverImage: article?.coverImage || '',
+		tags: article?.tags?.join(', ') || '',
+		readTimeMinutes: (article?.readTimeMinutes || 5).toString(),
+		isPublished: article?.isPublished ?? true,
+	})
+
+	const handleChange = (
+		e: React.ChangeEvent<
+			HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+		>,
+	) => {
+		const { name, value, type } = e.target
+		if (type === 'checkbox') {
+			setFormData((prev) => ({
+				...prev,
+				[name]: (e.target as HTMLInputElement).checked,
+			}))
+		} else {
+			setFormData((prev) => ({
+				...prev,
+				[name]: value,
+			}))
+		}
+	}
+
 	useEffect(() => {
 		if (state?.message) {
 			if (state.success) {
@@ -68,7 +98,8 @@ export function ArticleForm({ article }: ArticleFormProps) {
 						</label>
 						<Input
 							name="title"
-							defaultValue={article?.title || ''}
+							value={formData.title}
+							onChange={handleChange}
 							placeholder="عنوان جذاب و کامل مقاله..."
 							hasError={!!state?.errors?.title}
 							required
@@ -82,7 +113,8 @@ export function ArticleForm({ article }: ArticleFormProps) {
 						<Input
 							name="slug"
 							dir="ltr"
-							defaultValue={article?.slug || ''}
+							value={formData.slug}
+							onChange={handleChange}
 							placeholder="guide-to-vehicle-leasing"
 							hasError={!!state?.errors?.slug}
 							required
@@ -95,9 +127,8 @@ export function ArticleForm({ article }: ArticleFormProps) {
 						</label>
 						<Input
 							name="category"
-							defaultValue={
-								article?.category || 'راهنمای تسهیلات'
-							}
+							value={formData.category}
+							onChange={handleChange}
 							placeholder="مثال: آموزش، تسهیلات، سرمایه‌گذاری"
 						/>
 					</div>
@@ -109,7 +140,8 @@ export function ArticleForm({ article }: ArticleFormProps) {
 						<textarea
 							name="excerpt"
 							rows={2}
-							defaultValue={article?.excerpt || ''}
+							value={formData.excerpt}
+							onChange={handleChange}
 							placeholder="خلاصه کوتاه جهت نمایش در پیش‌نمایش و موتورهای جستجو..."
 							className="block w-full rounded-xl border border-gray-200 bg-white p-3 text-xs text-[#0B132B] placeholder:text-gray-400 focus:border-[#0B132B] focus:outline-none focus:ring-2 focus:ring-[#0B132B]/10"
 							required
@@ -123,7 +155,8 @@ export function ArticleForm({ article }: ArticleFormProps) {
 						<Input
 							name="coverImage"
 							dir="ltr"
-							defaultValue={article?.coverImage || ''}
+							value={formData.coverImage}
+							onChange={handleChange}
 							placeholder="https://example.com/cover.jpg"
 						/>
 					</div>
@@ -134,7 +167,8 @@ export function ArticleForm({ article }: ArticleFormProps) {
 						</label>
 						<Input
 							name="tags"
-							defaultValue={article?.tags?.join(', ') || ''}
+							value={formData.tags}
+							onChange={handleChange}
 							placeholder="لیزینگ, خودرو, وام بانکی"
 						/>
 					</div>
@@ -146,7 +180,8 @@ export function ArticleForm({ article }: ArticleFormProps) {
 						<Input
 							name="readTimeMinutes"
 							type="number"
-							defaultValue={article?.readTimeMinutes || 5}
+							value={formData.readTimeMinutes}
+							onChange={handleChange}
 							dir="ltr"
 							min={1}
 						/>
@@ -158,7 +193,8 @@ export function ArticleForm({ article }: ArticleFormProps) {
 								type="checkbox"
 								name="isPublished"
 								value="true"
-								defaultChecked={article?.isPublished ?? true}
+								checked={formData.isPublished}
+								onChange={handleChange}
 								className="h-4 w-4 rounded border-gray-300 text-[#0B132B] focus:ring-[#0B132B]"
 							/>
 							<span>انتشار عمومی بلافاصله پس از ذخیره</span>

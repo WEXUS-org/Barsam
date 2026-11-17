@@ -25,6 +25,35 @@ export function AnnouncementForm({ announcement }: AnnouncementFormProps) {
 
 	const [state, formAction, isPending] = useActionState(boundAction, null)
 
+	const [formData, setFormData] = React.useState({
+		title: announcement?.title || '',
+		slug: announcement?.slug || '',
+		announcementNumber: announcement?.announcementNumber || '',
+		summary: announcement?.summary || '',
+		content: announcement?.content || '',
+		isPinned: announcement?.isPinned ?? false,
+		isPublished: announcement?.isPublished ?? true,
+	})
+
+	const handleChange = (
+		e: React.ChangeEvent<
+			HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+		>,
+	) => {
+		const { name, value, type } = e.target
+		if (type === 'checkbox') {
+			setFormData((prev) => ({
+				...prev,
+				[name]: (e.target as HTMLInputElement).checked,
+			}))
+		} else {
+			setFormData((prev) => ({
+				...prev,
+				[name]: value,
+			}))
+		}
+	}
+
 	useEffect(() => {
 		if (state?.message) {
 			if (state.success) {
@@ -69,7 +98,8 @@ export function AnnouncementForm({ announcement }: AnnouncementFormProps) {
 						</label>
 						<Input
 							name="title"
-							defaultValue={announcement?.title || ''}
+							value={formData.title}
+							onChange={handleChange}
 							placeholder="مثال: تغییر سقف تسهیلات طرح لیزینگ خودروهای سواری"
 							hasError={!!state?.errors?.title}
 							required
@@ -83,7 +113,8 @@ export function AnnouncementForm({ announcement }: AnnouncementFormProps) {
 						<Input
 							name="slug"
 							dir="ltr"
-							defaultValue={announcement?.slug || ''}
+							value={formData.slug}
+							onChange={handleChange}
 							placeholder="leasing-limit-update-1403"
 							hasError={!!state?.errors?.slug}
 							required
@@ -97,9 +128,8 @@ export function AnnouncementForm({ announcement }: AnnouncementFormProps) {
 						<Input
 							name="announcementNumber"
 							dir="ltr"
-							defaultValue={
-								announcement?.announcementNumber || ''
-							}
+							value={formData.announcementNumber}
+							onChange={handleChange}
 							placeholder="BRS-1403-108"
 						/>
 					</div>
@@ -111,7 +141,8 @@ export function AnnouncementForm({ announcement }: AnnouncementFormProps) {
 						<textarea
 							name="summary"
 							rows={2}
-							defaultValue={announcement?.summary || ''}
+							value={formData.summary}
+							onChange={handleChange}
 							placeholder="توضیح کوتاه و سریع درباره محتوای این اطلاعیه..."
 							className="block w-full rounded-xl border border-gray-200 bg-white p-3 text-xs text-[#0B132B] placeholder:text-gray-400 focus:border-[#0B132B] focus:outline-none focus:ring-2 focus:ring-[#0B132B]/10"
 							required
@@ -125,7 +156,8 @@ export function AnnouncementForm({ announcement }: AnnouncementFormProps) {
 						<textarea
 							name="content"
 							rows={6}
-							defaultValue={announcement?.content || ''}
+							value={formData.content}
+							onChange={handleChange}
 							placeholder="مشروح کامل متن بخشنامه و شرایط اجرایی..."
 							className="block w-full rounded-2xl border border-gray-200 bg-white p-4 text-xs text-[#0B132B] placeholder:text-gray-400 focus:border-[#0B132B] focus:outline-none focus:ring-2 focus:ring-[#0B132B]/10 leading-relaxed"
 							required
@@ -138,7 +170,8 @@ export function AnnouncementForm({ announcement }: AnnouncementFormProps) {
 								type="checkbox"
 								name="isPinned"
 								value="true"
-								defaultChecked={announcement?.isPinned ?? false}
+								checked={formData.isPinned}
+								onChange={handleChange}
 								className="h-4 w-4 rounded border-gray-300 text-[#0B132B] focus:ring-[#0B132B]"
 							/>
 							<span>سنجاق (پین) در بالای لیست اطلاعیه‌ها</span>
@@ -149,9 +182,8 @@ export function AnnouncementForm({ announcement }: AnnouncementFormProps) {
 								type="checkbox"
 								name="isPublished"
 								value="true"
-								defaultChecked={
-									announcement?.isPublished ?? true
-								}
+								checked={formData.isPublished}
+								onChange={handleChange}
 								className="h-4 w-4 rounded border-gray-300 text-[#0B132B] focus:ring-[#0B132B]"
 							/>
 							<span>انتشار فوری</span>

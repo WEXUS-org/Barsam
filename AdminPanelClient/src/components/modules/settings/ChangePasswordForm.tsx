@@ -13,10 +13,38 @@ export function ChangePasswordForm() {
 		null,
 	)
 
+	const initialFormState = {
+		oldPassword: '',
+		newPassword: '',
+		confirmPassword: '',
+		revokeAll: true,
+	}
+	const [formData, setFormData] = React.useState(initialFormState)
+
+	const handleChange = (
+		e: React.ChangeEvent<
+			HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+		>,
+	) => {
+		const { name, value, type } = e.target
+		if (type === 'checkbox') {
+			setFormData((prev) => ({
+				...prev,
+				[name]: (e.target as HTMLInputElement).checked,
+			}))
+		} else {
+			setFormData((prev) => ({
+				...prev,
+				[name]: value,
+			}))
+		}
+	}
+
 	useEffect(() => {
 		if (state?.message) {
 			if (state.success) {
 				toast.success('کلمه عبور شما با موفقیت تغییر یافت.')
+				setFormData(initialFormState)
 			} else {
 				toast.error(state.message)
 			}
@@ -48,6 +76,8 @@ export function ChangePasswordForm() {
 					<Input
 						name="oldPassword"
 						type="password"
+						value={formData.oldPassword}
+						onChange={handleChange}
 						placeholder="••••••••"
 						hasError={!!state?.errors?.oldPassword}
 						required
@@ -62,6 +92,8 @@ export function ChangePasswordForm() {
 						<Input
 							name="newPassword"
 							type="password"
+							value={formData.newPassword}
+							onChange={handleChange}
 							placeholder="••••••••"
 							hasError={!!state?.errors?.newPassword}
 							required
@@ -75,6 +107,8 @@ export function ChangePasswordForm() {
 						<Input
 							name="confirmPassword"
 							type="password"
+							value={formData.confirmPassword}
+							onChange={handleChange}
 							placeholder="••••••••"
 							hasError={!!state?.errors?.confirmPassword}
 							required
@@ -88,7 +122,8 @@ export function ChangePasswordForm() {
 							type="checkbox"
 							name="revokeAll"
 							value="true"
-							defaultChecked
+							checked={formData.revokeAll}
+							onChange={handleChange}
 							className="h-4 w-4 rounded border-gray-300 text-[#0B132B] focus:ring-[#0B132B]"
 						/>
 						<span>

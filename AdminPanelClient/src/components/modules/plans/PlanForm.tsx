@@ -23,6 +23,42 @@ export function PlanForm({ plan }: PlanFormProps) {
 
 	const [state, formAction, isPending] = useActionState(boundAction, null)
 
+	const [formData, setFormData] = React.useState({
+		title: plan?.title || '',
+		slug: plan?.slug || '',
+		subtitle: plan?.subtitle || '',
+		category: plan?.category || 'VEHICLE_LEASING',
+		acceptanceStatus: plan?.acceptanceStatus || 'ACCEPTING',
+		maxAmountTomans: plan?.maxAmountTomans?.toString() || '',
+		maxAmountText: plan?.maxAmountText || '',
+		minRepaymentMonths: (plan?.minRepaymentMonths ?? 12).toString(),
+		maxRepaymentMonths: (plan?.maxRepaymentMonths ?? 36).toString(),
+		repaymentText: plan?.repaymentText || '',
+		priority: (plan?.priority ?? 0).toString(),
+		isActive: plan?.isActive ?? true,
+		requiredDocuments: plan?.requiredDocuments?.join('\n') || '',
+		description: plan?.description || '',
+	})
+
+	const handleChange = (
+		e: React.ChangeEvent<
+			HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+		>,
+	) => {
+		const { name, value, type } = e.target
+		if (type === 'checkbox') {
+			setFormData((prev) => ({
+				...prev,
+				[name]: (e.target as HTMLInputElement).checked,
+			}))
+		} else {
+			setFormData((prev) => ({
+				...prev,
+				[name]: value,
+			}))
+		}
+	}
+
 	useEffect(() => {
 		if (state?.message) {
 			if (state.success) {
@@ -65,7 +101,8 @@ export function PlanForm({ plan }: PlanFormProps) {
 						</label>
 						<Input
 							name="title"
-							defaultValue={plan?.title || ''}
+							value={formData.title}
+							onChange={handleChange}
 							placeholder="مثال: تسهیلات خرید خودرو اقساطی"
 							hasError={!!state?.errors?.title}
 							required
@@ -79,7 +116,8 @@ export function PlanForm({ plan }: PlanFormProps) {
 						<Input
 							name="slug"
 							dir="ltr"
-							defaultValue={plan?.slug || ''}
+							value={formData.slug}
+							onChange={handleChange}
 							placeholder="car-leasing-plan"
 							hasError={!!state?.errors?.slug}
 							required
@@ -92,7 +130,8 @@ export function PlanForm({ plan }: PlanFormProps) {
 						</label>
 						<Input
 							name="subtitle"
-							defaultValue={plan?.subtitle || ''}
+							value={formData.subtitle}
+							onChange={handleChange}
 							placeholder="ویژه اشخاص حقیقی و حقوقی با کارمزد مصوب"
 							hasError={!!state?.errors?.subtitle}
 							required
@@ -105,7 +144,8 @@ export function PlanForm({ plan }: PlanFormProps) {
 						</label>
 						<Select
 							name="category"
-							defaultValue={plan?.category || 'VEHICLE_LEASING'}
+							value={formData.category}
+							onChange={handleChange}
 							required
 						>
 							<option value="VEHICLE_LEASING">
@@ -127,7 +167,8 @@ export function PlanForm({ plan }: PlanFormProps) {
 						</label>
 						<Select
 							name="acceptanceStatus"
-							defaultValue={plan?.acceptanceStatus || 'ACCEPTING'}
+							value={formData.acceptanceStatus}
+							onChange={handleChange}
 						>
 							<option value="ACCEPTING">در حال پذیرش</option>
 							<option value="PAUSED">توقف موقت</option>
@@ -143,7 +184,8 @@ export function PlanForm({ plan }: PlanFormProps) {
 							name="maxAmountTomans"
 							type="number"
 							dir="ltr"
-							defaultValue={plan?.maxAmountTomans || ''}
+							value={formData.maxAmountTomans}
+							onChange={handleChange}
 							placeholder="500000000"
 							hasError={!!state?.errors?.maxAmountTomans}
 							required
@@ -156,7 +198,8 @@ export function PlanForm({ plan }: PlanFormProps) {
 						</label>
 						<Input
 							name="maxAmountText"
-							defaultValue={plan?.maxAmountText || ''}
+							value={formData.maxAmountText}
+							onChange={handleChange}
 							placeholder="تا سقف ۵۰۰ میلیون تومان"
 							hasError={!!state?.errors?.maxAmountText}
 							required
@@ -170,7 +213,8 @@ export function PlanForm({ plan }: PlanFormProps) {
 						<Input
 							name="minRepaymentMonths"
 							type="number"
-							defaultValue={plan?.minRepaymentMonths ?? 12}
+							value={formData.minRepaymentMonths}
+							onChange={handleChange}
 							dir="ltr"
 							hasError={!!state?.errors?.minRepaymentMonths}
 							required
@@ -184,7 +228,8 @@ export function PlanForm({ plan }: PlanFormProps) {
 						<Input
 							name="maxRepaymentMonths"
 							type="number"
-							defaultValue={plan?.maxRepaymentMonths ?? 36}
+							value={formData.maxRepaymentMonths}
+							onChange={handleChange}
 							dir="ltr"
 							hasError={!!state?.errors?.maxRepaymentMonths}
 							required
@@ -197,7 +242,8 @@ export function PlanForm({ plan }: PlanFormProps) {
 						</label>
 						<Input
 							name="repaymentText"
-							defaultValue={plan?.repaymentText || ''}
+							value={formData.repaymentText}
+							onChange={handleChange}
 							placeholder="۱۲ الی ۳۶ ماهه با اقساط منعطف"
 							hasError={!!state?.errors?.repaymentText}
 							required
@@ -211,7 +257,8 @@ export function PlanForm({ plan }: PlanFormProps) {
 						<Input
 							name="priority"
 							type="number"
-							defaultValue={plan?.priority ?? 0}
+							value={formData.priority}
+							onChange={handleChange}
 							dir="ltr"
 						/>
 					</div>
@@ -222,7 +269,8 @@ export function PlanForm({ plan }: PlanFormProps) {
 								type="checkbox"
 								name="isActive"
 								value="true"
-								defaultChecked={plan?.isActive ?? true}
+								checked={formData.isActive}
+								onChange={handleChange}
 								className="h-4 w-4 rounded border-gray-300 text-[#0B132B] focus:ring-[#0B132B]"
 							/>
 							<span>طرح فعال و قابل نمایش باشد</span>
@@ -236,9 +284,8 @@ export function PlanForm({ plan }: PlanFormProps) {
 						<textarea
 							name="requiredDocuments"
 							rows={3}
-							defaultValue={
-								plan?.requiredDocuments?.join('\n') || ''
-							}
+							value={formData.requiredDocuments}
+							onChange={handleChange}
 							placeholder="تصویر کارت ملی&#10;گواهی اشتغال به کار&#10;پرینت حساب بانکی ۳ ماهه"
 							className="block w-full rounded-xl border border-gray-200 bg-white p-3 text-xs text-[#0B132B] placeholder:text-gray-400 focus:border-[#0B132B] focus:outline-none focus:ring-2 focus:ring-[#0B132B]/10"
 						/>
@@ -251,7 +298,8 @@ export function PlanForm({ plan }: PlanFormProps) {
 						<textarea
 							name="description"
 							rows={4}
-							defaultValue={plan?.description || ''}
+							value={formData.description}
+							onChange={handleChange}
 							placeholder="توضیحات و شرایط اختصاصی اعطای تسهیلات..."
 							className="block w-full rounded-xl border border-gray-200 bg-white p-3 text-xs text-[#0B132B] placeholder:text-gray-400 focus:border-[#0B132B] focus:outline-none focus:ring-2 focus:ring-[#0B132B]/10"
 						/>
