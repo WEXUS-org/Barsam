@@ -123,6 +123,83 @@ test('Plans: 1. Validate plan creation schema & rejects invalid input', async ()
 	assert.equal(invalidCatRes.statusCode, 422)
 })
 
+test('Plans: 1b. Validate repayment months requirements (at least one mandatory, min <= max)', async () => {
+	const basePayload = {
+		title: 'طرح تست بازپرداخت',
+		subtitle: 'توضیحات کوتاه',
+		category: 'WORKING_CAPITAL',
+		maxAmountTomans: 200000000,
+		maxAmountText: '۲۰۰ میلیون',
+		repaymentText: 'بازپرداخت منعطف',
+		acceptanceStatusText: 'فعال',
+	}
+
+	// 1. Neither min nor max provided -> 422
+	const neitherRes = await request(
+		'POST',
+		'/api/v1/plans',
+		{ ...basePayload, slug: 'test-neither-repayment' },
+		{ Cookie: adminCookie },
+	)
+	assert.equal(neitherRes.statusCode, 422)
+
+	// 2. Both null / empty -> 422
+	const emptyRepayRes = await request(
+		'POST',
+		'/api/v1/plans',
+		{
+			...basePayload,
+			slug: 'test-empty-repayment',
+			minRepaymentMonths: null,
+			maxRepaymentMonths: null,
+		},
+		{ Cookie: adminCookie },
+	)
+	assert.equal(emptyRepayRes.statusCode, 422)
+
+	// 3. min > max -> 422
+	const invalidOrderRes = await request(
+		'POST',
+		'/api/v1/plans',
+		{
+			...basePayload,
+			slug: 'test-invalid-order',
+			minRepaymentMonths: 36,
+			maxRepaymentMonths: 12,
+		},
+		{ Cookie: adminCookie },
+	)
+	assert.equal(invalidOrderRes.statusCode, 422)
+
+	// 4. Only min provided -> 201
+	const slugOnlyMin = 'test-only-min-repayment'
+	await PlanModel.deleteOne({ slug: slugOnlyMin })
+	const onlyMinRes = await request(
+		'POST',
+		'/api/v1/plans',
+		{ ...basePayload, slug: slugOnlyMin, minRepaymentMonths: 12 },
+		{ Cookie: adminCookie },
+	)
+	assert.equal(onlyMinRes.statusCode, 201)
+	assert.equal(onlyMinRes.body.data.minRepaymentMonths, 12)
+	assert.equal(onlyMinRes.body.data.maxRepaymentMonths, null)
+	await PlanModel.deleteOne({ slug: slugOnlyMin })
+
+	// 5. Only max provided -> 201
+	const slugOnlyMax = 'test-only-max-repayment'
+	await PlanModel.deleteOne({ slug: slugOnlyMax })
+	const onlyMaxRes = await request(
+		'POST',
+		'/api/v1/plans',
+		{ ...basePayload, slug: slugOnlyMax, maxRepaymentMonths: 36 },
+		{ Cookie: adminCookie },
+	)
+	assert.equal(onlyMaxRes.statusCode, 201)
+	assert.equal(onlyMaxRes.body.data.minRepaymentMonths, null)
+	assert.equal(onlyMaxRes.body.data.maxRepaymentMonths, 36)
+	await PlanModel.deleteOne({ slug: slugOnlyMax })
+})
+
 test('Plans: 2. Admin creates valid plan & enforces slug uniqueness (409)', async () => {
 	const slug = 'test-plan-vehicle-leasing-1'
 	await PlanModel.deleteOne({ slug })

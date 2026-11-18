@@ -51,14 +51,53 @@ export const updatePlanValidator: ValidationChain[] = [
 		.withMessage('Max amount text cannot be empty.'),
 
 	body('minRepaymentMonths')
-		.optional()
+		.customSanitizer((v) => (v === '' ? null : v))
+		.optional({ nullable: true })
 		.isInt({ min: 1 })
 		.withMessage('Min repayment months must be an integer greater than 0.'),
 
 	body('maxRepaymentMonths')
-		.optional()
+		.customSanitizer((v) => (v === '' ? null : v))
+		.optional({ nullable: true })
 		.isInt({ min: 1 })
 		.withMessage('Max repayment months must be an integer greater than 0.'),
+
+	body().custom((_, { req }) => {
+		const minProvided =
+			req.body.minRepaymentMonths !== undefined &&
+			req.body.minRepaymentMonths !== ''
+		const maxProvided =
+			req.body.maxRepaymentMonths !== undefined &&
+			req.body.maxRepaymentMonths !== ''
+
+		if (
+			minProvided &&
+			maxProvided &&
+			req.body.minRepaymentMonths === null &&
+			req.body.maxRepaymentMonths === null
+		) {
+			throw new Error(
+				'At least one of minimum or maximum repayment months is required.',
+			)
+		}
+
+		const hasMin = minProvided && req.body.minRepaymentMonths !== null
+		const hasMax = maxProvided && req.body.maxRepaymentMonths !== null
+
+		if (
+			hasMin &&
+			hasMax &&
+			!isNaN(Number(req.body.minRepaymentMonths)) &&
+			!isNaN(Number(req.body.maxRepaymentMonths)) &&
+			Number(req.body.minRepaymentMonths) > Number(req.body.maxRepaymentMonths)
+		) {
+			throw new Error(
+				'Minimum repayment months cannot be greater than maximum repayment months.',
+			)
+		}
+
+		return true
+	}),
 
 	body('repaymentText')
 		.optional()

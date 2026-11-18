@@ -51,8 +51,8 @@ export interface IPlan {
 	category: PlanCategory
 	maxAmountTomans: number
 	maxAmountText: string
-	minRepaymentMonths: number
-	maxRepaymentMonths: number
+	minRepaymentMonths?: number | null
+	maxRepaymentMonths?: number | null
 	repaymentText: string
 	acceptanceStatus: PlanAcceptanceStatus
 	acceptanceStatusText: string

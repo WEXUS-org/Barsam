@@ -31,8 +31,14 @@ export function PlanForm({ plan }: PlanFormProps) {
 		acceptanceStatus: plan?.acceptanceStatus || 'ACCEPTING',
 		maxAmountTomans: plan?.maxAmountTomans?.toString() || '',
 		maxAmountText: plan?.maxAmountText || '',
-		minRepaymentMonths: (plan?.minRepaymentMonths ?? 12).toString(),
-		maxRepaymentMonths: (plan?.maxRepaymentMonths ?? 36).toString(),
+		minRepaymentMonths:
+			plan?.minRepaymentMonths != null
+				? plan.minRepaymentMonths.toString()
+				: '',
+		maxRepaymentMonths:
+			plan?.maxRepaymentMonths != null
+				? plan.maxRepaymentMonths.toString()
+				: '',
 		repaymentText: plan?.repaymentText || '',
 		priority: (plan?.priority ?? 0).toString(),
 		isActive: plan?.isActive ?? true,
@@ -209,6 +215,9 @@ export function PlanForm({ plan }: PlanFormProps) {
 					<div>
 						<label className="mb-1.5 block text-xs font-semibold text-gray-700">
 							حداقل مدت بازپرداخت (ماه)
+							<span className="text-gray-400 font-normal mr-1">
+								(اختیاری در صورت درج حداکثر)
+							</span>
 						</label>
 						<Input
 							name="minRepaymentMonths"
@@ -216,14 +225,22 @@ export function PlanForm({ plan }: PlanFormProps) {
 							value={formData.minRepaymentMonths}
 							onChange={handleChange}
 							dir="ltr"
+							placeholder="مثال: ۱۲"
 							hasError={!!state?.errors?.minRepaymentMonths}
-							required
 						/>
+						{state?.errors?.minRepaymentMonths && (
+							<p className="mt-1 text-xs text-red-500">
+								{state.errors.minRepaymentMonths[0]}
+							</p>
+						)}
 					</div>
 
 					<div>
 						<label className="mb-1.5 block text-xs font-semibold text-gray-700">
 							حداکثر مدت بازپرداخت (ماه)
+							<span className="text-gray-400 font-normal mr-1">
+								(اختیاری در صورت درج حداقل)
+							</span>
 						</label>
 						<Input
 							name="maxRepaymentMonths"
@@ -231,9 +248,14 @@ export function PlanForm({ plan }: PlanFormProps) {
 							value={formData.maxRepaymentMonths}
 							onChange={handleChange}
 							dir="ltr"
+							placeholder="مثال: ۳۶"
 							hasError={!!state?.errors?.maxRepaymentMonths}
-							required
 						/>
+						{state?.errors?.maxRepaymentMonths && (
+							<p className="mt-1 text-xs text-red-500">
+								{state.errors.maxRepaymentMonths[0]}
+							</p>
+						)}
 					</div>
 
 					<div className="sm:col-span-2">

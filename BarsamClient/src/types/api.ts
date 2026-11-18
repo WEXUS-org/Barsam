@@ -35,8 +35,9 @@ export interface ILeasingPlan {
 	category: 'VEHICLE_LEASING' | 'WORKING_CAPITAL' | 'COMMERCIAL_VEHICLE' | 'OTHER'
 	minAmountTomans: number
 	maxAmountTomans: number
-	minRepaymentMonths: number
-	maxRepaymentMonths: number
+	minRepaymentMonths?: number | null
+	maxRepaymentMonths?: number | null
+	repaymentText?: string
 	interestRatePercent: number
 	description?: string
 	requiredDocuments?: string[]

@@ -25,8 +25,8 @@ export interface IPlan extends Document {
 	category: PlanCategory
 	maxAmountTomans: number
 	maxAmountText: string
-	minRepaymentMonths: number
-	maxRepaymentMonths: number
+	minRepaymentMonths?: number | null
+	maxRepaymentMonths?: number | null
 	repaymentText: string
 	acceptanceStatus: PlanAcceptanceStatus
 	acceptanceStatusText: string
@@ -77,13 +77,13 @@ const PlanSchema = new Schema<IPlan>(
 		},
 		minRepaymentMonths: {
 			type: Number,
-			required: true,
 			min: 1,
+			default: null,
 		},
 		maxRepaymentMonths: {
 			type: Number,
-			required: true,
 			min: 1,
+			default: null,
 		},
 		repaymentText: {
 			type: String,

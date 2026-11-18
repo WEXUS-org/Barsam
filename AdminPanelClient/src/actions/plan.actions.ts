@@ -6,44 +6,81 @@ import { serverFetch } from '@/lib/api-client'
 import { ActionResult } from '@/types/api'
 import { IPlan } from '@/types/domain'
 
-const PlanSchema = z.object({
-	title: z.string().min(2, 'Title is required.'),
-	slug: z
-		.string()
-		.min(2, 'Slug is required.')
-		.regex(
-			/^[a-z0-9-]+$/,
-			'Slug must contain only lowercase alphanumeric characters and hyphens.',
-		),
-	subtitle: z.string().min(2, 'Subtitle is required.'),
-	category: z.enum([
-		'VEHICLE_LEASING',
-		'WORKING_CAPITAL',
-		'COMMERCIAL_VEHICLE',
-		'OTHER',
-	]),
-	maxAmountTomans: z.coerce.number().min(0, 'Max amount must be positive.'),
-	maxAmountText: z.string().min(1, 'Max amount text is required.'),
-	minRepaymentMonths: z.coerce
-		.number()
-		.int()
-		.min(1, 'Min repayment months must be at least 1.'),
-	maxRepaymentMonths: z.coerce
-		.number()
-		.int()
-		.min(1, 'Max repayment months must be at least 1.'),
-	repaymentText: z.string().min(1, 'Repayment text is required.'),
-	acceptanceStatus: z
-		.enum(['ACCEPTING', 'PAUSED', 'COMPLETED'])
-		.default('ACCEPTING'),
-	acceptanceStatusText: z
-		.string()
-		.min(1, 'Acceptance status text is required.'),
-	description: z.string().optional(),
-	requiredDocuments: z.string().optional(), // Comma-separated or newline
-	priority: z.coerce.number().int().default(0),
-	isActive: z.boolean().default(true),
-})
+const optionalRepaymentMonth = z.preprocess((val) => {
+	if (val === '' || val === null || val === undefined) return undefined
+	const n = Number(val)
+	return isNaN(n) ? val : n
+}, z.number({ invalid_type_error: 'مدت بازپرداخت باید عدد باشد.' }).int('مدت بازپرداخت باید عدد صحیح باشد.').min(1, 'مدت بازپرداخت باید حداقل ۱ ماه باشد.').optional())
+
+const PlanSchema = z
+	.object({
+		title: z.string().min(2, 'Title is required.'),
+		slug: z
+			.string()
+			.min(2, 'Slug is required.')
+			.regex(
+				/^[a-z0-9-]+$/,
+				'Slug must contain only lowercase alphanumeric characters and hyphens.',
+			),
+		subtitle: z.string().min(2, 'Subtitle is required.'),
+		category: z.enum([
+			'VEHICLE_LEASING',
+			'WORKING_CAPITAL',
+			'COMMERCIAL_VEHICLE',
+			'OTHER',
+		]),
+		maxAmountTomans: z.coerce
+			.number()
+			.min(0, 'Max amount must be positive.'),
+		maxAmountText: z.string().min(1, 'Max amount text is required.'),
+		minRepaymentMonths: optionalRepaymentMonth,
+		maxRepaymentMonths: optionalRepaymentMonth,
+		repaymentText: z.string().min(1, 'Repayment text is required.'),
+		acceptanceStatus: z
+			.enum(['ACCEPTING', 'PAUSED', 'COMPLETED'])
+			.default('ACCEPTING'),
+		acceptanceStatusText: z
+			.string()
+			.min(1, 'Acceptance status text is required.'),
+		description: z.string().optional(),
+		requiredDocuments: z.string().optional(), // Comma-separated or newline
+		priority: z.coerce.number().int().default(0),
+		isActive: z.boolean().default(true),
+	})
+	.superRefine((data, ctx) => {
+		const hasMin =
+			data.minRepaymentMonths !== undefined &&
+			data.minRepaymentMonths !== null
+		const hasMax =
+			data.maxRepaymentMonths !== undefined &&
+			data.maxRepaymentMonths !== null
+
+		if (!hasMin && !hasMax) {
+			ctx.addIssue({
+				code: z.ZodIssueCode.custom,
+				message:
+					'تکمیل حداقل یکی از فیلدهای حداقل یا حداکثر مدت بازپرداخت الزامی است.',
+				path: ['minRepaymentMonths'],
+			})
+			ctx.addIssue({
+				code: z.ZodIssueCode.custom,
+				message:
+					'تکمیل حداقل یکی از فیلدهای حداقل یا حداکثر مدت بازپرداخت الزامی است.',
+				path: ['maxRepaymentMonths'],
+			})
+		} else if (
+			hasMin &&
+			hasMax &&
+			data.minRepaymentMonths! > data.maxRepaymentMonths!
+		) {
+			ctx.addIssue({
+				code: z.ZodIssueCode.custom,
+				message:
+					'حداقل مدت بازپرداخت نمی‌تواند بیشتر از حداکثر مدت بازپرداخت باشد.',
+				path: ['minRepaymentMonths'],
+			})
+		}
+	})
 
 export async function createPlanAction(
 	prevState: ActionResult<IPlan> | null,
@@ -86,6 +123,8 @@ export async function createPlanAction(
 
 	const payload = {
 		...validated.data,
+		minRepaymentMonths: validated.data.minRepaymentMonths ?? null,
+		maxRepaymentMonths: validated.data.maxRepaymentMonths ?? null,
 		requiredDocuments: docsArray,
 	}
 
@@ -149,6 +188,8 @@ export async function updatePlanAction(
 
 	const payload = {
 		...validated.data,
+		minRepaymentMonths: validated.data.minRepaymentMonths ?? null,
+		maxRepaymentMonths: validated.data.maxRepaymentMonths ?? null,
 		requiredDocuments: docsArray,
 	}
 

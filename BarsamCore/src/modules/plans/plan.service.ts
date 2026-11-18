@@ -18,8 +18,8 @@ export interface CreatePlanDto {
 	category: PlanCategory
 	maxAmountTomans: number
 	maxAmountText: string
-	minRepaymentMonths: number
-	maxRepaymentMonths: number
+	minRepaymentMonths?: number | null
+	maxRepaymentMonths?: number | null
 	repaymentText: string
 	acceptanceStatus?: PlanAcceptanceStatus
 	acceptanceStatusText: string
@@ -38,8 +38,8 @@ export interface UpdatePlanDto {
 	category?: PlanCategory
 	maxAmountTomans?: number
 	maxAmountText?: string
-	minRepaymentMonths?: number
-	maxRepaymentMonths?: number
+	minRepaymentMonths?: number | null
+	maxRepaymentMonths?: number | null
 	repaymentText?: string
 	acceptanceStatus?: PlanAcceptanceStatus
 	acceptanceStatusText?: string
@@ -85,6 +85,29 @@ export class PlanService {
 			)
 		}
 
+		const minMonths =
+			dto.minRepaymentMonths !== undefined && dto.minRepaymentMonths !== null
+				? Number(dto.minRepaymentMonths)
+				: null
+		const maxMonths =
+			dto.maxRepaymentMonths !== undefined && dto.maxRepaymentMonths !== null
+				? Number(dto.maxRepaymentMonths)
+				: null
+
+		if (!minMonths && !maxMonths) {
+			throw new CustomError(
+				422,
+				'At least one of minimum or maximum repayment months is required.',
+			)
+		}
+
+		if (minMonths != null && maxMonths != null && minMonths > maxMonths) {
+			throw new CustomError(
+				422,
+				'Minimum repayment months cannot be greater than maximum repayment months.',
+			)
+		}
+
 		const plan = await PlanModel.create({
 			title: dto.title,
 			slug,
@@ -92,8 +115,8 @@ export class PlanService {
 			category: dto.category,
 			maxAmountTomans: Number(dto.maxAmountTomans),
 			maxAmountText: dto.maxAmountText,
-			minRepaymentMonths: Number(dto.minRepaymentMonths),
-			maxRepaymentMonths: Number(dto.maxRepaymentMonths),
+			minRepaymentMonths: minMonths,
+			maxRepaymentMonths: maxMonths,
 			repaymentText: dto.repaymentText,
 			acceptanceStatus: dto.acceptanceStatus || 'ACCEPTING',
 			acceptanceStatusText: dto.acceptanceStatusText,
@@ -132,6 +155,11 @@ export class PlanService {
 		ip: string,
 		userAgent: string,
 	): Promise<IPlan> {
+		const existingPlan = await PlanModel.findById(id)
+		if (!existingPlan) {
+			throw new CustomError(404, 'Leasing plan not found.')
+		}
+
 		if (dto.slug) {
 			const slug = dto.slug.toLowerCase().trim()
 			const slugConflict = await PlanModel.findOne({
@@ -146,6 +174,33 @@ export class PlanService {
 			}
 		}
 
+		const targetMin =
+			dto.minRepaymentMonths !== undefined
+				? dto.minRepaymentMonths === null
+					? null
+					: Number(dto.minRepaymentMonths)
+				: existingPlan.minRepaymentMonths
+		const targetMax =
+			dto.maxRepaymentMonths !== undefined
+				? dto.maxRepaymentMonths === null
+					? null
+					: Number(dto.maxRepaymentMonths)
+				: existingPlan.maxRepaymentMonths
+
+		if (!targetMin && !targetMax) {
+			throw new CustomError(
+				422,
+				'At least one of minimum or maximum repayment months is required.',
+			)
+		}
+
+		if (targetMin != null && targetMax != null && targetMin > targetMax) {
+			throw new CustomError(
+				422,
+				'Minimum repayment months cannot be greater than maximum repayment months.',
+			)
+		}
+
 		const payload = cleanPayload({
 			title: dto.title,
 			slug: dto.slug?.toLowerCase().trim(),
@@ -158,11 +213,15 @@ export class PlanService {
 			maxAmountText: dto.maxAmountText,
 			minRepaymentMonths:
 				dto.minRepaymentMonths !== undefined
-					? Number(dto.minRepaymentMonths)
+					? dto.minRepaymentMonths === null
+						? null
+						: Number(dto.minRepaymentMonths)
 					: undefined,
 			maxRepaymentMonths:
 				dto.maxRepaymentMonths !== undefined
-					? Number(dto.maxRepaymentMonths)
+					? dto.maxRepaymentMonths === null
+						? null
+						: Number(dto.maxRepaymentMonths)
 					: undefined,
 			repaymentText: dto.repaymentText,
 			acceptanceStatus: dto.acceptanceStatus,

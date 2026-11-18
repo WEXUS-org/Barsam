@@ -13,8 +13,8 @@ interface PlanCardProps {
 		acceptanceStatus?: string
 		maxAmountTomans?: number
 		maxAmountText?: string
-		minRepaymentMonths?: number
-		maxRepaymentMonths?: number
+		minRepaymentMonths?: number | null
+		maxRepaymentMonths?: number | null
 		repaymentText?: string
 		interestRatePercent?: number
 		description?: string
@@ -123,9 +123,13 @@ export function PlanCard({ plan, index = 0 }: PlanCardProps) {
 
 	const repayment =
 		plan.repaymentText ||
-		(plan.minRepaymentMonths
-			? `${plan.minRepaymentMonths} الی ${plan.maxRepaymentMonths || 36} ماهه`
-			: '۱۲، ۲۴ یا ۳۶ ماهه')
+		(plan.minRepaymentMonths && plan.maxRepaymentMonths
+			? `${plan.minRepaymentMonths} الی ${plan.maxRepaymentMonths} ماهه`
+			: plan.minRepaymentMonths
+				? `حداقل ${plan.minRepaymentMonths} ماهه`
+				: plan.maxRepaymentMonths
+					? `حداکثر ${plan.maxRepaymentMonths} ماهه`
+					: '۱۲، ۲۴ یا ۳۶ ماهه')
 
 	const prepayment =
 		plan.category === 'VEHICLE_LEASING'

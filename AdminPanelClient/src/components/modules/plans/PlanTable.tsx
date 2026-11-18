@@ -80,7 +80,13 @@ export function PlanTable({ plans }: PlanTableProps) {
 								</td>
 								<td className="px-5 py-4 text-xs text-gray-600">
 									{plan.repaymentText ||
-										`${toPersianDigits(plan.minRepaymentMonths)} تا ${toPersianDigits(plan.maxRepaymentMonths)} ماه`}
+										(plan.minRepaymentMonths && plan.maxRepaymentMonths
+											? `${toPersianDigits(plan.minRepaymentMonths)} تا ${toPersianDigits(plan.maxRepaymentMonths)} ماه`
+											: plan.minRepaymentMonths
+												? `حداقل ${toPersianDigits(plan.minRepaymentMonths)} ماه`
+												: plan.maxRepaymentMonths
+													? `حداکثر ${toPersianDigits(plan.maxRepaymentMonths)} ماه`
+													: '-')}
 								</td>
 								<td className="px-5 py-4 text-xs">
 									<span className="inline-flex rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-700">
@@ -165,7 +171,13 @@ export function PlanTable({ plans }: PlanTableProps) {
 								</span>
 								<p className="font-medium text-gray-700 mt-0.5">
 									{plan.repaymentText ||
-										`${toPersianDigits(plan.minRepaymentMonths)} تا ${toPersianDigits(plan.maxRepaymentMonths)} ماه`}
+										(plan.minRepaymentMonths && plan.maxRepaymentMonths
+											? `${toPersianDigits(plan.minRepaymentMonths)} تا ${toPersianDigits(plan.maxRepaymentMonths)} ماه`
+											: plan.minRepaymentMonths
+												? `حداقل ${toPersianDigits(plan.minRepaymentMonths)} ماه`
+												: plan.maxRepaymentMonths
+													? `حداکثر ${toPersianDigits(plan.maxRepaymentMonths)} ماه`
+													: '-')}
 								</p>
 							</div>
 						</div>

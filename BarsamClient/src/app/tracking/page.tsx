@@ -38,7 +38,7 @@ export default function TrackingPage() {
 	}
 
 	return (
-		<div className="max-w-[1120px] mx-auto px-4 sm:px-6 py-12 md:py-16">
+		<div className="w-full max-w-[1120px] mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-16">
 			<JsonLd data={breadcrumbSchema} />
 
 			<header className="text-center max-w-xl mx-auto mb-10">
