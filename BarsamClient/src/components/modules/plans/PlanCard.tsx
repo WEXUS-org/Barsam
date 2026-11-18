@@ -141,11 +141,11 @@ export function PlanCard({ plan, index = 0 }: PlanCardProps) {
 
 	return (
 		<article
-			className={`${theme.cardBg} ${theme.borderColor} ${theme.shadow} border rounded-3xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1`}
+			className={`${theme.cardBg} ${theme.borderColor} ${theme.shadow} border rounded-3xl p-6 sm:p-8 md:p-9 flex flex-col justify-between h-full transition-all duration-300 hover:-translate-y-1`}
 		>
-			<div className="space-y-4">
+			<div className="space-y-5">
 				{/* Top Status & Plan Code Row */}
-				<div className="flex items-center justify-between text-xs">
+				<div className="flex items-center justify-between text-xs sm:text-sm">
 					<span
 						className={`inline-flex items-center gap-2 font-medium ${theme.statusText}`}
 					>
@@ -160,15 +160,15 @@ export function PlanCard({ plan, index = 0 }: PlanCardProps) {
 				</div>
 
 				{/* Title & Description */}
-				<div className="space-y-1.5">
+				<div className="space-y-2">
 					<h3
-						className={`text-lg sm:text-xl font-bold leading-snug break-words ${theme.titleColor}`}
+						className={`text-xl sm:text-2xl font-bold leading-snug break-words ${theme.titleColor}`}
 					>
 						{plan.title}
 					</h3>
 					{(plan.subtitle || plan.description) && (
 						<p
-							className={`text-xs sm:text-sm leading-relaxed line-clamp-2 break-words ${theme.descColor}`}
+							className={`text-xs sm:text-sm leading-relaxed line-clamp-3 break-words ${theme.descColor}`}
 						>
 							{plan.subtitle || plan.description}
 						</p>
@@ -177,24 +177,23 @@ export function PlanCard({ plan, index = 0 }: PlanCardProps) {
 
 				{/* Structured Key-Value Pairs */}
 				<dl className={`pt-2 divide-y ${theme.divideColor} text-xs sm:text-sm`}>
-					<div className="py-3 flex justify-between items-center">
-						<dt className={theme.dtColor}>سقف تسهیلات</dt>
-						<dd className={theme.amountColor}>{maxAmount}</dd>
+					<div className="py-3.5 flex justify-between items-center gap-4">
+						<dt className={`${theme.dtColor} shrink-0 font-medium`}>سقف تسهیلات</dt>
+						<dd className={`${theme.amountColor} text-start`}>{maxAmount}</dd>
 					</div>
-					<div className="py-3 flex justify-between items-center">
-						<dt className={theme.dtColor}>مدت بازپرداخت</dt>
-						<dd className={theme.ddColor}>{repayment}</dd>
+					<div className="py-3.5 flex justify-between items-center gap-4">
+						<dt className={`${theme.dtColor} shrink-0 font-medium`}>مدت بازپرداخت</dt>
+						<dd className={`${theme.ddColor} text-start`}>{repayment}</dd>
 					</div>
-					<div className="py-3 flex justify-between items-center">
-						<dt className={theme.dtColor}>پیش‌پرداخت / کارمزد</dt>
-						<dd className={theme.ddColor}>{prepayment}</dd>
+					<div className="py-3.5 flex justify-between items-center gap-4">
+						<dt className={`${theme.dtColor} shrink-0 font-medium`}>
+							پیش‌پرداخت / کارمزد
+						</dt>
+						<dd className={`${theme.ddColor} text-start`}>{prepayment}</dd>
 					</div>
-					<div className="py-3 flex justify-between items-center">
-						<dt className={theme.dtColor}>نوع ضمانت</dt>
-						<dd
-							className={`${theme.ddColor} text-start max-w-[55%] truncate`}
-							title={guarantee}
-						>
+					<div className="py-3.5 flex justify-between items-center gap-4">
+						<dt className={`${theme.dtColor} shrink-0 font-medium`}>نوع ضمانت</dt>
+						<dd className={`${theme.ddColor} text-start leading-relaxed`}>
 							{guarantee}
 						</dd>
 					</div>
@@ -202,7 +201,7 @@ export function PlanCard({ plan, index = 0 }: PlanCardProps) {
 			</div>
 
 			{/* Stadium CTA Button */}
-			<div className="mt-6 pt-2">
+			<div className="mt-8 pt-2">
 				<Link
 					href="/#apply"
 					className={`w-full py-3.5 px-6 rounded-full font-semibold text-xs sm:text-sm text-center flex items-center justify-center gap-2 transition-colors min-h-[44px] select-none ${theme.buttonBg} ${theme.buttonText} ${theme.buttonHover}`}

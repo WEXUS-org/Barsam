@@ -72,7 +72,7 @@ export default async function PlansPage({
 				<PlanFilterTabs currentCategory={params.category} />
 			</div>
 
-			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 w-full max-w-full">
+			<div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 w-full max-w-full">
 				{plans && plans.length > 0 ? (
 					plans.map((plan, index) => (
 						<PlanCard key={plan._id} plan={plan} index={index} />
