@@ -35,13 +35,7 @@ export function AnnouncementCard({ announcement }: AnnouncementCardProps) {
 								<span>{formatJalaliDate(date)}</span>
 							</span>
 						</div>
-						{announcement.announcementNumber ? (
-							<span className="text-[11px] font-mono text-text-muted bg-white/80 px-2.5 py-1 rounded-md border border-slate-200/70 shadow-xs">
-								{announcement.announcementNumber}
-							</span>
-						) : (
-							<Bell className="w-4 h-4 text-text-muted" />
-						)}
+						<Bell className="w-4 h-4 text-text-muted" />
 					</div>
 
 					<div className="space-y-2">
@@ -80,11 +74,6 @@ export function AnnouncementCard({ announcement }: AnnouncementCardProps) {
 							<Calendar className="w-4 h-4 text-secondary" />
 							<span>تاریخ انتشار: {formatJalaliDate(date)}</span>
 						</span>
-						{announcement.announcementNumber && (
-							<span className="font-mono bg-surface px-2.5 py-1 rounded border border-outline-variant/60">
-								شماره بخشنامه: {announcement.announcementNumber}
-							</span>
-						)}
 					</div>
 
 					{announcement.summary && (

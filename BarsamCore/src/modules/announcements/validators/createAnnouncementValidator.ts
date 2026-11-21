@@ -16,12 +16,6 @@ export const createAnnouncementValidator: ValidationChain[] = [
 
 	body('content').trim().notEmpty().withMessage('Content is required.'),
 
-	body('announcementNumber')
-		.optional({ nullable: true })
-		.trim()
-		.isString()
-		.withMessage('Announcement number must be a string.'),
-
 	body('isPinned')
 		.optional()
 		.isBoolean()

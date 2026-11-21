@@ -56,9 +56,6 @@ export function AnnouncementTable({ announcements }: AnnouncementTableProps) {
 								عنوان اطلاعیه
 							</th>
 							<th className="px-5 py-4 text-start font-semibold text-gray-500 text-xs">
-								شماره بخشنامه
-							</th>
-							<th className="px-5 py-4 text-start font-semibold text-gray-500 text-xs">
 								سنجاق شده
 							</th>
 							<th className="px-5 py-4 text-start font-semibold text-gray-500 text-xs">
@@ -90,9 +87,6 @@ export function AnnouncementTable({ announcements }: AnnouncementTableProps) {
 											{item.slug}
 										</p>
 									</div>
-								</td>
-								<td className="px-5 py-4 font-mono text-xs text-gray-600">
-									{item.announcementNumber || '-'}
 								</td>
 								<td className="px-5 py-4 text-xs">
 									{item.isPinned ? (
@@ -181,24 +175,16 @@ export function AnnouncementTable({ announcements }: AnnouncementTableProps) {
 							</Badge>
 						</div>
 
-						<div className="grid grid-cols-2 gap-2 py-3 text-xs">
-							<div>
-								<span className="text-gray-400">
-									شماره بخشنامه:
-								</span>
-								<p className="font-mono font-medium text-gray-700 mt-0.5">
-									{item.announcementNumber || '-'}
-								</p>
-							</div>
-							<div>
+						<div className="space-y-2 py-3 text-xs">
+							<div className="flex items-center justify-between">
 								<span className="text-gray-400">
 									تاریخ ثبت:
 								</span>
-								<p className="font-medium text-gray-700 mt-0.5">
+								<p className="font-medium text-gray-700">
 									{formatJalaliDate(item.createdAt)}
 								</p>
 							</div>
-							<div className="col-span-2">
+							<div>
 								<span className="text-gray-400">خلاصه:</span>
 								<p className="font-medium text-gray-700 mt-0.5 line-clamp-2">
 									{item.summary}

@@ -11,7 +11,6 @@ export interface CreateAnnouncementDto {
 	slug: string
 	summary: string
 	content: string
-	announcementNumber?: string | null
 	isPinned?: boolean
 	isPublished?: boolean
 }
@@ -21,7 +20,6 @@ export interface UpdateAnnouncementDto {
 	slug?: string
 	summary?: string
 	content?: string
-	announcementNumber?: string | null
 	isPinned?: boolean
 	isPublished?: boolean
 }
@@ -64,7 +62,6 @@ export class AnnouncementService {
 				{ title: searchRegex },
 				{ summary: searchRegex },
 				{ slug: searchRegex },
-				{ announcementNumber: searchRegex },
 			]
 		}
 
@@ -123,7 +120,6 @@ export class AnnouncementService {
 			slug,
 			summary: dto.summary,
 			content: dto.content,
-			announcementNumber: dto.announcementNumber ?? null,
 			isPinned: Boolean(dto.isPinned),
 			isPublished,
 			publishedAt,
@@ -189,7 +185,6 @@ export class AnnouncementService {
 			slug: dto.slug?.toLowerCase().trim(),
 			summary: dto.summary,
 			content: dto.content,
-			announcementNumber: dto.announcementNumber,
 			isPinned: dto.isPinned,
 			isPublished: dto.isPublished,
 			publishedAt,
@@ -284,7 +279,6 @@ export class AnnouncementService {
 				{ title: searchRegex },
 				{ summary: searchRegex },
 				{ slug: searchRegex },
-				{ announcementNumber: searchRegex },
 			]
 		}
 

@@ -250,7 +250,6 @@ test('Announcements: 4. Admin creates announcements & pinned ones are sorted fir
 			summary: 'ساعات کاری شعب برسام در تعطیلات نوروزی',
 			content:
 				'محتوای کامل ساعات کاری و نحوه پاسخگویی تلفنی و پشتیبانی آنلاین',
-			announcementNumber: '۱۴۰۵/۰۱',
 			isPinned: false,
 			isPublished: true,
 		},
@@ -266,7 +265,6 @@ test('Announcements: 4. Admin creates announcements & pinned ones are sorted fir
 			slug: pinnedSlug,
 			summary: 'آغاز دور جدید پذیرش درخواست‌های سرمایه در گردش',
 			content: 'جزئیات کامل نرخ سود، سقف تسهیلات و اولویت‌های متقاضیان',
-			announcementNumber: '۱۴۰۵/۰۲',
 			isPinned: true,
 			isPublished: true,
 		},
@@ -294,7 +292,6 @@ test('Announcements: 4. Admin creates announcements & pinned ones are sorted fir
 	)
 	assert.equal(singleRes.statusCode, 200)
 	assert.equal(singleRes.body.data.slug, pinnedSlug)
-	assert.equal(singleRes.body.data.announcementNumber, '۱۴۰۵/۰۲')
 })
 
 test('Announcements: 5. Admin updates and deletes announcement', async () => {
@@ -306,7 +303,6 @@ test('Announcements: 5. Admin updates and deletes announcement', async () => {
 			slug,
 			summary: 'اطلاعیه خلاصه ساعات کاری نوروز',
 			content: 'محتوای متنی کامل اطلاعیه ساعات کاری...',
-			announcementNumber: '۱۴۰۵/۰۱',
 			isPinned: false,
 			isPublished: true,
 		})

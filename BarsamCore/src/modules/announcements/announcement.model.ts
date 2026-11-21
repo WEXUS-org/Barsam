@@ -5,7 +5,6 @@ export interface IAnnouncement extends Document {
 	slug: string
 	summary: string
 	content: string
-	announcementNumber?: string | null
 	isPinned: boolean
 	isPublished: boolean
 	publishedAt?: Date | null
@@ -35,11 +34,6 @@ const AnnouncementSchema = new Schema<IAnnouncement>(
 		content: {
 			type: String,
 			required: true,
-		},
-		announcementNumber: {
-			type: String,
-			default: null,
-			trim: true,
 		},
 		isPinned: {
 			type: Boolean,

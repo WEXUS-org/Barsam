@@ -17,7 +17,6 @@ const AnnouncementSchema = z.object({
 		),
 	summary: z.string().min(5, 'Summary is required.'),
 	content: z.string().min(10, 'Content is required.'),
-	announcementNumber: z.string().optional(),
 	isPinned: z.boolean().default(false),
 	isPublished: z.boolean().default(true),
 })
@@ -31,7 +30,6 @@ export async function createAnnouncementAction(
 		slug: formData.get('slug'),
 		summary: formData.get('summary'),
 		content: formData.get('content'),
-		announcementNumber: formData.get('announcementNumber') || '',
 		isPinned: formData.get('isPinned') === 'true',
 		isPublished: formData.get('isPublished') !== 'false',
 	}
@@ -47,7 +45,6 @@ export async function createAnnouncementAction(
 
 	const payload = {
 		...validated.data,
-		announcementNumber: validated.data.announcementNumber || null,
 	}
 
 	const { data, error } = await serverFetch<IAnnouncement>('/announcements', {
@@ -78,7 +75,6 @@ export async function updateAnnouncementAction(
 		slug: formData.get('slug'),
 		summary: formData.get('summary'),
 		content: formData.get('content'),
-		announcementNumber: formData.get('announcementNumber') || '',
 		isPinned: formData.get('isPinned') === 'true',
 		isPublished: formData.get('isPublished') !== 'false',
 	}
@@ -94,7 +90,6 @@ export async function updateAnnouncementAction(
 
 	const payload = {
 		...validated.data,
-		announcementNumber: validated.data.announcementNumber || null,
 	}
 
 	const { data, error } = await serverFetch<IAnnouncement>(

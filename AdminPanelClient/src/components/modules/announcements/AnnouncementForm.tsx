@@ -28,7 +28,6 @@ export function AnnouncementForm({ announcement }: AnnouncementFormProps) {
 	const [formData, setFormData] = React.useState({
 		title: announcement?.title || '',
 		slug: announcement?.slug || '',
-		announcementNumber: announcement?.announcementNumber || '',
 		summary: announcement?.summary || '',
 		content: announcement?.content || '',
 		isPinned: announcement?.isPinned ?? false,
@@ -111,7 +110,7 @@ export function AnnouncementForm({ announcement }: AnnouncementFormProps) {
 						/>
 					</div>
 
-					<div>
+					<div className="sm:col-span-2">
 						<label className="mb-1.5 block text-xs font-semibold text-gray-700">
 							شناسه پیوند (Slug انگلیسی)
 						</label>
@@ -123,19 +122,6 @@ export function AnnouncementForm({ announcement }: AnnouncementFormProps) {
 							placeholder="leasing-limit-update-1403"
 							hasError={!!state?.errors?.slug}
 							required
-						/>
-					</div>
-
-					<div>
-						<label className="mb-1.5 block text-xs font-semibold text-gray-700">
-							شماره بخشنامه / ابلاغیه
-						</label>
-						<Input
-							name="announcementNumber"
-							dir="ltr"
-							value={formData.announcementNumber}
-							onChange={handleChange}
-							placeholder="BRS-1403-108"
 						/>
 					</div>
 

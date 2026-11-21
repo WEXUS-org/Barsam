@@ -36,12 +36,6 @@ export const updateAnnouncementValidator: ValidationChain[] = [
 		.notEmpty()
 		.withMessage('Content cannot be empty.'),
 
-	body('announcementNumber')
-		.optional({ nullable: true })
-		.trim()
-		.isString()
-		.withMessage('Announcement number must be a string.'),
-
 	body('isPinned')
 		.optional()
 		.isBoolean()
