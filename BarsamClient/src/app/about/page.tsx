@@ -111,7 +111,7 @@ export default function AboutPage() {
 			</div>
 
 			{/* Story & Background Section */}
-			<div className="glass-crystal rounded-3xl p-8 sm:p-12 max-w-4xl mx-auto space-y-6">
+			<div className="glass-crystal rounded-3xl p-8 sm:p-12 w-full space-y-6">
 				<h2 className="text-xl sm:text-2xl font-bold text-primary">
 					چشم‌انداز و تعهد ما به آرامش مالی شما
 				</h2>
