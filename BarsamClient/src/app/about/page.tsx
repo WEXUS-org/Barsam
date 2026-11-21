@@ -1,6 +1,7 @@
+import Image from 'next/image'
 import { constructMetadata } from '@/lib/seo'
 import { JsonLd } from '@/components/common/JsonLd'
-import { Landmark, ShieldCheck, Target, Award } from 'lucide-react'
+import { ShieldCheck, Target, Award } from 'lucide-react'
 
 export const metadata = constructMetadata({
 	title: 'درباره ما | شرکت برسام بازرگان ایرانیان',
@@ -44,17 +45,33 @@ export default function AboutPage() {
 		<div className="w-full max-w-[1120px] mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-16">
 			<JsonLd data={[aboutSchema, breadcrumbSchema]} />
 
-			<header className="text-center max-w-2xl mx-auto mb-16">
-				<div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-on-primary mx-auto mb-6 shadow-sm">
-					<Landmark className="w-8 h-8 text-secondary" />
+			{/* Hero Banner Section */}
+			<header className="relative w-full overflow-hidden rounded-3xl sm:rounded-4xl border border-slate-200/80 shadow-crystal bg-slate-100 h-[340px] sm:h-[380px] md:h-[420px] mb-12 sm:mb-16 group">
+				{/* Background Static Image from public/about-hero.jpg */}
+				<Image
+					src="/about-hero.jpg"
+					alt="درباره شرکت برسام بازرگان ایرانیان"
+					fill
+					priority
+					sizes="(max-width: 1200px) 100vw, 1120px"
+					className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+				/>
+
+				{/* Subtle Darkening Overlay for contrast */}
+				<div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/35 pointer-events-none" />
+
+				{/* Frosted Glass Gradient Overlay at bottom for text readability */}
+				<div className="absolute bottom-0 inset-x-0 z-20 pt-8 sm:pt-10 pb-6 sm:pb-8 md:pb-10 px-5 sm:px-8 md:px-10 bg-gradient-to-t from-white/95 via-white/85 to-transparent backdrop-blur-[6px] flex flex-col justify-end">
+					<div className="space-y-1.5 sm:space-y-2 max-w-3xl">
+						<h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-[#0B132B] leading-snug tracking-tight">
+							درباره شرکت برسام بازرگان ایرانیان
+						</h1>
+						<p className="text-xs sm:text-sm md:text-base font-semibold text-[#A17A10] leading-relaxed line-clamp-2 sm:line-clamp-3">
+							تسهیل دسترسی عادلانه به خدمات مالی، تامین سرمایه و لیزینگ تخصصی خودرو با
+							بالاترین ضوابط قانون‌مداری و شفافیت.
+						</p>
+					</div>
 				</div>
-				<h1 className="text-3xl sm:text-4xl font-extrabold text-primary mb-4 leading-tight">
-					درباره شرکت برسام بازرگان ایرانیان
-				</h1>
-				<p className="text-text-muted text-sm sm:text-base leading-relaxed">
-					تسهیل دسترسی عادلانه به خدمات مالی، تامین سرمایه و لیزینگ تخصصی خودرو با
-					بالاترین ضوابط قانون‌مداری و شفافیت.
-				</p>
 			</header>
 
 			{/* Core Pillars */}
