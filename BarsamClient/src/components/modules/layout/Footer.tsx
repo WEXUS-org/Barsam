@@ -4,6 +4,7 @@ import React from 'react'
 import Link from 'next/link'
 import { Landmark, Phone, Mail, MapPin, ShieldCheck } from 'lucide-react'
 import { useApplicationModal } from '@/context/ApplicationModalContext'
+import { OFFICIAL_SOCIAL_NETWORKS } from '@/components/common/SocialIcons'
 
 export function Footer() {
 	const { openModal } = useApplicationModal()
@@ -139,6 +140,30 @@ export function Footer() {
 						© {new Date().getFullYear()} شرکت برسام بازرگان ایرانیان. تمامی حقوق محفوظ
 						است.
 					</p>
+
+					<div className="flex items-center gap-3">
+						<span className="text-xs text-text-muted hidden sm:inline">
+							شبکه‌های اجتماعی رسمی:
+						</span>
+						<div className="flex items-center gap-2">
+							{OFFICIAL_SOCIAL_NETWORKS.map((social) => {
+								const Icon = social.icon
+								return (
+									<a
+										key={social.id}
+										href={social.url}
+										target="_blank"
+										rel="noopener noreferrer"
+										title={`${social.title} (${social.handle})`}
+										className="w-8 h-8 rounded-xl flex items-center justify-center bg-canvas hover:bg-surface border border-outline-variant/60 hover:border-secondary transition-all shadow-xs text-primary hover:text-secondary group"
+										aria-label={social.title}
+									>
+										<Icon className="w-4 h-4 transition-transform group-hover:scale-110" />
+									</a>
+								)
+							})}
+						</div>
+					</div>
 				</div>
 			</div>
 		</footer>

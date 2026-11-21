@@ -1,7 +1,8 @@
 import { constructMetadata } from '@/lib/seo'
 import { JsonLd } from '@/components/common/JsonLd'
 import { ContactForm } from '@/components/modules/contact/ContactForm'
-import { Phone, MapPin, Clock, Navigation } from 'lucide-react'
+import { Phone, MapPin, Clock, Navigation, Share2, ExternalLink } from 'lucide-react'
+import { OFFICIAL_SOCIAL_NETWORKS } from '@/components/common/SocialIcons'
 
 export const metadata = constructMetadata({
 	title: 'تماس با کارشناسان و امور مشتریان',
@@ -122,6 +123,52 @@ export default function ContactPage() {
 									</span>
 								</div>
 							</div>
+						</div>
+					</div>
+
+					{/* Official Social Media Channels Card */}
+					<div className="glass-crystal rounded-3xl p-5 sm:p-6 space-y-4">
+						<div className="flex items-center justify-between">
+							<h3 className="text-base font-bold text-primary flex items-center gap-2">
+								<Share2 className="w-4 h-4 text-secondary" />
+								<span>شبکه‌ها و پیام‌رسان‌های رسمی</span>
+							</h3>
+							<span className="text-[11px] text-text-muted">ارتباط آنلاین</span>
+						</div>
+
+						<div className="space-y-2.5">
+							{OFFICIAL_SOCIAL_NETWORKS.map((social) => {
+								const Icon = social.icon
+								return (
+									<a
+										key={social.id}
+										href={social.url}
+										target="_blank"
+										rel="noopener noreferrer"
+										className="flex items-center justify-between p-3 rounded-2xl bg-canvas/80 hover:bg-canvas border border-outline-variant/60 hover:border-secondary/40 transition-all group shadow-xs"
+									>
+										<div className="flex items-center gap-3">
+											<div
+												className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${social.badgeBg} ${social.badgeText}`}
+											>
+												<Icon className="w-4 h-4 transition-transform group-hover:scale-110" />
+											</div>
+											<div className="flex flex-col text-right">
+												<span className="text-xs font-bold text-primary group-hover:text-secondary transition-colors">
+													{social.title}
+												</span>
+												<span className="text-[11px] text-text-muted dir-ltr text-right font-mono">
+													{social.handle}
+												</span>
+											</div>
+										</div>
+
+										<div className="w-7 h-7 rounded-lg flex items-center justify-center bg-surface group-hover:bg-secondary/10 text-text-muted group-hover:text-secondary transition-colors">
+											<ExternalLink className="w-3.5 h-3.5" />
+										</div>
+									</a>
+								)
+							})}
 						</div>
 					</div>
 
