@@ -8,7 +8,7 @@ import { useApplicationModal } from '@/context/ApplicationModalContext'
 export function Footer() {
 	const { openModal } = useApplicationModal()
 	return (
-		<footer className="bg-surface border-t border-outline-variant/60 pt-16 pb-12 mt-20">
+		<footer className="bg-surface border-t border-outline-variant/60 pt-12 sm:pt-16 pb-12 mt-6 sm:mt-8">
 			<div className="max-w-[1120px] mx-auto px-4 sm:px-6">
 				<div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-12 border-b border-outline-variant/40">
 					{/* Brand Column */}

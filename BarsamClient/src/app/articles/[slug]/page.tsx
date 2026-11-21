@@ -80,7 +80,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
 	}
 
 	return (
-		<div className="max-w-[800px] mx-auto px-4 sm:px-6 py-12 md:py-16">
+		<div className="max-w-[800px] mx-auto px-4 sm:px-6 pt-10 md:pt-14 pb-6 sm:pb-8 md:pb-10">
 			<JsonLd data={[articleSchema, breadcrumbSchema]} />
 
 			<div className="mb-8">

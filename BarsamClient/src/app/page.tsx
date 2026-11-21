@@ -115,7 +115,7 @@ export default async function HomePage() {
 			</section>
 
 			{/* SECTION 3: ANNOUNCEMENTS & NEWS */}
-			<section className="py-12 md:py-16 max-w-[1240px] mx-auto px-4 sm:px-6 w-full">
+			<section className="py-10 md:py-12 max-w-[1240px] mx-auto px-4 sm:px-6 w-full">
 				<div className="flex items-center justify-between mb-8">
 					<div>
 						<h2 className="text-2xl font-bold text-primary">اطلاعیه‌ها و اخبار</h2>
@@ -147,7 +147,7 @@ export default async function HomePage() {
 
 			{/* SECTION 4: ARTICLES PREVIEW */}
 			{articles && articles.length > 0 && (
-				<section className="py-12 md:py-16 max-w-[1240px] mx-auto px-4 sm:px-6 w-full">
+				<section className="pt-10 md:pt-12 pb-6 sm:pb-8 md:pb-10 max-w-[1240px] mx-auto px-4 sm:px-6 w-full">
 					<div className="flex items-center justify-between mb-8">
 						<div>
 							<h2 className="text-2xl font-bold text-primary">

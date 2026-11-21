@@ -73,7 +73,7 @@ export default async function ArticlesPage({ searchParams }: PageProps) {
 	}
 
 	return (
-		<div className="w-full max-w-[1120px] mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-16">
+		<div className="w-full max-w-[1120px] mx-auto px-4 sm:px-6 pt-8 sm:pt-12 md:pt-14 pb-6 sm:pb-8 md:pb-10">
 			<JsonLd data={[...articlesSchema, breadcrumbSchema]} />
 
 			<header className="text-center max-w-2xl mx-auto mb-12">
