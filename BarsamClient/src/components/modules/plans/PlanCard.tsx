@@ -28,11 +28,9 @@ interface PlanCardProps {
 }
 
 interface ThemeStyles {
-	cardBg: string
-	borderColor: string
-	shadow: string
 	statusDot: string
 	statusText: string
+	statusBadge: string
 	titleColor: string
 	descColor: string
 	divideColor: string
@@ -45,20 +43,18 @@ interface ThemeStyles {
 }
 
 const CARD_THEME: ThemeStyles = {
-	cardBg: 'bg-white',
-	borderColor: 'border-[#EAD7A6] hover:border-[#DEC384]',
-	shadow: 'shadow-[0_10px_30px_-10px_rgba(197,155,39,0.08)] hover:shadow-xl',
-	statusDot: 'bg-[#C59B27]',
-	statusText: 'text-[#7A6117]',
+	statusDot: 'bg-[#D4AF37] shadow-[0_0_8px_rgba(212,175,55,0.7)]',
+	statusText: 'text-[#8C7117]',
+	statusBadge: 'bg-[#FDFBF5] border border-[#D4AF37]/30 text-[#8C7117]',
 	titleColor: 'text-[#0B132B]',
 	descColor: 'text-text-muted',
-	divideColor: 'divide-[#EFE1BD]',
-	dtColor: 'text-[#7A6117]',
-	amountColor: 'text-[#0B132B] font-bold text-xs sm:text-sm',
-	ddColor: 'text-[#0B132B] font-medium text-xs sm:text-sm',
+	divideColor: 'divide-slate-100',
+	dtColor: 'text-[#5A6A80]',
+	amountColor: 'text-[#0B132B] font-extrabold text-xs sm:text-sm',
+	ddColor: 'text-[#1E293B] font-semibold text-xs sm:text-sm',
 	buttonBg: 'bg-[#0B132B]',
 	buttonText: 'text-white',
-	buttonHover: 'hover:bg-[#1C2541]',
+	buttonHover: 'hover:bg-[#162244] hover:shadow-[0_8px_20px_rgba(11,19,43,0.3)]',
 }
 
 export function PlanCard({ plan }: PlanCardProps) {
@@ -67,12 +63,16 @@ export function PlanCard({ plan }: PlanCardProps) {
 
 	let statusText = plan.acceptanceStatusText
 	let statusDot = theme.statusDot
+	let statusBadge = theme.statusBadge
+
 	if (plan.acceptanceStatus === 'COMPLETED') {
 		statusText = 'تکمیل ظرفیت'
 		statusDot = 'bg-gray-400'
+		statusBadge = 'bg-gray-50 border border-gray-200 text-gray-500'
 	} else if (plan.acceptanceStatus === 'PAUSED') {
 		statusText = 'توقف موقت پذیرش'
-		statusDot = 'bg-amber-400'
+		statusDot = 'bg-amber-500 shadow-[0_0_6px_rgba(245,158,11,0.5)]'
+		statusBadge = 'bg-amber-50 border border-amber-200 text-amber-700'
 	} else if (
 		!statusText ||
 		statusText === 'ACCEPTING' ||
@@ -105,13 +105,13 @@ export function PlanCard({ plan }: PlanCardProps) {
 
 	return (
 		<article
-			className={`${theme.cardBg} ${theme.borderColor} ${theme.shadow} border rounded-3xl p-6 sm:p-7 flex flex-col justify-between h-full transition-all duration-300 hover:-translate-y-1`}
+			className="glass-crystal glass-crystal-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between h-full"
 		>
 			<div className="space-y-4">
 				{/* Top Status Badge */}
 				<div className="flex items-center justify-start text-xs sm:text-sm">
 					<span
-						className={`inline-flex items-center gap-2 font-medium ${theme.statusText}`}
+						className={`inline-flex items-center gap-2 font-semibold text-xs px-3 py-1 rounded-full ${statusBadge}`}
 					>
 						<span className={`w-2 h-2 rounded-full ${statusDot}`} />
 						<span>{statusText}</span>
@@ -174,10 +174,10 @@ export function PlanCard({ plan }: PlanCardProps) {
 				<button
 					type="button"
 					onClick={() => openModal(plan._id)}
-					className={`w-full py-3 px-5 rounded-full font-semibold text-xs sm:text-sm text-center flex items-center justify-center gap-2 transition-colors min-h-[44px] select-none cursor-pointer ${theme.buttonBg} ${theme.buttonText} ${theme.buttonHover}`}
+					className={`w-full py-3 px-5 rounded-full font-semibold text-xs sm:text-sm text-center flex items-center justify-center gap-2 transition-all min-h-[44px] select-none cursor-pointer ${theme.buttonBg} ${theme.buttonText} ${theme.buttonHover}`}
 				>
 					<span>ثبت درخواست این طرح</span>
-					<ArrowLeft className="w-4 h-4" />
+					<ArrowLeft className="w-4 h-4 text-[#D4AF37]" />
 				</button>
 			</div>
 		</article>

@@ -12,7 +12,7 @@ export const metadata: Metadata = constructMetadata()
 export default function RootLayout({ children }: { children: React.ReactNode }) {
 	return (
 		<html lang="fa" dir="rtl" className={vazirmatnFont.variable}>
-			<body className="bg-canvas text-primary font-sans antialiased min-h-screen flex flex-col">
+			<body className="bg-canvas text-primary font-sans antialiased min-h-screen flex flex-col ambient-glow-mesh">
 				<Toaster
 					richColors
 					dir="rtl"

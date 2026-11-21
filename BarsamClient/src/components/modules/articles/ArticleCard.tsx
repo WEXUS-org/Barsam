@@ -27,20 +27,20 @@ export function ArticleCard({ article }: ArticleCardProps) {
 	const readTime = article.readTimeMinutes || article.readingTimeMinutes || 5
 
 	return (
-		<article className="bg-surface rounded-3xl overflow-hidden shadow-sm border border-outline-variant/60 flex flex-col justify-between hover:shadow-md transition-shadow">
+		<article className="glass-crystal glass-crystal-hover rounded-3xl overflow-hidden flex flex-col justify-between">
 			<div>
 				{/* Cover Image or Thematic Banner */}
-				<div className="relative aspect-[16/9] w-full bg-surface-container overflow-hidden">
+				<div className="relative aspect-[16/9] w-full bg-slate-50 overflow-hidden border-b border-slate-100">
 					{coverImage ? (
 						<Image
 							src={coverImage}
 							alt={article.title}
 							fill
-							className="object-cover"
+							className="object-cover transition-transform duration-500 hover:scale-105"
 							sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 360px"
 						/>
 					) : (
-						<div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/5 to-secondary/10 text-primary font-bold text-sm px-4 text-center">
+						<div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/5 via-white to-secondary/10 text-primary font-bold text-sm px-4 text-center">
 							{article.title}
 						</div>
 					)}
@@ -78,7 +78,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
 			<div className="px-6 pb-6 pt-2">
 				<Link
 					href={`/articles/${article.slug || article._id}`}
-					className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-secondary hover:text-secondary/80 transition-colors min-h-[44px]"
+					className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-secondary hover:text-[#9A7D1C] transition-colors min-h-[44px]"
 				>
 					<span>مطالعه ادامه مقاله</span>
 					<ArrowLeft className="w-4 h-4" />

@@ -34,9 +34,9 @@ export function Pagination({
 					type="button"
 					onClick={() => onPageChange(currentPage - 1)}
 					disabled={currentPage <= 1}
-					className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1 rounded-2xl border border-outline-variant/80 bg-surface px-3 py-2 text-xs font-semibold text-primary shadow-xs transition hover:bg-surface-container-low disabled:opacity-40 disabled:pointer-events-none"
+					className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1 rounded-2xl border border-slate-200/90 bg-white/90 px-3 py-2 text-xs font-semibold text-primary shadow-crystal transition hover:bg-white disabled:opacity-40 disabled:pointer-events-none"
 				>
-					<ChevronRight className="h-4 w-4" />
+					<ChevronRight className="h-4 w-4 text-secondary" />
 					<span>قبلی</span>
 				</button>
 				<span className="text-xs font-medium text-text-muted">
@@ -47,10 +47,10 @@ export function Pagination({
 					type="button"
 					onClick={() => onPageChange(currentPage + 1)}
 					disabled={currentPage >= totalPages}
-					className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1 rounded-2xl border border-outline-variant/80 bg-surface px-3 py-2 text-xs font-semibold text-primary shadow-xs transition hover:bg-surface-container-low disabled:opacity-40 disabled:pointer-events-none"
+					className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1 rounded-2xl border border-slate-200/90 bg-white/90 px-3 py-2 text-xs font-semibold text-primary shadow-crystal transition hover:bg-white disabled:opacity-40 disabled:pointer-events-none"
 				>
 					<span>بعدی</span>
-					<ChevronLeft className="h-4 w-4" />
+					<ChevronLeft className="h-4 w-4 text-secondary" />
 				</button>
 			</div>
 
@@ -65,10 +65,10 @@ export function Pagination({
 						type="button"
 						onClick={() => onPageChange(currentPage - 1)}
 						disabled={currentPage <= 1}
-						className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-2xl border border-outline-variant/80 bg-surface text-primary shadow-xs transition hover:bg-surface-container-low disabled:opacity-40 disabled:pointer-events-none"
+						className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-2xl border border-slate-200/90 bg-white/90 text-primary shadow-crystal transition hover:bg-white disabled:opacity-40 disabled:pointer-events-none"
 						aria-label="صفحه قبلی"
 					>
-						<ChevronRight className="h-4 w-4" />
+						<ChevronRight className="h-4 w-4 text-secondary" />
 					</button>
 
 					{visiblePages.map((page, idx) => {
@@ -87,8 +87,8 @@ export function Pagination({
 									onClick={() => onPageChange(page)}
 									className={`min-h-[44px] min-w-[44px] rounded-2xl px-3.5 py-2 text-xs font-semibold transition active:scale-95 ${
 										page === currentPage
-											? 'bg-primary text-white shadow-xs'
-											: 'border border-outline-variant/80 bg-surface text-primary hover:bg-surface-container-low'
+											? 'bg-primary text-white shadow-[0_4px_12px_rgba(11,19,43,0.25)]'
+											: 'border border-slate-200/90 bg-white/90 text-primary hover:bg-white shadow-crystal'
 									}`}
 								>
 									{toPersianDigits(page)}
@@ -101,10 +101,10 @@ export function Pagination({
 						type="button"
 						onClick={() => onPageChange(currentPage + 1)}
 						disabled={currentPage >= totalPages}
-						className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-2xl border border-outline-variant/80 bg-surface text-primary shadow-xs transition hover:bg-surface-container-low disabled:opacity-40 disabled:pointer-events-none"
+						className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-2xl border border-slate-200/90 bg-white/90 text-primary shadow-crystal transition hover:bg-white disabled:opacity-40 disabled:pointer-events-none"
 						aria-label="صفحه بعدی"
 					>
-						<ChevronLeft className="h-4 w-4" />
+						<ChevronLeft className="h-4 w-4 text-secondary" />
 					</button>
 				</div>
 			</div>

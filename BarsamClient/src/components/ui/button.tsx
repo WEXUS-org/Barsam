@@ -16,12 +16,13 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 			'inline-flex items-center justify-center font-medium transition-all duration-200 select-none rounded-full min-h-[44px] min-w-[44px] focus:outline-none disabled:opacity-50 disabled:pointer-events-none'
 
 		const variants = {
-			primary: 'bg-primary text-on-primary hover:bg-primary/90 shadow-sm active:scale-[0.98]',
+			primary:
+				'bg-primary text-on-primary hover:bg-[#162244] shadow-[0_4px_16px_rgba(11,19,43,0.2)] hover:shadow-[0_8px_24px_rgba(11,19,43,0.3)] active:scale-[0.98]',
 			secondary:
-				'bg-secondary text-on-primary hover:bg-secondary/90 shadow-sm active:scale-[0.98]',
+				'bg-secondary text-white font-semibold hover:bg-secondary-hover shadow-[0_4px_16px_rgba(212,175,55,0.25)] active:scale-[0.98]',
 			outline:
-				'bg-surface text-primary border border-outline-variant hover:bg-surface-container-low shadow-sm',
-			ghost: 'bg-transparent text-primary hover:bg-surface-container-low',
+				'bg-white/85 text-primary border border-slate-200/90 hover:border-secondary/40 hover:bg-white shadow-crystal active:scale-[0.98]',
+			ghost: 'bg-transparent text-primary hover:bg-slate-50',
 		}
 
 		const sizes = {

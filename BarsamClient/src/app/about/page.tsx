@@ -59,8 +59,8 @@ export default function AboutPage() {
 
 			{/* Core Pillars */}
 			<div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-				<div className="bg-surface rounded-3xl p-6 sm:p-8 shadow-sm border border-outline-variant/60 space-y-3">
-					<div className="w-12 h-12 rounded-2xl bg-secondary/10 text-secondary flex items-center justify-center">
+				<div className="glass-crystal glass-crystal-hover rounded-3xl p-6 sm:p-8 space-y-3">
+					<div className="w-12 h-12 rounded-2xl bg-secondary/10 text-secondary flex items-center justify-center border border-secondary/20">
 						<ShieldCheck className="w-6 h-6" />
 					</div>
 					<h3 className="text-lg font-bold text-primary">شفافیت بی‌قید و شرط</h3>
@@ -70,8 +70,8 @@ export default function AboutPage() {
 					</p>
 				</div>
 
-				<div className="bg-surface rounded-3xl p-6 sm:p-8 shadow-sm border border-outline-variant/60 space-y-3">
-					<div className="w-12 h-12 rounded-2xl bg-secondary/10 text-secondary flex items-center justify-center">
+				<div className="glass-crystal glass-crystal-hover rounded-3xl p-6 sm:p-8 space-y-3">
+					<div className="w-12 h-12 rounded-2xl bg-secondary/10 text-secondary flex items-center justify-center border border-secondary/20">
 						<Target className="w-6 h-6" />
 					</div>
 					<h3 className="text-lg font-bold text-primary">سرعت در فرآیند اعتبارسنجی</h3>
@@ -81,8 +81,8 @@ export default function AboutPage() {
 					</p>
 				</div>
 
-				<div className="bg-surface rounded-3xl p-6 sm:p-8 shadow-sm border border-outline-variant/60 space-y-3">
-					<div className="w-12 h-12 rounded-2xl bg-secondary/10 text-secondary flex items-center justify-center">
+				<div className="glass-crystal glass-crystal-hover rounded-3xl p-6 sm:p-8 space-y-3">
+					<div className="w-12 h-12 rounded-2xl bg-secondary/10 text-secondary flex items-center justify-center border border-secondary/20">
 						<Award className="w-6 h-6" />
 					</div>
 					<h3 className="text-lg font-bold text-primary">پشتیبانی و همراهی متقاضیان</h3>
@@ -94,7 +94,7 @@ export default function AboutPage() {
 			</div>
 
 			{/* Story & Background Section */}
-			<div className="bg-surface rounded-3xl p-8 sm:p-12 shadow-sm border border-outline-variant/60 max-w-4xl mx-auto space-y-6">
+			<div className="glass-crystal rounded-3xl p-8 sm:p-12 max-w-4xl mx-auto space-y-6">
 				<h2 className="text-xl sm:text-2xl font-bold text-primary">
 					چشم‌انداز و تعهد ما به آرامش مالی شما
 				</h2>

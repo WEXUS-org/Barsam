@@ -68,7 +68,7 @@ export function ContactForm() {
 	}
 
 	return (
-		<div className="bg-surface rounded-3xl p-6 sm:p-10 shadow-sm border border-outline-variant/60 h-full flex flex-col justify-between">
+		<div className="glass-crystal rounded-3xl p-6 sm:p-10 h-full flex flex-col justify-between">
 			<div>
 				<h2 className="text-xl font-bold text-primary mb-6">ارسال پیام یا درخواست مشاوره</h2>
 
@@ -130,7 +130,7 @@ export function ContactForm() {
 					<select
 						value={subject}
 						onChange={(e) => setSubject(e.target.value)}
-						className="w-full min-h-[44px] px-4 rounded-xl bg-canvas text-primary text-sm outline-none border border-outline-variant/60 focus:border-primary focus:bg-surface cursor-pointer"
+						className="w-full min-h-[44px] px-4 rounded-xl bg-white/80 text-primary text-sm outline-none border border-slate-200/80 focus:border-secondary focus:ring-1 focus:ring-secondary focus:bg-white cursor-pointer transition-all shadow-2xs"
 					>
 						<option value="leasing-plans">استعلام شرایط طرح‌های تسهیلاتی</option>
 						<option value="tracking">پیگیری وضعیت پرونده اعتباری</option>
@@ -149,17 +149,22 @@ export function ContactForm() {
 						}}
 						rows={4}
 						placeholder="متن پیام، سوال یا شرح درخواست خود را بنویسید..."
-						className={`w-full p-4 rounded-xl bg-canvas text-primary text-sm outline-none border transition-all ${
+						className={`w-full p-4 rounded-xl bg-white/80 text-primary text-sm outline-none border transition-all shadow-2xs ${
 							errors.message
 								? 'border-danger focus:border-danger focus:ring-1 focus:ring-danger animate-shake'
-								: 'border-outline-variant/60 focus:border-primary focus:bg-surface'
+								: 'border-slate-200/80 focus:border-secondary focus:ring-1 focus:ring-secondary focus:bg-white'
 						}`}
 						required
 					/>
 				</div>
 
-				<Button type="submit" size="lg" className="w-full" isLoading={isSubmitting}>
-					<Send className="w-4 h-4 me-2" />
+				<Button
+					type="submit"
+					size="lg"
+					className="w-full bg-primary text-white shadow-[0_8px_20px_-4px_rgba(11,19,43,0.3)] hover:bg-[#162244] hover:shadow-[0_12px_25px_-4px_rgba(11,19,43,0.4)] transition-all"
+					isLoading={isSubmitting}
+				>
+					<Send className="w-4 h-4 me-2 text-secondary" />
 					ارسال پیام به کارشناسان
 				</Button>
 			</form>

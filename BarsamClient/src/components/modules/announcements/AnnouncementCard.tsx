@@ -20,13 +20,13 @@ export function AnnouncementCard({ announcement }: AnnouncementCardProps) {
 
 	return (
 		<>
-			<article className="bg-surface rounded-3xl p-6 sm:p-7 shadow-[0_10px_30px_-10px_rgba(11,19,43,0.05)] hover:shadow-xl border border-outline-variant/60 hover:border-outline-variant transition-all duration-300 flex flex-col justify-between h-full">
+			<article className="glass-crystal glass-crystal-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between h-full">
 				<div className="space-y-4">
 					<div className="flex items-center justify-between gap-3 text-xs sm:text-sm">
 						<div className="flex items-center gap-2">
 							{announcement.isPinned && (
-								<span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-secondary-container text-secondary">
-									<Pin className="w-3 h-3" />
+								<span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full gold-shine-badge">
+									<Pin className="w-3 h-3 text-[#D4AF37]" />
 									مهم و فوری
 								</span>
 							)}
@@ -36,7 +36,7 @@ export function AnnouncementCard({ announcement }: AnnouncementCardProps) {
 							</span>
 						</div>
 						{announcement.announcementNumber ? (
-							<span className="text-[11px] font-mono text-text-muted bg-canvas px-2.5 py-1 rounded-md border border-outline-variant/60">
+							<span className="text-[11px] font-mono text-text-muted bg-white/80 px-2.5 py-1 rounded-md border border-slate-200/70 shadow-xs">
 								{announcement.announcementNumber}
 							</span>
 						) : (
@@ -54,11 +54,11 @@ export function AnnouncementCard({ announcement }: AnnouncementCardProps) {
 					</div>
 				</div>
 
-				<div className="mt-6 pt-4 border-t border-outline-variant/40 flex items-center justify-between">
+				<div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
 					<button
 						type="button"
 						onClick={() => setIsOpen(true)}
-						className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-secondary hover:text-secondary/80 transition-colors min-h-[44px] px-2 py-1 -ms-2 rounded-xl"
+						className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-secondary hover:text-[#9A7D1C] transition-colors min-h-[44px] px-2 py-1 -ms-2 rounded-xl"
 					>
 						<FileText className="w-4 h-4" />
 						<span>{hasDetailedContent ? 'مشاهده متن کامل بخشنامه' : 'مشاهده جزئیات اطلاعیه'}</span>

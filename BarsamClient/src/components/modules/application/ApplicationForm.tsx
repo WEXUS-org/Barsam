@@ -291,7 +291,7 @@ export function ApplicationForm({
 						<select
 							value={selectedPlanId}
 							onChange={(e) => setSelectedPlanId(e.target.value)}
-							className="w-full min-h-[44px] h-11 px-4 rounded-xl border border-outline-variant bg-surface text-primary text-xs sm:text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"
+							className="w-full min-h-[44px] h-11 px-4 rounded-xl border border-slate-200/90 bg-white text-primary text-xs sm:text-sm focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary cursor-pointer shadow-2xs"
 						>
 							<option value="">سایر طرح‌ها / مشاوره عمومی تسهیلات</option>
 							{availablePlans.map((p) => (
@@ -325,7 +325,12 @@ export function ApplicationForm({
 					/>
 				</div>
 
-				<Button type="submit" size="lg" className="w-full" isLoading={isSubmittingOtp}>
+				<Button
+					type="submit"
+					size="lg"
+					className="w-full bg-primary text-white shadow-[0_8px_25px_-4px_rgba(11,19,43,0.3)] hover:bg-[#162244] hover:shadow-[0_12px_30px_-4px_rgba(11,19,43,0.4)] transition-all font-semibold"
+					isLoading={isSubmittingOtp}
+				>
 					دریافت کد تایید پیامکی و ادامه
 				</Button>
 			</form>

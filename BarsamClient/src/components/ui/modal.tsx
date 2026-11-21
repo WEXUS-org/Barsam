@@ -52,7 +52,7 @@ export function Modal({
 						animate={{ opacity: 1 }}
 						exit={{ opacity: 0 }}
 						onClick={onClose}
-						className="fixed inset-0 bg-primary/40 backdrop-blur-sm transition-opacity"
+						className="fixed inset-0 bg-[#0B132B]/45 backdrop-blur-xs transition-opacity"
 					/>
 
 					{/* Modal Dialog Content Container (Zero-Flush Guarantee) */}
@@ -63,16 +63,16 @@ export function Modal({
 						transition={{ duration: 0.2 }}
 						onClick={(e) => e.stopPropagation()}
 						className={cn(
-							'relative w-full max-w-lg bg-surface rounded-2xl shadow-xl overflow-hidden z-10 border border-outline-variant/60 flex flex-col max-h-[90vh]',
+							'relative w-full max-w-lg glass-crystal rounded-3xl shadow-crystal-lg overflow-hidden z-10 border border-slate-200/90 flex flex-col max-h-[90vh]',
 							className,
 						)}
 					>
 						{/* Sticky Header with Title and Dismissal Guarantee 3: X Button */}
-						<div className="sticky top-0 bg-surface/95 backdrop-blur-md px-6 py-4 border-b border-outline-variant/40 flex items-center justify-between z-20">
+						<div className="sticky top-0 bg-white/95 backdrop-blur-md px-6 py-4 border-b border-slate-100 flex items-center justify-between z-20">
 							<h3 className="font-bold text-lg text-primary">{title}</h3>
 							<button
 								onClick={onClose}
-								className="min-h-[44px] min-w-[44px] rounded-full flex items-center justify-center text-text-muted hover:text-primary hover:bg-surface-container transition-colors"
+								className="min-h-[44px] min-w-[44px] rounded-full flex items-center justify-center text-text-muted hover:text-primary hover:bg-slate-50 transition-colors"
 								aria-label="بستن"
 							>
 								<X className="w-5 h-5" />

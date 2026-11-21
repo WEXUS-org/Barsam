@@ -58,12 +58,12 @@ export default function ContactPage() {
 			<div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
 				{/* Contact Information & Map Cards (5 cols) */}
 				<div className="lg:col-span-5 flex flex-col gap-4">
-					<div className="bg-surface rounded-3xl p-6 sm:p-7 shadow-sm border border-outline-variant/60 space-y-5">
+					<div className="glass-crystal rounded-3xl p-6 sm:p-7 space-y-5">
 						<h2 className="text-lg sm:text-xl font-bold text-primary">راه‌های ارتباطی مستقیم</h2>
 
 						<div className="space-y-3.5 text-sm">
 							<div className="flex items-start gap-3">
-								<div className="w-10 h-10 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center shrink-0">
+								<div className="w-10 h-10 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center shrink-0 border border-secondary/20">
 									<Phone className="w-5 h-5" />
 								</div>
 								<div>
@@ -77,7 +77,7 @@ export default function ContactPage() {
 							</div>
 
 							<div className="flex items-start gap-3">
-								<div className="w-10 h-10 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center shrink-0">
+								<div className="w-10 h-10 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center shrink-0 border border-secondary/20">
 									<MapPin className="w-5 h-5" />
 								</div>
 								<div>
@@ -92,7 +92,7 @@ export default function ContactPage() {
 							</div>
 
 							<div className="flex items-start gap-3">
-								<div className="w-10 h-10 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center shrink-0">
+								<div className="w-10 h-10 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center shrink-0 border border-secondary/20">
 									<Clock className="w-5 h-5" />
 								</div>
 								<div>
@@ -111,7 +111,7 @@ export default function ContactPage() {
 					</div>
 
 					{/* Architectural Minimal Map View Card */}
-					<div className="bg-surface rounded-3xl p-3 sm:p-4 shadow-sm border border-outline-variant/60 flex-1 flex flex-col min-h-[220px]">
+					<div className="glass-crystal rounded-3xl p-3 sm:p-4 flex-1 flex flex-col min-h-[220px]">
 						<div className="w-full flex-1 min-h-[200px] rounded-2xl bg-surface-container relative overflow-hidden flex items-center justify-center">
 							{/* Decorative Architectural Grid Lines */}
 							<svg

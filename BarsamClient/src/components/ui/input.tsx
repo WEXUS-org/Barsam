@@ -12,10 +12,10 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
 				type={type}
 				ref={ref}
 				className={cn(
-					'w-full min-h-[44px] px-4 rounded-xl bg-canvas text-primary text-sm transition-all outline-none border',
+					'w-full min-h-[44px] px-4 rounded-xl bg-white/85 text-primary text-sm transition-all outline-none border shadow-2xs placeholder:text-slate-400',
 					hasError
 						? 'border-danger focus:border-danger focus:ring-1 focus:ring-danger animate-shake'
-						: 'border-outline-variant/60 focus:border-primary focus:bg-surface',
+						: 'border-slate-200/90 focus:border-secondary focus:ring-1 focus:ring-secondary focus:bg-white',
 					className,
 				)}
 				{...props}

@@ -80,8 +80,12 @@ export default async function PlansPage({ searchParams }: PageProps) {
 			<JsonLd data={[...productsSchema, breadcrumbSchema]} />
 
 			<header className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 px-2">
+				<div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold gold-shine-badge shadow-xs mb-4">
+					<span className="w-1.5 h-1.5 rounded-full bg-secondary shadow-[0_0_6px_rgba(212,175,55,0.7)]"></span>
+					<span>تسهیلات و اعتبارات خودرویی</span>
+				</div>
 				<h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-primary mb-3 leading-tight break-words">
-					طرح‌های تسهیلاتی و واسپاری برسام
+					طرح‌های تسهیلاتی و <span className="gold-gradient-text">واسپاری برسام</span>
 				</h1>
 				<p className="text-text-muted text-xs sm:text-sm md:text-base leading-relaxed break-words">
 					تسهیلات متناسب با نیاز خود را انتخاب کرده و مراحل ثبت پرونده را در کمترین زمان
@@ -99,7 +103,7 @@ export default async function PlansPage({ searchParams }: PageProps) {
 						<PlanCard key={plan._id} plan={plan} index={index} />
 					))
 				) : (
-					<div className="col-span-full bg-surface rounded-2xl sm:rounded-3xl p-6 sm:p-12 text-center text-text-muted border border-outline-variant/60 break-words text-sm sm:text-base">
+					<div className="col-span-full glass-crystal rounded-2xl sm:rounded-3xl p-6 sm:p-12 text-center text-text-muted break-words text-sm sm:text-base">
 						در این دسته‌بندی در حال حاضر طرحی تعریف نشده است.
 					</div>
 				)}

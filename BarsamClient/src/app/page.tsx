@@ -58,13 +58,14 @@ export default async function HomePage() {
 
 			{/* SECTION 1: HERO SECTION WITH SINGLE <h1> */}
 			<section className="py-16 md:py-24 text-center max-w-[1120px] mx-auto px-4 sm:px-6 w-full">
-				<div className="inline-flex items-center gap-2 bg-surface px-5 py-2 rounded-full text-xs sm:text-sm text-primary shadow-sm mb-6 border border-outline-variant/60">
-					<span className="w-2 h-2 rounded-full bg-secondary"></span>
+				<div className="inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs sm:text-sm font-semibold gold-shine-badge shadow-xs mb-6">
+					<span className="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_rgba(212,175,55,0.7)]"></span>
 					<span>لیزینگ خودرو و خدمات مالی • اعتماد امروز، آسایش فردا</span>
 				</div>
 
 				<h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-primary max-w-3xl mx-auto leading-tight md:leading-snug mb-6">
-					دریافت تسهیلات مالی و لیزینگ خودرو، شفاف و بدون پیچیدگی
+					دریافت تسهیلات مالی و لیزینگ خودرو،{' '}
+					<span className="gold-gradient-text">شفاف و بدون پیچیدگی</span>
 				</h1>
 
 				<p className="text-base sm:text-lg text-text-muted max-w-2xl mx-auto leading-relaxed mb-10">
@@ -73,29 +74,29 @@ export default async function HomePage() {
 				</p>
 
 				<div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-					<ApplyModalTrigger className="w-full sm:w-auto inline-flex items-center justify-center bg-primary text-on-primary px-8 py-3.5 rounded-full font-medium shadow-sm hover:bg-primary/90 transition-colors min-h-[44px] cursor-pointer">
+					<ApplyModalTrigger className="w-full sm:w-auto inline-flex items-center justify-center bg-primary text-on-primary px-8 py-3.5 rounded-full font-medium shadow-[0_8px_25px_-5px_rgba(11,19,43,0.35)] hover:shadow-[0_12px_32px_-5px_rgba(11,19,43,0.5)] hover:bg-[#162244] transition-all min-h-[44px] cursor-pointer">
 						ثبت درخواست تسهیلات
 					</ApplyModalTrigger>
 					<Link
 						href="/plans"
-						className="w-full sm:w-auto inline-flex items-center justify-center bg-surface text-primary border border-outline-variant px-8 py-3.5 rounded-full font-medium shadow-sm hover:bg-surface-container-low transition-colors min-h-[44px]"
+						className="w-full sm:w-auto inline-flex items-center justify-center bg-white/85 text-primary border border-slate-200/90 px-8 py-3.5 rounded-full font-medium shadow-crystal hover:border-secondary/40 hover:bg-white transition-all min-h-[44px]"
 					>
 						مشاهده طرح‌های فعال
 					</Link>
 				</div>
 
 				{/* 3 Trust Strip Highlights */}
-				<div className="max-w-4xl mx-auto bg-surface rounded-3xl p-6 shadow-sm border border-outline-variant/60 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x md:divide-x-reverse divide-outline-variant/60 text-center">
+				<div className="max-w-4xl mx-auto glass-crystal rounded-3xl p-6 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x md:divide-x-reverse divide-slate-100 text-center">
 					<div className="py-3 md:py-0 md:px-4 flex items-center justify-center gap-2 font-medium text-sm text-primary">
-						<ShieldCheck className="w-5 h-5 text-secondary" />
+						<ShieldCheck className="w-5 h-5 text-secondary shrink-0" />
 						<span>فرآیند کاملاً شفاف و قانون‌مند</span>
 					</div>
 					<div className="py-3 md:py-0 md:px-4 flex items-center justify-center gap-2 font-medium text-sm text-primary">
-						<Zap className="w-5 h-5 text-secondary" />
+						<Zap className="w-5 h-5 text-secondary shrink-0" />
 						<span>ثبت درخواست در کمتر از ۲ دقیقه</span>
 					</div>
 					<div className="py-3 md:py-0 md:px-4 flex items-center justify-center gap-2 font-medium text-sm text-primary">
-						<Headphones className="w-5 h-5 text-secondary" />
+						<Headphones className="w-5 h-5 text-secondary shrink-0" />
 						<span>پشتیبانی و پیگیری مستقیم کارشناسان</span>
 					</div>
 				</div>
@@ -112,7 +113,7 @@ export default async function HomePage() {
 					</div>
 					<Link
 						href="/plans"
-						className="inline-flex items-center gap-1 text-sm font-medium text-secondary hover:underline min-h-[44px]"
+						className="inline-flex items-center gap-1 text-sm font-semibold text-secondary hover:text-[#9A7D1C] transition-colors min-h-[44px]"
 					>
 						<span>همه طرح‌ها</span>
 						<ArrowLeft className="w-4 h-4" />
@@ -125,7 +126,7 @@ export default async function HomePage() {
 							<PlanCard key={plan._id} plan={plan} index={index} />
 						))
 					) : (
-						<div className="col-span-full bg-surface rounded-3xl p-8 text-center text-text-muted border border-outline-variant/60">
+						<div className="col-span-full glass-crystal rounded-3xl p-8 text-center text-text-muted">
 							در حال حاضر طرح فعالی جهت نمایش وجود ندارد.
 						</div>
 					)}
@@ -143,7 +144,7 @@ export default async function HomePage() {
 					</div>
 					<Link
 						href="/announcements"
-						className="inline-flex items-center gap-1 text-sm font-medium text-secondary hover:underline min-h-[44px]"
+						className="inline-flex items-center gap-1 text-sm font-semibold text-secondary hover:text-[#9A7D1C] transition-colors min-h-[44px]"
 					>
 						<span>همه اطلاعیه‌ها</span>
 						<ArrowLeft className="w-4 h-4" />
@@ -156,7 +157,7 @@ export default async function HomePage() {
 							<AnnouncementCard key={ann._id} announcement={ann} />
 						))
 					) : (
-						<div className="col-span-full bg-surface rounded-3xl p-8 text-center text-text-muted border border-outline-variant/60">
+						<div className="col-span-full glass-crystal rounded-3xl p-8 text-center text-text-muted">
 							در حال حاضر اطلاعیه جدیدی منتشر نشده است.
 						</div>
 					)}
@@ -177,7 +178,7 @@ export default async function HomePage() {
 						</div>
 						<Link
 							href="/articles"
-							className="inline-flex items-center gap-1 text-sm font-medium text-secondary hover:underline min-h-[44px]"
+							className="inline-flex items-center gap-1 text-sm font-semibold text-secondary hover:text-[#9A7D1C] transition-colors min-h-[44px]"
 						>
 							<span>مشاهده همه</span>
 							<ArrowLeft className="w-4 h-4" />

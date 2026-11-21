@@ -40,7 +40,7 @@ export function Navbar() {
 	}, [isOpen])
 
 	return (
-		<header className="fixed top-0 start-0 end-0 z-40 bg-surface/90 backdrop-blur-xl border-b border-outline-variant/40">
+		<header className="fixed top-0 start-0 end-0 z-40 bg-white/85 backdrop-blur-md border-b border-outline-variant/80 shadow-xs">
 			<div className="max-w-[1120px] mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
 				{/* Brand Logo & Name */}
 				<Link href="/" className="flex items-center gap-3 select-none">
@@ -70,7 +70,7 @@ export function Navbar() {
 								className={`text-sm font-medium transition-colors py-2 ${
 									isActive
 										? 'text-primary font-bold border-b-2 border-secondary'
-										: 'text-on-surface-variant hover:text-primary'
+										: 'text-on-surface-variant hover:text-secondary'
 								}`}
 							>
 								{link.label}
@@ -85,7 +85,7 @@ export function Navbar() {
 						size="md"
 						variant="primary"
 						onClick={() => openModal()}
-						className="hidden sm:inline-flex"
+						className="hidden sm:inline-flex shadow-[0_4px_16px_rgba(11,19,43,0.2)] hover:bg-[#162244] hover:shadow-[0_6px_20px_rgba(11,19,43,0.3)] transition-all"
 					>
 						ثبت درخواست تسهیلات
 					</Button>

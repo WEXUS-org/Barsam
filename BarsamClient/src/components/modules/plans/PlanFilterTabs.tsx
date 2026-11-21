@@ -27,10 +27,10 @@ export function PlanFilterTabs({ currentCategory = '' }: PlanFilterTabsProps) {
 						<Link
 							key={cat.key}
 							href={href}
-							className={`inline-flex shrink-0 items-center justify-center min-h-[44px] px-4 sm:px-5 rounded-full text-xs sm:text-sm font-medium transition-all select-none border whitespace-nowrap ${
+							className={`inline-flex shrink-0 items-center justify-center min-h-[44px] px-5 rounded-full text-xs sm:text-sm font-semibold transition-all select-none border whitespace-nowrap ${
 								isSelected
-									? 'bg-primary text-on-primary border-primary shadow-sm'
-									: 'bg-surface text-primary border-outline-variant/60 hover:bg-surface-container-low'
+									? 'bg-primary text-white border-primary shadow-[0_4px_16px_-2px_rgba(11,19,43,0.3)]'
+									: 'bg-white/80 text-primary border-slate-200/80 hover:border-secondary/40 hover:bg-white shadow-crystal'
 							}`}
 						>
 							{cat.label}
