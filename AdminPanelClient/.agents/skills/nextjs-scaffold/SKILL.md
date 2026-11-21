@@ -3,7 +3,7 @@ name: nextjs-scaffold
 description: >-
     Use this skill when creating or scaffolding a brand-new production-grade Next.js App Router client application for AdminPanelClient.
     Guides step-by-step setup of Next.js 15, React 19, TypeScript configuration, server-only isolation,
-    environment validation, centralized API client connecting exclusively to BarsamCore, and dynamic SEO controls.
+    environment validation, centralized API client connecting exclusively to BarsamApi, and dynamic SEO controls.
 ---
 
 # AdminPanelClient Next.js Scaffolding
@@ -42,7 +42,7 @@ A scaffolded frontend application must conform to the following target structure
     ├── config/
     │   └── env.ts            # Server-only fail-fast Zod environment validation
     ├── lib/
-    │   ├── api-client.ts     # Server-only HTTP client targeting BarsamCore
+    │   ├── api-client.ts     # Server-only HTTP client targeting BarsamApi
     │   └── seo.ts            # Centralized SEO & metadata generator
     ├── middleware.ts         # Session guard & dynamic X-Robots-Tag injection
     └── types/
@@ -80,7 +80,7 @@ A scaffolded frontend application must conform to the following target structure
 
 7. **Configure Environment Files**:
    - Copy [resources/.env.example](./resources/.env.example) to `.env.example`.
-   - Copy `.env.example` to `.env` and set `INTERNAL_BACKEND_URL` to point to `BarsamCore`.
+   - Copy `.env.example` to `.env` and set `INTERNAL_BACKEND_URL` to point to `BarsamApi`.
 
 8. **Install Dependencies**:
    Run `npm install` to install all dependencies.

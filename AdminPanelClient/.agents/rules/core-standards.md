@@ -13,7 +13,7 @@ globs: ['**/*.ts', '**/*.tsx', '**/*.json', 'Dockerfile', 'docker-compose.yml']
 
 ## 2. Upstream Backend Gateway Isolation & DevTools Privacy
 
-- **Single Gateway Target:** The frontend communicates EXCLUSIVELY with the unified backend `BarsamCore` via server-side utilities (`serverFetch`). Direct HTTP or WebSocket calls to backend services from the browser are strictly forbidden.
+- **Single Gateway Target:** The frontend communicates EXCLUSIVELY with the unified backend `BarsamApi` via server-side utilities (`serverFetch`). Direct HTTP or WebSocket calls to backend services from the browser are strictly forbidden.
 - **Network Tab Architecture Masking:** 
   - On page load, all querying is executed server-side via RSC. The browser receives pre-rendered HTML and RSC flight streams, leaving the DevTools Network tab completely free of backend endpoints or direct database queries.
   - Mutations are performed via Next.js Server Actions (`'use server'`). The browser talks only to internal Next.js action endpoints, preventing exposure of internal service URLs, service topologies, and private credentials.
@@ -21,7 +21,7 @@ globs: ['**/*.ts', '**/*.tsx', '**/*.json', 'Dockerfile', 'docker-compose.yml']
 
 ## 3. Upstream API Contract & Response Envelope
 
-- **Strict Envelope Adherence:** `BarsamCore` dispatches all responses through the standardized `IApiResponse<T>` format:
+- **Strict Envelope Adherence:** `BarsamApi` dispatches all responses through the standardized `IApiResponse<T>` format:
   ```typescript
   export interface IApiResponse<T = unknown> {
   	success: boolean
@@ -77,7 +77,7 @@ globs: ['**/*.ts', '**/*.tsx', '**/*.json', 'Dockerfile', 'docker-compose.yml']
 ## 9. Code Integrity & Type Safety
 
 - **Strict TypeScript:** Strict mode is non-negotiable. Zero use of `any` or loose type casting.
-- **Edge Validation:** All Server Actions must validate incoming payloads (`FormData` or JSON) using Zod schemas before forwarding to `BarsamCore`.
+- **Edge Validation:** All Server Actions must validate incoming payloads (`FormData` or JSON) using Zod schemas before forwarding to `BarsamApi`.
 - **Three-Tier State & UI Isolation:**
   - `@/components/ui`: Atomic, stateless UI primitives (Button, Modal, Input).
   - `@/components/modules`: Composed domain features (ApplicantTable, ApplicantFilters, ArticleEditor).
@@ -174,7 +174,7 @@ globs: ['**/*.ts', '**/*.tsx', '**/*.json', 'Dockerfile', 'docker-compose.yml']
 - **Minimalist Aesthetic:** Clean, calm dashboard interface following `DESING.md` tokens: `#F4F5F7` canvas, `#FFFFFF` rounded card surfaces, `#0B132B` primary accents, `#C59B27` secondary accents.
 - **Applicant Management & Filtering:**
   - Standard date range filtering (Persian Jalali date pickers / timestamp queries).
-  - Excel Export capability (`xlsx` generation or stream from `BarsamCore`) allowing experts to export applicant datasets within any custom date range for follow-ups.
+  - Excel Export capability (`xlsx` generation or stream from `BarsamApi`) allowing experts to export applicant datasets within any custom date range for follow-ups.
 - **Content Management System (CMS):**
   - Dedicated CRUD interfaces for Articles (وبلاگ) and Announcements (اطلاعیه‌ها) enabling administrators to publish, edit, or delete posts seamlessly.
 

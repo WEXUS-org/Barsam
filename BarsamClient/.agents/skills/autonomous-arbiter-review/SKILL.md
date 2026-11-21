@@ -12,7 +12,7 @@ Evaluate and harden target frontend components, server actions, and pages agains
 ### Architectural Context & System Boundaries (CRITICAL):
 
 - **Next.js App Router Architecture:** All pages, layouts, and route segments operate under the App Router paradigm (`src/app/`), running React Server Components (RSC) by default.
-- **Dedicated Gateway Target:** The frontend communicates EXCLUSIVELY with the unified backend `BarsamCore`. Direct browser calls to backend services are strictly forbidden.
+- **Dedicated Gateway Target:** The frontend communicates EXCLUSIVELY with the unified backend `BarsamApi`. Direct browser calls to backend services are strictly forbidden.
 - **Boundary Contract:** Mutations run via Next.js Server Actions (`'use server'`). Data ingestion on initial page loads runs inside async Server Components.
 - **Standard Protocol Boundary:** Standard Next.js Server Actions and RSC flight streaming are the agreed security and architectural boundaries for DevTools privacy. Do NOT flag standard Next.js action payloads in DevTools as security defects.
 - **API Envelope:** Upstream responses adhere strictly to `IApiResponse<T>` (`{ success, data, message, meta }`).
@@ -35,7 +35,7 @@ Every review finding MUST strictly map to one of these 3 criteria to be eligible
 
 1. **Strict Compliance with `core-standards.md`:**
     - Leaf-only `'use client'`. Root pages, layouts, and feature containers must remain Server Components.
-    - Zero direct browser `fetch` or `axios` calls targeting backend services (`BarsamCore`).
+    - Zero direct browser `fetch` or `axios` calls targeting backend services (`BarsamApi`).
     - Zero Persian characters across internal code, comments, DTO keys, and logs (with standard localization exception for storefront UI, SEO metadata, and image alt text).
     - Strict Prettier rules: tabs (width 4), no semicolons, single quotes, trailing commas.
     - Zero default fallbacks for critical environment variables in `env.ts` or `api-client.ts`.

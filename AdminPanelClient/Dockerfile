@@ -15,7 +15,7 @@ RUN npm ci --verbose
 COPY . .
 
 # Set build arguments and production environment for Next.js build
-ARG INTERNAL_BACKEND_URL=http://barsam-core:4001/api/v1
+ARG INTERNAL_BACKEND_URL=http://barsam-api:4001/api/v1
 ARG NEXT_PUBLIC_APP_URL=http://localhost:3001
 ARG NEXT_PUBLIC_APP_NAME="Barsam Administrative Management Console"
 ARG SESSION_COOKIE_NAME=barsam_sid

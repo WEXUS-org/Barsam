@@ -11,9 +11,9 @@ Evaluate and harden target modules against exactly 3 non-negotiable architectura
 
 ### Architectural Context & System Boundaries (CRITICAL):
 
-- **Unified Backend Service:** BarsamCore is the single unified backend microservice serving both `BarsamClient` (public applicant storefront) and `AdminPanelClient` (administrative panel).
-- **Network Tab Masking via Server Components:** Next.js client frontends communicate with BarsamCore server-to-server (via RSC and Server Actions using `serverFetch`). End-user browsers never make direct HTTP calls to BarsamCore.
-- **Dual-Domain Surface:** BarsamCore exposes public endpoints (applicant loan requests, OTP SMS validation, facility plans, published articles/announcements) and protected administrative endpoints (applicant triage, date filtering, Excel exports, content CMS).
+- **Unified Backend Service:** BarsamApi is the single unified backend microservice serving both `BarsamClient` (public applicant storefront) and `AdminPanelClient` (administrative panel).
+- **Network Tab Masking via Server Components:** Next.js client frontends communicate with BarsamApi server-to-server (via RSC and Server Actions using `serverFetch`). End-user browsers never make direct HTTP calls to BarsamApi.
+- **Dual-Domain Surface:** BarsamApi exposes public endpoints (applicant loan requests, OTP SMS validation, facility plans, published articles/announcements) and protected administrative endpoints (applicant triage, date filtering, Excel exports, content CMS).
 - **Authentication & Security:** Administrative routes require authenticated admin sessions or tokens. Public mutations (loan applications) require validated OTP verification. Service-to-service calls utilize `x-internal-api-key` where applicable.
 
 ---

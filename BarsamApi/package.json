@@ -1,7 +1,7 @@
 {
-  "name": "barsam-core",
+  "name": "barsam-api",
   "version": "1.0.0",
-  "description": "Production-ready BarsamCore backend foundation with TypeScript, MongoDB, Redis, Pino logging, MinIO and SMS.ir integrations",
+  "description": "Production-ready BarsamApi backend foundation with TypeScript, MongoDB, Redis, Pino logging, MinIO and SMS.ir integrations",
   "main": "dist/server.js",
   "scripts": {
     "build": "tsc",

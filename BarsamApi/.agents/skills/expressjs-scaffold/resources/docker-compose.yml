@@ -1,11 +1,11 @@
 version: '3.8'
 
 services:
-  barsam-core:
+  barsam-api:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: barsam-core
+    container_name: barsam-api
     restart: unless-stopped
     env_file:
       - .env

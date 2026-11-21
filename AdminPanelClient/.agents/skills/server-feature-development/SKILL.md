@@ -11,7 +11,7 @@ description: >-
 This skill governs the implementation workflow for any business feature, view, or operational module (such as Applicant Triage, Excel Export, Article Management, Announcements, or Facility Settings) within the AdminPanelClient Next.js (App Router) application.
 
 > [!IMPORTANT]
-> Execute the 4 steps in the **exact sequence** outlined below. Never execute browser `fetch` or `axios` calls directly to `BarsamCore`. The browser must interact exclusively with RSC and Server Actions.
+> Execute the 4 steps in the **exact sequence** outlined below. Never execute browser `fetch` or `axios` calls directly to `BarsamApi`. The browser must interact exclusively with RSC and Server Actions.
 
 ---
 
@@ -384,7 +384,7 @@ export function UserTable({ initialUsers }: UserTableProps) {
 
 ## Mandatory Engineering Rules
 
-1. **Direct Backend Calls Prohibited:** Never import `axios` or execute native browser `fetch` targeting `BarsamCore` from client hooks (`useEffect`, `onClick`). All traffic routes through `serverFetch` or Server Actions.
+1. **Direct Backend Calls Prohibited:** Never import `axios` or execute native browser `fetch` targeting `BarsamApi` from client hooks (`useEffect`, `onClick`). All traffic routes through `serverFetch` or Server Actions.
 2. **Strict Action Revalidation:** Every Server Action mutating data must invoke `revalidatePath()` or `revalidateTag()`.
 3. **Explicit RSC Boundaries:** Interactivity (`'use client'`) must reside solely in leaf presentation components. Server Components must own the layout, metadata, and data loading.
 4. **Zod Validation at Edge:** Server actions must validate incoming payloads with `.safeParse()` before forwarding to the backend.

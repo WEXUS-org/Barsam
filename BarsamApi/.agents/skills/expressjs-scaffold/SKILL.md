@@ -1,14 +1,14 @@
 ---
 name: expressjs-scaffold
 description: >-
-    Use this skill when creating or scaffolding the BarsamCore unified backend microservice.
+    Use this skill when creating or scaffolding the BarsamApi unified backend microservice.
     Guides step-by-step setup of TypeScript configuration, environment validation, Pino logging,
     MongoDB connection, global error handling, graceful shutdown, health check, and Docker containerization.
 ---
 
-# BarsamCore Express.js Backend Scaffolding
+# BarsamApi Express.js Backend Scaffolding
 
-This skill provides a standardized, step-by-step instruction manual to scaffold the BarsamCore unified backend service in TypeScript using proven boilerplate templates.
+This skill provides a standardized, step-by-step instruction manual to scaffold the BarsamApi unified backend service in TypeScript using proven boilerplate templates.
 
 > [!IMPORTANT]
 > This skill covers **only the scaffolding phase**: root configurations, dependencies, environment management, database connectivity, global interceptors/error handlers, graceful shutdown, and containerization. Do **not** build domain modules or feature logic during this stage.

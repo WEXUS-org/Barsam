@@ -8,7 +8,7 @@ description: >-
 
 # Single Domain Module Development Protocol
 
-This skill enforces a strict, step-by-step architectural protocol for creating entity-based domain modules (e.g., `applicants`, `sms`, `articles`, `announcements`, `plans`, `auth`) within the BarsamCore Express.js microservice.
+This skill enforces a strict, step-by-step architectural protocol for creating entity-based domain modules (e.g., `applicants`, `sms`, `articles`, `announcements`, `plans`, `auth`) within the BarsamApi Express.js microservice.
 
 > [!IMPORTANT]
 > Always execute the 5 steps in the **exact sequence** outlined below. Do not mix concerns across layers (e.g., never pass Express `req`/`res` into the Service layer, and never put raw business logic inside Controllers or Routers).

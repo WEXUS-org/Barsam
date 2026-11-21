@@ -1,9 +1,9 @@
 ---
-description: Universal architecture, coding, security, and fail-fast standards for the BarsamCore unified backend service.
+description: Universal architecture, coding, security, and fail-fast standards for the BarsamApi unified backend service.
 globs: ['**/*.ts', '**/*.json', 'Dockerfile', 'docker-compose.yml']
 ---
 
-# BarsamCore Unified Backend Engineering Laws
+# BarsamApi Unified Backend Engineering Laws
 
 ## 1. Fail-Fast & Strict Boundary Validation (No Defensive Band-Aids or Fuzzy Normalization)
 

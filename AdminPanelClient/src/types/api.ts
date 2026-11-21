@@ -1,5 +1,5 @@
 /**
- * Standard upstream envelope returned by BarsamCore
+ * Standard upstream envelope returned by BarsamApi
  */
 export interface IApiResponse<T = unknown> {
 	success: boolean

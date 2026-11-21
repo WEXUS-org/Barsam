@@ -15,7 +15,7 @@ const bootstrap = async (): Promise<void> => {
 
 	server = app.listen(env.PORT, () => {
 		logger.info(
-			`BarsamCore server is running on port ${env.PORT} in ${env.NODE_ENV} mode`,
+			`BarsamApi server is running on port ${env.PORT} in ${env.NODE_ENV} mode`,
 			'Bootstrap',
 		)
 	})

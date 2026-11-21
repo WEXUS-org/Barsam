@@ -15,7 +15,7 @@ RUN npm ci --verbose
 COPY . .
 
 # Build arguments for Next.js build and env validation
-ARG INTERNAL_BACKEND_URL=http://barsam-core:4001/api/v1
+ARG INTERNAL_BACKEND_URL=http://barsam-api:4001/api/v1
 ARG NEXT_PUBLIC_APP_URL=http://localhost:3000
 ARG NEXT_PUBLIC_APP_NAME="برسام بازرگان ایرانیان"
 ARG SESSION_COOKIE_NAME=barsam_session

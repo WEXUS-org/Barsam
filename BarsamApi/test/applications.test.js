@@ -643,7 +643,7 @@ test('Applications: 10. Public tracking endpoint returns masked data and valid t
 	await ApplicationModel.deleteOne({ _id: appWithPlanDoc._id })
 	await PlanModel.deleteOne({ _id: testPlan._id })
 
-	// Invalid format returns 422 (validation error in BarsamCore)
+	// Invalid format returns 422 (validation error in BarsamApi)
 	const invalidRes = await request('GET', '/api/v1/applications/track/INVALID-123')
 	assert.equal(invalidRes.statusCode, 422)
 

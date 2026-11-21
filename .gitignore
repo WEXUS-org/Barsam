@@ -1,6 +1,6 @@
 # ==========================================
 # Monorepo Root Git Ignore for Barsam
-# (BarsamCore, BarsamClient, AdminPanelClient)
+# (BarsamApi, BarsamClient, AdminPanelClient)
 # ==========================================
 
 # Dependencies (Root & Workspaces)

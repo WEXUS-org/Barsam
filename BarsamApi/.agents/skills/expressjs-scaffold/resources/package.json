@@ -1,7 +1,7 @@
 {
-  "name": "barsam-core",
+  "name": "barsam-api",
   "version": "1.0.0",
-  "description": "Production-ready BarsamCore unified backend microservice foundation with Express.js, TypeScript, MongoDB, Pino logging, and robust error handling",
+  "description": "Production-ready BarsamApi unified backend microservice foundation with Express.js, TypeScript, MongoDB, Pino logging, and robust error handling",
   "main": "dist/server.js",
   "scripts": {
     "build": "tsc",
