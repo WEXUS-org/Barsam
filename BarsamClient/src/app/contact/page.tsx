@@ -67,16 +67,35 @@ export default function ContactPage() {
 								<div className="w-10 h-10 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center shrink-0 border border-secondary/20">
 									<Phone className="w-5 h-5" />
 								</div>
-								<div>
+								<div className="space-y-1">
 									<span className="text-xs text-text-muted block">
-										تلفن پشتیبانی و مشاوره
+										شماره‌های تماس و مشاوره
 									</span>
-									<a
-										href="tel:02191098183"
-										className="font-bold text-primary dir-ltr inline-block text-base hover:text-secondary transition-colors"
-									>
-										021-91098183
-									</a>
+									<div className="space-y-0.5 dir-ltr text-right">
+										<div>
+											<a
+												href="tel:02191098183"
+												className="font-bold text-primary dir-ltr inline-block text-base hover:text-secondary transition-colors"
+											>
+												021-91098183
+											</a>
+										</div>
+										<div className="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm font-semibold text-primary dir-ltr">
+											<a
+												href="tel:02165543605"
+												className="hover:text-secondary transition-colors"
+											>
+												021-65543605
+											</a>
+											<span className="text-slate-300">|</span>
+											<a
+												href="tel:02165542791"
+												className="hover:text-secondary transition-colors"
+											>
+												021-65542791
+											</a>
+										</div>
+									</div>
 								</div>
 							</div>
 
@@ -88,9 +107,14 @@ export default function ContactPage() {
 									<span className="text-xs text-text-muted block">
 										نشانی شرکت
 									</span>
-									<p className="text-primary text-xs leading-relaxed font-medium">
+									<a
+										href="https://www.google.com/maps?q=35.698467,50.993759&ll=35.698467,50.993759&z=16"
+										target="_blank"
+										rel="noopener noreferrer"
+										className="text-primary text-xs leading-relaxed font-medium hover:text-secondary transition-colors inline-block"
+									>
 										تهران، اندیشه، فاز 2، بلوار ولایت، خیابان گل میخک، پلاک 1
-									</p>
+									</a>
 								</div>
 							</div>
 

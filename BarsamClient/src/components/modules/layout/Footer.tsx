@@ -110,14 +110,31 @@ export function Footer() {
 					<div className="space-y-3">
 						<h3 className="font-bold text-sm text-primary">ارتباط با ما</h3>
 						<ul className="space-y-2.5 text-xs text-text-muted">
-							<li className="flex items-center gap-2">
-								<Phone className="w-4 h-4 text-secondary shrink-0" />
-								<a
-									href="tel:02191098183"
-									className="dir-ltr text-start font-medium text-primary hover:text-secondary transition-colors"
-								>
-									021-91098183
-								</a>
+							<li className="flex items-start gap-2">
+								<Phone className="w-4 h-4 text-secondary shrink-0 mt-0.5" />
+								<div className="flex flex-col gap-1 dir-ltr text-start">
+									<a
+										href="tel:02191098183"
+										className="font-medium text-primary hover:text-secondary transition-colors"
+									>
+										021-91098183
+									</a>
+									<div className="flex items-center gap-2 text-[11px] text-text-muted">
+										<a
+											href="tel:02165543605"
+											className="hover:text-secondary transition-colors"
+										>
+											021-65543605
+										</a>
+										<span>-</span>
+										<a
+											href="tel:02165542791"
+											className="hover:text-secondary transition-colors"
+										>
+											021-65542791
+										</a>
+									</div>
+								</div>
 							</li>
 							<li className="flex items-center gap-2">
 								<Mail className="w-4 h-4 text-secondary shrink-0" />
@@ -126,7 +143,14 @@ export function Footer() {
 							<li className="flex items-start gap-2">
 								<MapPin className="w-4 h-4 text-secondary shrink-0 mt-0.5" />
 								<div className="space-y-1 leading-relaxed">
-									<p>تهران، اندیشه، فاز 2، بلوار ولایت، خیابان گل میخک، پلاک 1</p>
+									<a
+										href="https://www.google.com/maps?q=35.698467,50.993759&ll=35.698467,50.993759&z=16"
+										target="_blank"
+										rel="noopener noreferrer"
+										className="hover:text-primary transition-colors inline-block"
+									>
+										تهران، اندیشه، فاز 2، بلوار ولایت، خیابان گل میخک، پلاک 1
+									</a>
 								</div>
 							</li>
 						</ul>

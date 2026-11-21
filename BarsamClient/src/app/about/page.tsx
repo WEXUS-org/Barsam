@@ -205,7 +205,7 @@ export default function AboutPage() {
 								</span>
 								<div className="flex flex-col text-right truncate">
 									<span className="font-bold text-xs sm:text-sm text-white truncate">
-										دفتر اندیشه (برسام بازرگان)
+										دفتر شهریار (برسام بازرگان)
 									</span>
 									<span className="text-[10px] sm:text-xs text-white/80 truncate">
 										فاز ۲، بلوار ولایت، خیابان گل میخک، پلاک ۱
@@ -218,7 +218,7 @@ export default function AboutPage() {
 						{/* Floating Quick Navigation Pill (Bottom-Left) */}
 						<div className="absolute bottom-3 left-3 z-10">
 							<a
-								href="https://maps.google.com/?q=تهران+اندیشه+فاز+۲+بلوار+ولایت+خیابان+گل+میخک+پلاک+۱"
+								href="https://www.google.com/maps?q=35.698467,50.993759&ll=35.698467,50.993759&z=16"
 								target="_blank"
 								rel="noopener noreferrer"
 								className="inline-flex items-center gap-1.5 bg-surface text-primary text-xs font-semibold px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full shadow-[0_4px_16px_rgba(11,19,43,0.08)] hover:bg-canvas transition-colors border border-outline-variant/60"
@@ -231,7 +231,7 @@ export default function AboutPage() {
 						{/* Floating Proximity Badge (Bottom-Right) */}
 						<div className="absolute bottom-3 right-3 z-10 hidden sm:flex items-center gap-1.5 bg-surface/90 backdrop-blur-md px-2.5 py-1.5 rounded-full shadow-sm text-text-muted text-[11px] border border-outline-variant/60">
 							<MapPin className="w-3.5 h-3.5 text-[#C59B27]" />
-							<span>اندیشه، فاز ۲</span>
+							<span>شهریار - اندیشه</span>
 						</div>
 					</div>
 				</div>
