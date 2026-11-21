@@ -20,26 +20,35 @@ export function AnnouncementCard({ announcement }: AnnouncementCardProps) {
 
 	return (
 		<>
-			<article className="glass-crystal glass-crystal-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between h-full">
+			<article
+				onClick={() => setIsOpen(true)}
+				className={`glass-crystal glass-crystal-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between h-full cursor-pointer transition-all duration-300 ${
+					announcement.isPinned
+						? 'border-r-4 border-r-secondary shadow-[0_10px_28px_-10px_rgba(212,175,55,0.18)]'
+						: ''
+				}`}
+			>
 				<div className="space-y-4">
 					<div className="flex items-center justify-between gap-3 text-xs sm:text-sm">
-						<div className="flex items-center gap-2">
+						<div className="flex flex-wrap items-center gap-2">
 							{announcement.isPinned && (
-								<span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full gold-shine-badge">
-									<Pin className="w-3 h-3 text-[#D4AF37]" />
+								<span className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full gold-shine-badge shadow-xs">
+									<Pin className="w-3 h-3 text-[#D4AF37] fill-[#D4AF37]" />
 									مهم و فوری
 								</span>
 							)}
-							<span className="flex items-center gap-1 text-xs text-text-muted">
+							<span className="inline-flex items-center gap-1.5 text-xs text-text-muted bg-white/70 px-2.5 py-1 rounded-lg border border-slate-200/60 font-medium">
 								<Calendar className="w-3.5 h-3.5 text-secondary" />
 								<span>{formatJalaliDate(date)}</span>
 							</span>
 						</div>
-						<Bell className="w-4 h-4 text-text-muted" />
+						<div className="p-1.5 rounded-lg bg-slate-100/80 text-text-muted">
+							<Bell className="w-3.5 h-3.5 text-secondary" />
+						</div>
 					</div>
 
 					<div className="space-y-2">
-						<h3 className="text-lg sm:text-xl font-bold leading-snug break-words text-[#0B132B] line-clamp-2 min-h-[3.25rem]">
+						<h3 className="text-base sm:text-lg font-bold leading-snug break-words text-[#0B132B] line-clamp-2 min-h-[3rem] group-hover:text-secondary transition-colors">
 							{announcement.title}
 						</h3>
 						<p className="text-xs sm:text-sm text-text-muted leading-relaxed break-words line-clamp-3">
@@ -48,16 +57,12 @@ export function AnnouncementCard({ announcement }: AnnouncementCardProps) {
 					</div>
 				</div>
 
-				<div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
-					<button
-						type="button"
-						onClick={() => setIsOpen(true)}
-						className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-secondary hover:text-[#9A7D1C] transition-colors min-h-[44px] px-2 py-1 -ms-2 rounded-xl"
-					>
+				<div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+					<span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-secondary hover:text-[#9A7D1C] transition-colors min-h-[40px]">
 						<FileText className="w-4 h-4" />
 						<span>{hasDetailedContent ? 'مشاهده متن کامل بخشنامه' : 'مشاهده جزئیات اطلاعیه'}</span>
 						<ArrowLeft className="w-3.5 h-3.5" />
-					</button>
+					</span>
 				</div>
 			</article>
 

@@ -44,3 +44,25 @@ export function formatJalaliDate(isoDate: string | Date): string {
 		return ''
 	}
 }
+
+export function getJalaliDateParts(isoDate: string | Date): {
+	day: string
+	month: string
+	year: string
+} {
+	try {
+		const date = new Date(isoDate)
+		const day = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+			day: 'numeric',
+		}).format(date)
+		const month = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+			month: 'short',
+		}).format(date)
+		const year = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+			year: 'numeric',
+		}).format(date)
+		return { day, month, year }
+	} catch {
+		return { day: '', month: '', year: '' }
+	}
+}

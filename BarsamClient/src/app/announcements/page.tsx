@@ -2,7 +2,7 @@ import { serverFetch } from '@/lib/api-client'
 import { constructMetadata } from '@/lib/seo'
 import { JsonLd } from '@/components/common/JsonLd'
 import { formatJalaliDate } from '@/lib/utils'
-import { AnnouncementCard } from '@/components/modules/announcements/AnnouncementCard'
+import { AnnouncementTimelineItem } from '@/components/modules/announcements/AnnouncementTimelineItem'
 import { ClientPagination } from '@/components/ui/pagination'
 
 export const metadata = constructMetadata({
@@ -93,13 +93,18 @@ export default async function AnnouncementsPage({ searchParams }: PageProps) {
 				</p>
 			</header>
 
-			<div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 w-full max-w-full">
+			<div className="max-w-3xl mx-auto space-y-6 sm:space-y-8 w-full">
 				{announcements && announcements.length > 0 ? (
-					announcements.map((ann: any) => (
-						<AnnouncementCard key={ann._id} announcement={ann} />
+					announcements.map((ann: any, index: number) => (
+						<AnnouncementTimelineItem
+							key={ann._id}
+							announcement={ann}
+							isFirst={index === 0}
+							isLast={index === announcements.length - 1}
+						/>
 					))
 				) : (
-					<div className="col-span-full glass-crystal rounded-2xl sm:rounded-3xl p-6 sm:p-12 text-center text-text-muted break-words text-sm sm:text-base">
+					<div className="glass-crystal rounded-3xl p-8 sm:p-12 text-center text-text-muted">
 						در حال حاضر اطلاعیه جدیدی منتشر نشده است.
 					</div>
 				)}
