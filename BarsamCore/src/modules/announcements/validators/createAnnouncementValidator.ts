@@ -25,4 +25,24 @@ export const createAnnouncementValidator: ValidationChain[] = [
 		.optional()
 		.isBoolean()
 		.withMessage('isPublished must be a boolean value.'),
+
+	body('publishedAt')
+		.optional({ nullable: true, checkFalsy: true })
+		.isISO8601()
+		.withMessage('publishedAt must be a valid ISO 8601 date string.')
+		.toDate()
+		.custom((val) => {
+			if (val) {
+				const todayTehran = new Date().toLocaleDateString('en-CA', {
+					timeZone: 'Asia/Tehran',
+				})
+				const inputTehran = val.toLocaleDateString('en-CA', {
+					timeZone: 'Asia/Tehran',
+				})
+				if (inputTehran > todayTehran) {
+					throw new Error('Publication date cannot be in the future.')
+				}
+			}
+			return true
+		}),
 ]

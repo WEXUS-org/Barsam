@@ -119,3 +119,6 @@ export function JalaliDateFilter({
 		</div>
 	)
 }
+
+export { JalaliDatePicker } from './JalaliDatePicker'
+export type { JalaliDatePickerProps } from './JalaliDatePicker'

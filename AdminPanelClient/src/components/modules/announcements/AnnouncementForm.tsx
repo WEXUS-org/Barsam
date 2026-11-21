@@ -8,6 +8,7 @@ import {
 } from '@/actions/announcement.actions'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
+import { JalaliDatePicker } from '@/components/ui/JalaliDatePicker'
 import { toast } from 'sonner'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
@@ -25,6 +26,10 @@ export function AnnouncementForm({ announcement }: AnnouncementFormProps) {
 
 	const [state, formAction, isPending] = useActionState(boundAction, null)
 
+	const initialPublishedAt = announcement?.publishedAt
+		? new Date(announcement.publishedAt).toISOString().split('T')[0]
+		: ''
+
 	const [formData, setFormData] = React.useState({
 		title: announcement?.title || '',
 		slug: announcement?.slug || '',
@@ -32,6 +37,7 @@ export function AnnouncementForm({ announcement }: AnnouncementFormProps) {
 		content: announcement?.content || '',
 		isPinned: announcement?.isPinned ?? false,
 		isPublished: announcement?.isPublished ?? true,
+		publishedAt: initialPublishedAt,
 	})
 
 	const handleChange = (
@@ -110,7 +116,7 @@ export function AnnouncementForm({ announcement }: AnnouncementFormProps) {
 						/>
 					</div>
 
-					<div className="sm:col-span-2">
+					<div className="sm:col-span-1">
 						<label className="mb-1.5 block text-xs font-semibold text-gray-700">
 							شناسه پیوند (Slug انگلیسی)
 						</label>
@@ -122,6 +128,32 @@ export function AnnouncementForm({ announcement }: AnnouncementFormProps) {
 							placeholder="leasing-limit-update-1403"
 							hasError={!!state?.errors?.slug}
 							required
+						/>
+					</div>
+
+					<div className="sm:col-span-1">
+						<label className="mb-1.5 block text-xs font-semibold text-gray-700">
+							تاریخ انتشار / ابلاغ رسمی (اختیاری)
+						</label>
+						<JalaliDatePicker
+							value={formData.publishedAt}
+							onChange={(isoDate) =>
+								setFormData((prev) => ({
+									...prev,
+									publishedAt: isoDate,
+								}))
+							}
+							disableFuture={true}
+							placeholder="انتخاب تاریخ انتشار..."
+							title="انتخاب تاریخ انتشار یا ابلاغ رسمی اطلاعیه"
+						/>
+						<p className="mt-1 text-[11px] text-gray-400">
+							در صورت خالی گذاشتن، تاریخ جاری درج می‌شود.
+						</p>
+						<input
+							type="hidden"
+							name="publishedAt"
+							value={formData.publishedAt}
 						/>
 					</div>
 

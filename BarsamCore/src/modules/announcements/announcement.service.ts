@@ -13,6 +13,7 @@ export interface CreateAnnouncementDto {
 	content: string
 	isPinned?: boolean
 	isPublished?: boolean
+	publishedAt?: string | Date | null
 }
 
 export interface UpdateAnnouncementDto {
@@ -22,6 +23,7 @@ export interface UpdateAnnouncementDto {
 	content?: string
 	isPinned?: boolean
 	isPublished?: boolean
+	publishedAt?: string | Date | null
 }
 
 export interface GetAnnouncementsFilterDto {
@@ -40,6 +42,18 @@ export interface PaginatedAnnouncementsResult {
 	total: number
 	page: number
 	totalPages: number
+}
+
+export const isFutureDateInTehran = (val: string | Date): boolean => {
+	const parsed = new Date(val)
+	if (isNaN(parsed.getTime())) return false
+	const todayTehran = new Date().toLocaleDateString('en-CA', {
+		timeZone: 'Asia/Tehran',
+	})
+	const inputTehran = parsed.toLocaleDateString('en-CA', {
+		timeZone: 'Asia/Tehran',
+	})
+	return inputTehran > todayTehran
 }
 
 export class AnnouncementService {
@@ -113,7 +127,19 @@ export class AnnouncementService {
 
 		const isPublished =
 			dto.isPublished !== undefined ? Boolean(dto.isPublished) : true
-		const publishedAt = isPublished ? new Date() : null
+
+		let publishedAt: Date | null = null
+		if (dto.publishedAt) {
+			if (isFutureDateInTehran(dto.publishedAt)) {
+				throw new CustomError(
+					422,
+					'Publication date cannot be in the future.',
+				)
+			}
+			publishedAt = new Date(dto.publishedAt)
+		} else if (isPublished) {
+			publishedAt = new Date()
+		}
 
 		const announcement = await AnnouncementModel.create({
 			title: dto.title,
@@ -170,8 +196,20 @@ export class AnnouncementService {
 			}
 		}
 
-		let publishedAt: Date | undefined = undefined
-		if (dto.isPublished !== undefined) {
+		let publishedAt: Date | null | undefined = undefined
+		if (dto.publishedAt !== undefined) {
+			if (dto.publishedAt) {
+				if (isFutureDateInTehran(dto.publishedAt)) {
+					throw new CustomError(
+						422,
+						'Publication date cannot be in the future.',
+					)
+				}
+				publishedAt = new Date(dto.publishedAt)
+			} else {
+				publishedAt = null
+			}
+		} else if (dto.isPublished !== undefined) {
 			if (dto.isPublished) {
 				const existing = await AnnouncementModel.findById(id).exec()
 				if (existing && !existing.publishedAt) {

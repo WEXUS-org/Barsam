@@ -19,12 +19,34 @@ const AnnouncementSchema = z.object({
 	content: z.string().min(10, 'Content is required.'),
 	isPinned: z.boolean().default(false),
 	isPublished: z.boolean().default(true),
+	publishedAt: z
+		.string()
+		.optional()
+		.nullable()
+		.refine(
+			(val) => {
+				if (!val) return true
+				const parsed = new Date(val)
+				if (isNaN(parsed.getTime())) return false
+				const todayTehran = new Date().toLocaleDateString('en-CA', {
+					timeZone: 'Asia/Tehran',
+				})
+				const inputTehran = parsed.toLocaleDateString('en-CA', {
+					timeZone: 'Asia/Tehran',
+				})
+				return inputTehran <= todayTehran
+			},
+			{ message: 'تاریخ انتشار نمی‌تواند در آینده باشد.' },
+		),
 })
 
 export async function createAnnouncementAction(
 	prevState: ActionResult<IAnnouncement> | null,
 	formData: FormData,
 ): Promise<ActionResult<IAnnouncement>> {
+	const publishedAtRaw = formData.get('publishedAt')
+	const publishedAt = publishedAtRaw ? String(publishedAtRaw).trim() || null : null
+
 	const raw = {
 		title: formData.get('title'),
 		slug: formData.get('slug'),
@@ -32,6 +54,7 @@ export async function createAnnouncementAction(
 		content: formData.get('content'),
 		isPinned: formData.get('isPinned') === 'true',
 		isPublished: formData.get('isPublished') !== 'false',
+		publishedAt,
 	}
 
 	const validated = AnnouncementSchema.safeParse(raw)
@@ -70,6 +93,12 @@ export async function updateAnnouncementAction(
 	prevState: ActionResult<IAnnouncement> | null,
 	formData: FormData,
 ): Promise<ActionResult<IAnnouncement>> {
+	const publishedAtRaw = formData.get('publishedAt')
+	const publishedAt =
+		publishedAtRaw !== null
+			? String(publishedAtRaw).trim() || null
+			: undefined
+
 	const raw = {
 		title: formData.get('title'),
 		slug: formData.get('slug'),
@@ -77,6 +106,7 @@ export async function updateAnnouncementAction(
 		content: formData.get('content'),
 		isPinned: formData.get('isPinned') === 'true',
 		isPublished: formData.get('isPublished') !== 'false',
+		publishedAt,
 	}
 
 	const validated = AnnouncementSchema.safeParse(raw)

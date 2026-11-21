@@ -100,7 +100,7 @@ export function AnnouncementTable({ announcements }: AnnouncementTableProps) {
 									)}
 								</td>
 								<td className="px-5 py-4 text-xs text-gray-400">
-									{formatJalaliDate(item.createdAt)}
+									{formatJalaliDate(item.publishedAt || item.createdAt)}
 								</td>
 								<td className="px-5 py-4">
 									<Badge
@@ -178,10 +178,10 @@ export function AnnouncementTable({ announcements }: AnnouncementTableProps) {
 						<div className="space-y-2 py-3 text-xs">
 							<div className="flex items-center justify-between">
 								<span className="text-gray-400">
-									تاریخ ثبت:
+									تاریخ انتشار:
 								</span>
 								<p className="font-medium text-gray-700">
-									{formatJalaliDate(item.createdAt)}
+									{formatJalaliDate(item.publishedAt || item.createdAt)}
 								</p>
 							</div>
 							<div>
