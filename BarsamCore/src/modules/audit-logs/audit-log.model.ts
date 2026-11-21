@@ -18,6 +18,9 @@ export type AuditLogAction =
 	| 'ANNOUNCEMENT_UPDATED'
 	| 'ANNOUNCEMENT_DELETED'
 	| 'CONTACT_STATUS_UPDATED'
+	| 'BANNER_CREATED'
+	| 'BANNER_UPDATED'
+	| 'BANNER_DELETED'
 
 export const AUDIT_LOG_ACTIONS: AuditLogAction[] = [
 	'PASSWORD_CHANGED',
@@ -37,6 +40,9 @@ export const AUDIT_LOG_ACTIONS: AuditLogAction[] = [
 	'ANNOUNCEMENT_UPDATED',
 	'ANNOUNCEMENT_DELETED',
 	'CONTACT_STATUS_UPDATED',
+	'BANNER_CREATED',
+	'BANNER_UPDATED',
+	'BANNER_DELETED',
 ]
 
 export interface IAuditLog extends Document {

@@ -14,6 +14,7 @@ import {
 	ShieldAlert,
 	Settings,
 	X,
+	SlidersHorizontal,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -28,6 +29,7 @@ const navItems = [
 	{ label: 'طرح‌های تسهیلاتی', href: '/plans', icon: BadgePercent },
 	{ label: 'مقالات و وبلاگ', href: '/articles', icon: BookOpen },
 	{ label: 'اطلاعیه‌های رسمی', href: '/announcements', icon: Bell },
+	{ label: 'بنرهای صفحه اصلی', href: '/banners', icon: SlidersHorizontal },
 	{ label: 'پیام‌های تماس', href: '/contacts', icon: Mail },
 	{ label: 'کاربران و اپراتورها', href: '/users', icon: Users },
 	{ label: 'لاگ‌های امنیتی', href: '/audit-logs', icon: ShieldAlert },

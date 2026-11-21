@@ -21,6 +21,7 @@ import { applicationRouter } from './modules/applications/application.router'
 import { articleRouter } from './modules/articles/article.router'
 import { announcementRouter } from './modules/announcements/announcement.router'
 import { contactRouter } from './modules/contacts/contact.router'
+import { bannerRouter } from './modules/banners/banner.router'
 
 const app: Application = express()
 
@@ -89,6 +90,7 @@ app.use('/api/v1/applications', applicationRouter)
 app.use('/api/v1/articles', articleRouter)
 app.use('/api/v1/announcements', announcementRouter)
 app.use('/api/v1/contacts', contactRouter)
+app.use('/api/v1/banners', bannerRouter)
 
 // 404 Handler
 app.use(errorHandler404)

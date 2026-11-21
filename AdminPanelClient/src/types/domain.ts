@@ -149,3 +149,15 @@ export interface ISession {
 	createdAt: number
 	isCurrent?: boolean
 }
+
+export interface IBanner {
+	_id: string
+	imageUrl: string
+	title?: string | null
+	subtitle?: string | null
+	linkUrl?: string | null
+	order: number
+	isActive: boolean
+	createdAt: string
+	updatedAt: string
+}

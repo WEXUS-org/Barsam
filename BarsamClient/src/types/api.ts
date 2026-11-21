@@ -82,6 +82,18 @@ export interface IAnnouncement {
 	updatedAt?: string
 }
 
+export interface IBanner {
+	_id: string
+	imageUrl: string
+	title?: string | null
+	subtitle?: string | null
+	linkUrl?: string | null
+	order?: number
+	isActive?: boolean
+	createdAt?: string
+	updatedAt?: string
+}
+
 export interface ITrackingResult {
 	trackingNumber: string
 	status: 'SUBMITTED' | 'IN_REVIEW' | 'APPROVED' | 'REJECTED' | 'CANCELLED'

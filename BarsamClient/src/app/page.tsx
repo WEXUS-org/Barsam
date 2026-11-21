@@ -5,7 +5,8 @@ import { JsonLd } from '@/components/common/JsonLd'
 import { PlanCard } from '@/components/modules/plans/PlanCard'
 import { AnnouncementCard } from '@/components/modules/announcements/AnnouncementCard'
 import { ArticleCard } from '@/components/modules/articles/ArticleCard'
-import { ApplyModalTrigger } from '@/components/modules/application/ApplyModalTrigger'
+import { HeroSlider } from '@/components/modules/home/HeroSlider'
+import { IBanner } from '@/types/api'
 import { ShieldCheck, Zap, Headphones, ArrowLeft } from 'lucide-react'
 
 export const metadata = constructMetadata({
@@ -15,12 +16,17 @@ export const metadata = constructMetadata({
 })
 
 export default async function HomePage() {
-	const [{ data: plans }, { data: announcementsData }, { data: articles }] =
-		await Promise.all([
-			serverFetch<any[]>('/plans?isActive=true&limit=3'),
-			serverFetch<any[]>('/announcements?limit=3'),
-			serverFetch<any[]>('/articles?limit=3'),
-		])
+	const [
+		{ data: plans },
+		{ data: announcementsData },
+		{ data: articles },
+		{ data: banners },
+	] = await Promise.all([
+		serverFetch<any[]>('/plans?isActive=true&limit=3'),
+		serverFetch<any[]>('/announcements?limit=3'),
+		serverFetch<any[]>('/articles?limit=3'),
+		serverFetch<IBanner[]>('/banners'),
+	])
 
 	const announcementList = Array.isArray(announcementsData)
 		? announcementsData
@@ -56,37 +62,12 @@ export default async function HomePage() {
 		<>
 			<JsonLd data={schemaData} />
 
-			{/* SECTION 1: HERO SECTION WITH SINGLE <h1> */}
-			<section className="py-16 md:py-24 text-center max-w-[1120px] mx-auto px-4 sm:px-6 w-full">
-				<div className="inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs sm:text-sm font-semibold gold-shine-badge shadow-xs mb-6">
-					<span className="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_rgba(212,175,55,0.7)]"></span>
-					<span>لیزینگ خودرو و خدمات مالی • اعتماد امروز، آسایش فردا</span>
-				</div>
-
-				<h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-primary max-w-3xl mx-auto leading-tight md:leading-snug mb-6">
-					دریافت تسهیلات مالی و لیزینگ خودرو،{' '}
-					<span className="gold-gradient-text">شفاف و بدون پیچیدگی</span>
-				</h1>
-
-				<p className="text-base sm:text-lg text-text-muted max-w-2xl mx-auto leading-relaxed mb-10">
-					معرفی شفاف طرح‌های تسهیلاتی و ثبت درخواست آنلاین با تایید پیامکی جهت بررسی
-					مستقیم توسط کارشناسان برسام.
-				</p>
-
-				<div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-					<ApplyModalTrigger className="w-full sm:w-auto inline-flex items-center justify-center bg-primary text-on-primary px-8 py-3.5 rounded-full font-medium shadow-[0_8px_25px_-5px_rgba(11,19,43,0.35)] hover:shadow-[0_12px_32px_-5px_rgba(11,19,43,0.5)] hover:bg-[#162244] transition-all min-h-[44px] cursor-pointer">
-						ثبت درخواست تسهیلات
-					</ApplyModalTrigger>
-					<Link
-						href="/plans"
-						className="w-full sm:w-auto inline-flex items-center justify-center bg-white/85 text-primary border border-slate-200/90 px-8 py-3.5 rounded-full font-medium shadow-crystal hover:border-secondary/40 hover:bg-white transition-all min-h-[44px]"
-					>
-						مشاهده طرح‌های فعال
-					</Link>
-				</div>
+			{/* SECTION 1: HERO SLIDER SECTION */}
+			<section className="pt-2 sm:pt-4 md:pt-6 pb-10 md:pb-14 max-w-[1240px] mx-auto px-4 sm:px-6 w-full">
+				<HeroSlider banners={banners || []} />
 
 				{/* 3 Trust Strip Highlights */}
-				<div className="max-w-4xl mx-auto glass-crystal rounded-3xl p-6 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x md:divide-x-reverse divide-slate-100 text-center">
+				<div className="mt-8 max-w-4xl mx-auto glass-crystal rounded-3xl p-6 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x md:divide-x-reverse divide-slate-100 text-center">
 					<div className="py-3 md:py-0 md:px-4 flex items-center justify-center gap-2 font-medium text-sm text-primary">
 						<ShieldCheck className="w-5 h-5 text-secondary shrink-0" />
 						<span>فرآیند کاملاً شفاف و قانون‌مند</span>
