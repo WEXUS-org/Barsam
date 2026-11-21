@@ -331,7 +331,7 @@ export function ApplicationForm({
 					className="w-full bg-primary text-white shadow-[0_8px_25px_-4px_rgba(11,19,43,0.3)] hover:bg-[#162244] hover:shadow-[0_12px_30px_-4px_rgba(11,19,43,0.4)] transition-all font-semibold"
 					isLoading={isSubmittingOtp}
 				>
-					دریافت کد تایید پیامکی و ادامه
+					ادامه
 				</Button>
 			</form>
 
