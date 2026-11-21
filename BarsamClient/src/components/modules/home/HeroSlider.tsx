@@ -129,7 +129,7 @@ export function HeroSlider({ banners = [] }: HeroSliderProps) {
 				})}
 
 				{/* Bottom Frosted Gradient Text Overlay (tightly hugging the text and buttons, fading smoothly right above the heading) */}
-				<div className="absolute bottom-0 inset-x-0 z-30 pt-8 sm:pt-10 pb-5 sm:pb-6 px-5 sm:px-8 md:px-10 bg-gradient-to-t from-white/95 via-white/80 to-transparent backdrop-blur-[6px] flex flex-col justify-end">
+				<div className="absolute bottom-0 inset-x-0 z-30 pt-8 sm:pt-10 pb-8 sm:pb-10 md:pb-12 px-5 sm:px-8 md:px-10 bg-gradient-to-t from-white/95 via-white/80 to-transparent backdrop-blur-[6px] flex flex-col justify-end">
 					<div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 w-full">
 						{/* Main Text & Complementary Subtitle */}
 						<div className="space-y-1.5 sm:space-y-2 max-w-3xl">
@@ -198,7 +198,7 @@ export function HeroSlider({ banners = [] }: HeroSliderProps) {
 						</button>
 
 						{/* Bottom Pagination Dots */}
-						<div className="absolute bottom-2 inset-x-0 z-40 flex justify-center items-center gap-2 pointer-events-none">
+						<div className="absolute bottom-2.5 sm:bottom-3 inset-x-0 z-40 flex justify-center items-center gap-2 pointer-events-none">
 							<div className="flex items-center gap-1.5 bg-black/20 backdrop-blur-xs px-2.5 py-1 rounded-full pointer-events-auto">
 								{slides.map((_, dotIndex) => {
 									const isCurrent = dotIndex === currentIndex
