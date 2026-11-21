@@ -44,9 +44,9 @@
 	.ambient-glow-mesh {
 		background-image:
 			radial-gradient(
-				at 10% 12%,
-				rgba(212, 175, 55, 0.05) 0px,
-				transparent 45%
+				at 15% 12%,
+				rgba(212, 175, 55, 0.08) 0px,
+				transparent 48%
 			),
 			radial-gradient(
 				at 85% 8%,
@@ -54,9 +54,9 @@
 				transparent 45%
 			),
 			radial-gradient(
-				at 50% 45%,
-				rgba(212, 175, 55, 0.03) 0px,
-				transparent 50%
+				at 50% 40%,
+				rgba(212, 175, 55, 0.055) 0px,
+				transparent 52%
 			),
 			radial-gradient(
 				at 80% 80%,
