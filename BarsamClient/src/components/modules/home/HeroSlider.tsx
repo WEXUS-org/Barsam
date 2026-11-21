@@ -131,21 +131,15 @@ export function HeroSlider({ banners = [] }: HeroSliderProps) {
 				{/* Left and Right Smooth Fading into Pure White Page Canvas */}
 				<div
 					aria-hidden="true"
-					className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-16 md:w-24 bg-gradient-to-r from-white via-white/70 to-transparent z-15"
+					className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-16 md:w-24 bg-gradient-to-r from-white via-white/70 to-transparent z-20"
 				/>
 				<div
 					aria-hidden="true"
-					className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-16 md:w-24 bg-gradient-to-l from-white via-white/70 to-transparent z-15"
+					className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-16 md:w-24 bg-gradient-to-l from-white via-white/70 to-transparent z-20"
 				/>
 
-				{/* Bottom Dynamic Frosted Gradient Fade Layer (more opaque at bottom, seamlessly fading out towards top) */}
-				<div
-					aria-hidden="true"
-					className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] sm:h-[52%] md:h-[48%] bg-gradient-to-t from-white/85 via-white/45 to-transparent backdrop-blur-[6px] [mask-image:linear-gradient(to_top,black_35%,rgba(0,0,0,0.7)_65%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_top,black_35%,rgba(0,0,0,0.7)_65%,transparent_100%)] z-15"
-				/>
-
-				{/* Content Container (Layered above backdrop for 100% crisp typography) */}
-				<div className="absolute bottom-0 inset-x-0 z-20 min-h-[36%] sm:min-h-[38%] md:min-h-[40%] px-5 py-4 sm:px-8 sm:py-6 md:px-10 md:py-7 flex flex-col justify-end">
+				{/* Bottom 1/3 Frosted Gradient Text Overlay (denser at bottom, softly fading into image towards top) */}
+				<div className="absolute bottom-0 inset-x-0 z-30 min-h-[42%] sm:min-h-[45%] md:min-h-[48%] bg-gradient-to-t from-white/95 via-white/75 to-transparent backdrop-blur-[6px] px-5 py-5 sm:px-8 sm:py-6 md:px-10 md:py-8 flex flex-col justify-end">
 					<div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 w-full">
 						{/* Main Text & Complementary Subtitle */}
 						<div className="space-y-1.5 sm:space-y-2 max-w-3xl">
@@ -200,7 +194,7 @@ export function HeroSlider({ banners = [] }: HeroSliderProps) {
 							type="button"
 							onClick={prevSlide}
 							aria-label="اسلاید قبلی"
-							className="absolute top-1/2 -translate-y-1/2 right-3 sm:right-6 z-25 p-2 sm:p-2.5 rounded-full bg-white/80 backdrop-blur-md border border-white/60 text-[#0B132B] shadow-md hover:bg-white hover:scale-105 active:scale-95 transition-all cursor-pointer"
+							className="absolute top-1/2 -translate-y-1/2 right-3 sm:right-6 z-40 p-2 sm:p-2.5 rounded-full bg-white/80 backdrop-blur-md border border-white/60 text-[#0B132B] shadow-md hover:bg-white hover:scale-105 active:scale-95 transition-all cursor-pointer"
 						>
 							<ChevronRight className="w-5 h-5 text-[#0B132B]" />
 						</button>
@@ -208,13 +202,13 @@ export function HeroSlider({ banners = [] }: HeroSliderProps) {
 							type="button"
 							onClick={nextSlide}
 							aria-label="اسلاید بعدی"
-							className="absolute top-1/2 -translate-y-1/2 left-3 sm:left-6 z-25 p-2 sm:p-2.5 rounded-full bg-white/80 backdrop-blur-md border border-white/60 text-[#0B132B] shadow-md hover:bg-white hover:scale-105 active:scale-95 transition-all cursor-pointer"
+							className="absolute top-1/2 -translate-y-1/2 left-3 sm:left-6 z-40 p-2 sm:p-2.5 rounded-full bg-white/80 backdrop-blur-md border border-white/60 text-[#0B132B] shadow-md hover:bg-white hover:scale-105 active:scale-95 transition-all cursor-pointer"
 						>
 							<ChevronLeft className="w-5 h-5 text-[#0B132B]" />
 						</button>
 
 						{/* Bottom Pagination Dots */}
-						<div className="absolute bottom-2 inset-x-0 z-25 flex justify-center items-center gap-2 pointer-events-none">
+						<div className="absolute bottom-2 inset-x-0 z-40 flex justify-center items-center gap-2 pointer-events-none">
 							<div className="flex items-center gap-1.5 bg-black/20 backdrop-blur-xs px-2.5 py-1 rounded-full pointer-events-auto">
 								{slides.map((_, dotIndex) => {
 									const isCurrent = dotIndex === currentIndex
