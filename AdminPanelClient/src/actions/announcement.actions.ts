@@ -17,7 +17,6 @@ const AnnouncementSchema = z.object({
 		),
 	summary: z.string().min(5, 'Summary is required.'),
 	content: z.string().min(10, 'Content is required.'),
-	isPinned: z.boolean().default(false),
 	isPublished: z.boolean().default(true),
 	publishedAt: z
 		.string()
@@ -52,7 +51,6 @@ export async function createAnnouncementAction(
 		slug: formData.get('slug'),
 		summary: formData.get('summary'),
 		content: formData.get('content'),
-		isPinned: formData.get('isPinned') === 'true',
 		isPublished: formData.get('isPublished') !== 'false',
 		publishedAt,
 	}
@@ -104,7 +102,6 @@ export async function updateAnnouncementAction(
 		slug: formData.get('slug'),
 		summary: formData.get('summary'),
 		content: formData.get('content'),
-		isPinned: formData.get('isPinned') === 'true',
 		isPublished: formData.get('isPublished') !== 'false',
 		publishedAt,
 	}

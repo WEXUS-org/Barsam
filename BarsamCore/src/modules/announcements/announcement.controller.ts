@@ -11,13 +11,9 @@ export class AnnouncementController {
 		next: NextFunction,
 	): Promise<void> => {
 		try {
-			const { page, limit, isPinned, search } = req.query
+			const { page, limit, search } = req.query
 			const result = await announcementService.getPublishedAnnouncements(
 				{
-					isPinned:
-						isPinned !== undefined
-							? isPinned === 'true'
-							: undefined,
 					search: search as string,
 				},
 				{
@@ -67,13 +63,9 @@ export class AnnouncementController {
 		next: NextFunction,
 	): Promise<void> => {
 		try {
-			const { page, limit, isPinned, isPublished, search } = req.query
+			const { page, limit, isPublished, search } = req.query
 			const result = await announcementService.getAdminAnnouncements(
 				{
-					isPinned:
-						isPinned !== undefined
-							? isPinned === 'true'
-							: undefined,
 					isPublished:
 						isPublished !== undefined
 							? isPublished === 'true'

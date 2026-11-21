@@ -3,7 +3,7 @@
 import React, { useState } from 'react'
 import { IAnnouncement } from '@/types/api'
 import { formatJalaliDate, getJalaliDateParts } from '@/lib/utils'
-import { Pin, Calendar, FileText, ArrowLeft, ShieldCheck } from 'lucide-react'
+import { Calendar, FileText, ArrowLeft, ShieldCheck } from 'lucide-react'
 import { Modal } from '@/components/ui/modal'
 
 interface AnnouncementTimelineItemProps {
@@ -40,13 +40,7 @@ export function AnnouncementTimelineItem({
 					/>
 
 					{/* Date Stamp Node on the axis */}
-					<div
-						className={`relative z-10 flex flex-col items-center justify-center w-14 h-16 rounded-2xl bg-white/95 border transition-all duration-300 shadow-crystal ${
-							announcement.isPinned
-								? 'border-secondary shadow-[0_0_15px_rgba(212,175,55,0.25)] ring-2 ring-secondary/20'
-								: 'border-slate-200/90 group-hover:border-secondary/40'
-						}`}
-					>
+					<div className="relative z-10 flex flex-col items-center justify-center w-14 h-16 rounded-2xl bg-white/95 border border-slate-200/90 group-hover:border-secondary/40 transition-all duration-300 shadow-crystal">
 						<span className="text-base font-black text-primary leading-none">
 							{dateParts.day}
 						</span>
@@ -68,21 +62,11 @@ export function AnnouncementTimelineItem({
 				{/* Main Announcement Card */}
 				<article
 					onClick={() => setIsOpen(true)}
-					className={`flex-1 min-w-0 glass-crystal glass-crystal-hover rounded-3xl p-5 sm:p-7 relative transition-all duration-300 cursor-pointer ${
-						announcement.isPinned
-							? 'border-r-4 border-r-secondary shadow-[0_12px_32px_-10px_rgba(212,175,55,0.15)]'
-							: ''
-					}`}
+					className="flex-1 min-w-0 glass-crystal glass-crystal-hover rounded-3xl p-5 sm:p-7 relative transition-all duration-300 cursor-pointer"
 				>
 					{/* Header: Badges & Mobile Date */}
 					<div className="flex flex-wrap items-center justify-between gap-3 mb-4">
 						<div className="flex flex-wrap items-center gap-2">
-							{announcement.isPinned && (
-								<span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold gold-shine-badge shadow-xs">
-									<Pin className="w-3.5 h-3.5 text-[#D4AF37] fill-[#D4AF37]" />
-									<span>مهم و فوری</span>
-								</span>
-							)}
 							<span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-100/90 text-slate-700 border border-slate-200/60">
 								<FileText className="w-3.5 h-3.5 text-secondary" />
 								<span>ابلاغیه رسمی</span>
@@ -151,12 +135,6 @@ export function AnnouncementTimelineItem({
 							<Calendar className="w-4 h-4 text-secondary" />
 							<span>تاریخ انتشار: {formatJalaliDate(date)}</span>
 						</span>
-						{announcement.isPinned && (
-							<span className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full">
-								<Pin className="w-3 h-3 text-secondary fill-secondary" />
-								<span>ابلاغیه با اولویت بالا</span>
-							</span>
-						)}
 					</div>
 
 					<div className="text-xs sm:text-sm text-primary leading-loose whitespace-pre-line space-y-3 break-words">

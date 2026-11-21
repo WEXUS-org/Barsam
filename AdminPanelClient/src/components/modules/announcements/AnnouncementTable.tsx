@@ -8,7 +8,7 @@ import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import { deleteAnnouncementAction } from '@/actions/announcement.actions'
 import { formatJalaliDate } from '@/lib/utils'
 import { toast } from 'sonner'
-import { Pin, Trash2, Edit2 } from 'lucide-react'
+import { Trash2, Edit2 } from 'lucide-react'
 
 interface AnnouncementTableProps {
 	announcements: IAnnouncement[]
@@ -56,9 +56,6 @@ export function AnnouncementTable({ announcements }: AnnouncementTableProps) {
 								عنوان اطلاعیه
 							</th>
 							<th className="px-5 py-4 text-start font-semibold text-gray-500 text-xs">
-								سنجاق شده
-							</th>
-							<th className="px-5 py-4 text-start font-semibold text-gray-500 text-xs">
 								تاریخ انتشار
 							</th>
 							<th className="px-5 py-4 text-start font-semibold text-gray-500 text-xs">
@@ -77,27 +74,11 @@ export function AnnouncementTable({ announcements }: AnnouncementTableProps) {
 							>
 								<td className="px-5 py-4 font-bold text-gray-900 text-xs">
 									<div>
-										<span className="flex items-center gap-1.5">
-											{item.isPinned && (
-												<Pin className="h-3.5 w-3.5 text-[#C59B27] fill-[#C59B27]" />
-											)}
-											{item.title}
-										</span>
+										<span>{item.title}</span>
 										<p className="font-mono text-[11px] text-gray-400 mt-0.5">
 											{item.slug}
 										</p>
 									</div>
-								</td>
-								<td className="px-5 py-4 text-xs">
-									{item.isPinned ? (
-										<span className="inline-flex rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-700">
-											سنجاق شده
-										</span>
-									) : (
-										<span className="text-gray-400">
-											عادی
-										</span>
-									)}
 								</td>
 								<td className="px-5 py-4 text-xs text-gray-400">
 									{formatJalaliDate(item.publishedAt || item.createdAt)}
@@ -153,18 +134,13 @@ export function AnnouncementTable({ announcements }: AnnouncementTableProps) {
 						className="rounded-3xl border border-gray-100 bg-white p-5 shadow-sm"
 					>
 						<div className="flex items-center justify-between border-b border-gray-100 pb-3">
-							<div className="flex items-center gap-1.5">
-								{item.isPinned && (
-									<Pin className="h-4 w-4 text-[#C59B27] fill-[#C59B27]" />
-								)}
-								<div>
-									<h4 className="font-bold text-sm text-[#0B132B]">
-										{item.title}
-									</h4>
-									<p className="font-mono text-xs text-gray-400 mt-0.5">
-										{item.slug}
-									</p>
-								</div>
+							<div>
+								<h4 className="font-bold text-sm text-[#0B132B]">
+									{item.title}
+								</h4>
+								<p className="font-mono text-xs text-gray-400 mt-0.5">
+									{item.slug}
+								</p>
 							</div>
 							<Badge
 								variant={

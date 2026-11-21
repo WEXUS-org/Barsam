@@ -35,7 +35,6 @@ export function AnnouncementForm({ announcement }: AnnouncementFormProps) {
 		slug: announcement?.slug || '',
 		summary: announcement?.summary || '',
 		content: announcement?.content || '',
-		isPinned: announcement?.isPinned ?? false,
 		isPublished: announcement?.isPublished ?? true,
 		publishedAt: initialPublishedAt,
 	})
@@ -188,18 +187,6 @@ export function AnnouncementForm({ announcement }: AnnouncementFormProps) {
 					</div>
 
 					<div className="flex items-center gap-6 sm:col-span-2 pt-2">
-						<label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-gray-700">
-							<input
-								type="checkbox"
-								name="isPinned"
-								value="true"
-								checked={formData.isPinned}
-								onChange={handleChange}
-								className="h-4 w-4 rounded border-gray-300 text-[#0B132B] focus:ring-[#0B132B]"
-							/>
-							<span>سنجاق (پین) در بالای لیست اطلاعیه‌ها</span>
-						</label>
-
 						<label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-gray-700">
 							<input
 								type="checkbox"

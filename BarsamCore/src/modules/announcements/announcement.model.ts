@@ -5,7 +5,6 @@ export interface IAnnouncement extends Document {
 	slug: string
 	summary: string
 	content: string
-	isPinned: boolean
 	isPublished: boolean
 	publishedAt?: Date | null
 	createdAt: Date
@@ -35,10 +34,6 @@ const AnnouncementSchema = new Schema<IAnnouncement>(
 			type: String,
 			required: true,
 		},
-		isPinned: {
-			type: Boolean,
-			default: false,
-		},
 		isPublished: {
 			type: Boolean,
 			default: true,
@@ -54,7 +49,7 @@ const AnnouncementSchema = new Schema<IAnnouncement>(
 	},
 )
 
-AnnouncementSchema.index({ isPublished: 1, isPinned: -1, publishedAt: -1 })
+AnnouncementSchema.index({ isPublished: 1, publishedAt: -1 })
 
 export const AnnouncementModel: Model<IAnnouncement> = model<IAnnouncement>(
 	'Announcement',

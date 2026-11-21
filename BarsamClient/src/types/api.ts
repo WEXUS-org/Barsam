@@ -76,7 +76,6 @@ export interface IAnnouncement {
 	slug: string
 	summary: string
 	content: string
-	isPinned?: boolean
 	publishedAt?: string
 	createdAt?: string
 	updatedAt?: string

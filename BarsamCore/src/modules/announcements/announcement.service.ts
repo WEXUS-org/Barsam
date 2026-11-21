@@ -11,7 +11,6 @@ export interface CreateAnnouncementDto {
 	slug: string
 	summary: string
 	content: string
-	isPinned?: boolean
 	isPublished?: boolean
 	publishedAt?: string | Date | null
 }
@@ -21,13 +20,11 @@ export interface UpdateAnnouncementDto {
 	slug?: string
 	summary?: string
 	content?: string
-	isPinned?: boolean
 	isPublished?: boolean
 	publishedAt?: string | Date | null
 }
 
 export interface GetAnnouncementsFilterDto {
-	isPinned?: boolean
 	search?: string
 	isPublished?: boolean
 }
@@ -66,10 +63,6 @@ export class AnnouncementService {
 
 		const query: FilterQuery<IAnnouncement> = { isPublished: true }
 
-		if (filter.isPinned !== undefined) {
-			query.isPinned = filter.isPinned
-		}
-
 		if (filter.search) {
 			const searchRegex = new RegExp(escapeRegex(filter.search), 'i')
 			query.$or = [
@@ -81,7 +74,7 @@ export class AnnouncementService {
 
 		const [announcements, total] = await Promise.all([
 			AnnouncementModel.find(query)
-				.sort({ isPinned: -1, publishedAt: -1, createdAt: -1 })
+				.sort({ publishedAt: -1, createdAt: -1 })
 				.skip(skip)
 				.limit(limit)
 				.exec(),
@@ -146,7 +139,6 @@ export class AnnouncementService {
 			slug,
 			summary: dto.summary,
 			content: dto.content,
-			isPinned: Boolean(dto.isPinned),
 			isPublished,
 			publishedAt,
 		})
@@ -223,7 +215,6 @@ export class AnnouncementService {
 			slug: dto.slug?.toLowerCase().trim(),
 			summary: dto.summary,
 			content: dto.content,
-			isPinned: dto.isPinned,
 			isPublished: dto.isPublished,
 			publishedAt,
 		})
@@ -307,10 +298,6 @@ export class AnnouncementService {
 			query.isPublished = filter.isPublished
 		}
 
-		if (filter.isPinned !== undefined) {
-			query.isPinned = filter.isPinned
-		}
-
 		if (filter.search) {
 			const searchRegex = new RegExp(escapeRegex(filter.search), 'i')
 			query.$or = [
@@ -322,7 +309,7 @@ export class AnnouncementService {
 
 		const [announcements, total] = await Promise.all([
 			AnnouncementModel.find(query)
-				.sort({ createdAt: -1 })
+				.sort({ publishedAt: -1, createdAt: -1 })
 				.skip(skip)
 				.limit(limit)
 				.exec(),

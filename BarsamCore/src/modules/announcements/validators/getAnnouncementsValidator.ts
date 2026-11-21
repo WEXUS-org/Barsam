@@ -13,12 +13,6 @@ export const getAnnouncementsValidator: ValidationChain[] = [
 		.withMessage('Limit must be an integer between 1 and 100.')
 		.toInt(),
 
-	query('isPinned')
-		.optional({ checkFalsy: true })
-		.isBoolean()
-		.withMessage('isPinned must be a boolean value.')
-		.toBoolean(),
-
 	query('search')
 		.optional({ checkFalsy: true })
 		.trim()
