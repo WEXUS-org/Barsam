@@ -111,7 +111,12 @@ export function Footer() {
 						<ul className="space-y-2.5 text-xs text-text-muted">
 							<li className="flex items-center gap-2">
 								<Phone className="w-4 h-4 text-secondary shrink-0" />
-								<span className="dir-ltr text-start">021-88000000</span>
+								<a
+									href="tel:02191098183"
+									className="dir-ltr text-start font-medium text-primary hover:text-secondary transition-colors"
+								>
+									021-91098183
+								</a>
 							</li>
 							<li className="flex items-center gap-2">
 								<Mail className="w-4 h-4 text-secondary shrink-0" />
@@ -119,9 +124,10 @@ export function Footer() {
 							</li>
 							<li className="flex items-start gap-2">
 								<MapPin className="w-4 h-4 text-secondary shrink-0 mt-0.5" />
-								<span className="leading-relaxed">
-									تهران، خیابان ولیعصر، برج تجاری و اداری برسام، طبقه ۴
-								</span>
+								<div className="space-y-1 leading-relaxed">
+									<p>تهران، تهرانپارس، خیابان اطلاعات، پلاک 245</p>
+									<p>تهران، اندیشه، فاز 2، بلوار ولایت، خیابان گل میخک، پلاک 1</p>
+								</div>
 							</li>
 						</ul>
 					</div>

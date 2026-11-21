@@ -1,7 +1,7 @@
 import { constructMetadata } from '@/lib/seo'
 import { JsonLd } from '@/components/common/JsonLd'
 import { ContactForm } from '@/components/modules/contact/ContactForm'
-import { Phone, MapPin, Clock, Navigation, Train } from 'lucide-react'
+import { Phone, MapPin, Clock, Navigation } from 'lucide-react'
 
 export const metadata = constructMetadata({
 	title: 'تماس با کارشناسان و امور مشتریان',
@@ -68,11 +68,14 @@ export default function ContactPage() {
 								</div>
 								<div>
 									<span className="text-xs text-text-muted block">
-										تلفن پشتیبانی مرکزی
+										تلفن پشتیبانی و مشاوره
 									</span>
-									<span className="font-bold text-primary dir-ltr inline-block text-base">
-										021-88000000
-									</span>
+									<a
+										href="tel:02191098183"
+										className="font-bold text-primary dir-ltr inline-block text-base hover:text-secondary transition-colors"
+									>
+										021-91098183
+									</a>
 								</div>
 							</div>
 
@@ -80,14 +83,26 @@ export default function ContactPage() {
 								<div className="w-10 h-10 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center shrink-0 border border-secondary/20">
 									<MapPin className="w-5 h-5" />
 								</div>
-								<div>
+								<div className="space-y-2">
 									<span className="text-xs text-text-muted block">
-										نشانی دفتر مرکزی
+										نشانی دفاتر شرکت
 									</span>
-									<p className="text-primary text-xs leading-relaxed">
-										تهران، خیابان ولیعصر، بالاتر از میدان ونک، برج تجاری و اداری
-										برسام، طبقه ۴
-									</p>
+									<div>
+										<span className="font-semibold text-xs text-primary block">
+											دفتر تهرانپارس:
+										</span>
+										<p className="text-primary text-xs leading-relaxed">
+											تهران، تهرانپارس، خیابان اطلاعات، پلاک 245
+										</p>
+									</div>
+									<div className="pt-1.5 border-t border-slate-100">
+										<span className="font-semibold text-xs text-primary block">
+											دفتر اندیشه:
+										</span>
+										<p className="text-primary text-xs leading-relaxed">
+											تهران، اندیشه، فاز 2، بلوار ولایت، خیابان گل میخک، پلاک 1
+										</p>
+									</div>
 								</div>
 							</div>
 
@@ -184,10 +199,10 @@ export default function ContactPage() {
 									</span>
 									<div className="flex flex-col text-right truncate">
 										<span className="font-bold text-xs sm:text-sm text-white truncate">
-											برج برسام (طبقه ۴)
+											دفتر اندیشه (برسام بازرگان)
 										</span>
 										<span className="text-[10px] sm:text-xs text-white/80 truncate">
-											خیابان ولیعصر، بالاتر از ونک
+											فاز ۲، بلوار ولایت، خیابان گل میخک، پلاک ۱
 										</span>
 									</div>
 								</div>
@@ -197,7 +212,7 @@ export default function ContactPage() {
 							{/* Floating Quick Navigation Pill (Bottom-Left) */}
 							<div className="absolute bottom-3 left-3 z-10">
 								<a
-									href="https://maps.google.com/?q=Tehran+Valiasr+Street"
+									href="https://maps.google.com/?q=تهران+اندیشه+فاز+۲+بلوار+ولایت+خیابان+گل+میخک+پلاک+۱"
 									target="_blank"
 									rel="noopener noreferrer"
 									className="inline-flex items-center gap-1.5 bg-surface text-primary text-xs font-semibold px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full shadow-[0_4px_16px_rgba(11,19,43,0.08)] hover:bg-canvas transition-colors border border-outline-variant/60"
@@ -209,8 +224,8 @@ export default function ContactPage() {
 
 							{/* Floating Proximity Badge (Bottom-Right) */}
 							<div className="absolute bottom-3 right-3 z-10 hidden sm:flex items-center gap-1.5 bg-surface/90 backdrop-blur-md px-2.5 py-1.5 rounded-full shadow-sm text-text-muted text-[11px] border border-outline-variant/60">
-								<Train className="w-3.5 h-3.5 text-[#C59B27]" />
-								<span>ایستگاه بی‌آرتی ظفر</span>
+								<MapPin className="w-3.5 h-3.5 text-[#C59B27]" />
+								<span>اندیشه، فاز ۲</span>
 							</div>
 						</div>
 					</div>

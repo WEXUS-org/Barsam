@@ -43,7 +43,7 @@ export default async function HomePage() {
 			logo: `${appUrl}/logo.jpg`,
 			contactPoint: {
 				'@type': 'ContactPoint',
-				telephone: '+98-21-88000000',
+				telephone: '+98-21-91098183',
 				contactType: 'customer service',
 				areaServed: 'IR',
 				availableLanguage: 'Persian',
