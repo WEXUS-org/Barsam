@@ -120,8 +120,8 @@ function WheelColumn<T>({
 							}}
 							className={`flex items-center justify-center cursor-pointer transition-all duration-150 ${
 								isSelected
-									? 'font-bold text-base sm:text-lg text-[#0B132B] dark:text-white'
-									: 'font-medium text-xs sm:text-sm text-slate-400 opacity-60 hover:opacity-100'
+									? 'font-extrabold text-base sm:text-lg text-[#0B132B]'
+									: 'font-medium text-xs sm:text-sm text-gray-400 hover:text-gray-700'
 							}`}
 							role="option"
 							aria-selected={isSelected}
@@ -408,10 +408,14 @@ export function JalaliDatePicker({
 							</div>
 
 							{/* 3-Column Drum/Wheel Container with Horizontal Selection Borders */}
-							<div className="relative my-2 py-1">
-								{/* The two horizontal selection border lines */}
+							<div className="relative my-2 py-1 overflow-hidden">
+								{/* Top and bottom subtle gradient fades for iOS drum depth */}
+								<div className="absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-white to-transparent pointer-events-none z-20" />
+								<div className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-white to-transparent pointer-events-none z-20" />
+
+								{/* The selection zone with subtle highlight and sleek accent borders */}
 								<div
-									className="absolute start-0 end-0 top-[48px] h-[48px] border-t-2 border-b-2 border-[#0B132B]/80 pointer-events-none z-10"
+									className="absolute start-0 end-0 top-[48px] h-[48px] border-y-2 border-[#0B132B]/80 bg-[#0B132B]/[0.02] pointer-events-none z-10"
 									style={{ height: ITEM_HEIGHT }}
 								/>
 
