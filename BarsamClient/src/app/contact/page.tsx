@@ -84,26 +84,13 @@ export default function ContactPage() {
 								<div className="w-10 h-10 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center shrink-0 border border-secondary/20">
 									<MapPin className="w-5 h-5" />
 								</div>
-								<div className="space-y-2">
+								<div>
 									<span className="text-xs text-text-muted block">
-										نشانی دفاتر شرکت
+										نشانی شرکت
 									</span>
-									<div>
-										<span className="font-semibold text-xs text-primary block">
-											دفتر تهرانپارس:
-										</span>
-										<p className="text-primary text-xs leading-relaxed">
-											تهران، تهرانپارس، خیابان اطلاعات، پلاک 245
-										</p>
-									</div>
-									<div className="pt-1.5 border-t border-slate-100">
-										<span className="font-semibold text-xs text-primary block">
-											دفتر اندیشه:
-										</span>
-										<p className="text-primary text-xs leading-relaxed">
-											تهران، اندیشه، فاز 2، بلوار ولایت، خیابان گل میخک، پلاک 1
-										</p>
-									</div>
+									<p className="text-primary text-xs leading-relaxed font-medium">
+										تهران، اندیشه، فاز 2، بلوار ولایت، خیابان گل میخک، پلاک 1
+									</p>
 								</div>
 							</div>
 

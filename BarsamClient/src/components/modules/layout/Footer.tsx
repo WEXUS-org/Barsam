@@ -126,7 +126,6 @@ export function Footer() {
 							<li className="flex items-start gap-2">
 								<MapPin className="w-4 h-4 text-secondary shrink-0 mt-0.5" />
 								<div className="space-y-1 leading-relaxed">
-									<p>تهران، تهرانپارس، خیابان اطلاعات، پلاک 245</p>
 									<p>تهران، اندیشه، فاز 2، بلوار ولایت، خیابان گل میخک، پلاک 1</p>
 								</div>
 							</li>
