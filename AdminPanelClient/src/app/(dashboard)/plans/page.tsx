@@ -3,6 +3,7 @@ import { serverFetch } from '@/lib/api-client'
 import { constructMetadata } from '@/lib/seo'
 import { IPlan } from '@/types/domain'
 import { PlanTable } from '@/components/modules/plans/PlanTable'
+import { AdminPagination } from '@/components/ui/pagination'
 import { Plus } from 'lucide-react'
 
 export const metadata = constructMetadata({
@@ -11,9 +12,42 @@ export const metadata = constructMetadata({
 	noIndex: true,
 })
 
-export default async function PlansPage() {
-	const { data: plans, error } =
-		await serverFetch<IPlan[]>('/plans/admin/all')
+interface PageProps {
+	searchParams: Promise<{
+		page?: string
+		limit?: string
+		category?: string
+		search?: string
+	}>
+}
+
+interface PlanListResponse {
+	plans: IPlan[]
+	total: number
+	totalPages: number
+	page: number
+}
+
+export default async function PlansPage({ searchParams }: PageProps) {
+	const params = await searchParams
+	const page = parseInt(params.page || '1', 10)
+	const limit = parseInt(params.limit || '10', 10)
+
+	const query = new URLSearchParams()
+	query.set('page', String(page))
+	query.set('limit', String(limit))
+	if (params.category) query.set('category', params.category)
+	if (params.search) query.set('search', params.search)
+
+	const { data, error, meta } = await serverFetch<
+		PlanListResponse | IPlan[]
+	>(`/plans/admin/all?${query.toString()}`)
+
+	const plans: IPlan[] = Array.isArray(data) ? data : data?.plans || []
+
+	const totalPages: number =
+		(meta?.totalPages as number) ||
+		(Array.isArray(data) ? 1 : data?.totalPages || 1)
 
 	return (
 		<div className="space-y-6">
@@ -43,7 +77,13 @@ export default async function PlansPage() {
 					خطا در دریافت لیست طرح‌ها: {error}
 				</div>
 			) : (
-				<PlanTable plans={plans || []} />
+				<>
+					<PlanTable plans={plans} />
+					<AdminPagination
+						currentPage={page}
+						totalPages={totalPages}
+					/>
+				</>
 			)}
 		</div>
 	)

@@ -86,6 +86,7 @@ export async function serverFetch<T>(
 			data: unwrappedData ?? null,
 			error: null,
 			status: response.status,
+			meta: responseBody?.meta,
 		}
 	} catch (err) {
 		return {

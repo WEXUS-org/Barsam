@@ -38,6 +38,19 @@ export const submitApplicationValidator: ValidationChain[] = [
 		.isMongoId()
 		.withMessage('Invalid plan ID format.'),
 
+	body('requestedAmount')
+		.optional({ nullable: true, checkFalsy: true })
+		.isNumeric()
+		.withMessage('Requested amount must be a number.')
+		.custom((val) => Number(val) > 0)
+		.withMessage('Requested amount must be greater than zero.'),
+
+	body('vehicleDetails')
+		.optional({ nullable: true, checkFalsy: true })
+		.trim()
+		.isLength({ max: 300 })
+		.withMessage('Vehicle details cannot exceed 300 characters.'),
+
 	body('notes')
 		.optional({ nullable: true, checkFalsy: true })
 		.trim()

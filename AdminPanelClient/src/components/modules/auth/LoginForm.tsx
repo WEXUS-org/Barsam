@@ -68,8 +68,12 @@ export function LoginForm() {
 			className="w-full max-w-md rounded-3xl bg-white p-8 shadow-xl shadow-gray-200/50 border border-gray-100"
 		>
 			<div className="mb-8 text-center">
-				<div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0B132B] text-white shadow-md">
-					<ShieldCheck className="h-7 w-7 text-[#C59B27]" />
+				<div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl overflow-hidden shadow-md border border-gray-100 bg-white">
+					<img
+						src="/logo.jpg"
+						alt="لوگوی برسام بازرگان"
+						className="h-full w-full object-cover"
+					/>
 				</div>
 				<h1 className="text-xl font-bold text-[#0B132B]">
 					کنسول مدیریت برسام

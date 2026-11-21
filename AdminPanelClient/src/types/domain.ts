@@ -25,8 +25,19 @@ export interface IApplication {
 	applicantName: string
 	phone: string
 	nationalId?: string | null
-	planId?: string | null
+	planId?:
+		| string
+		| {
+				_id: string
+				title: string
+				slug: string
+				category?: string
+				maxAmountText?: string
+		  }
+		| null
 	planTitle?: string | null
+	requestedAmount?: number | null
+	vehicleDetails?: string | null
 	notes?: string | null
 	status: ApplicationStatus
 	userId: string | { _id: string; phone: string; name?: string }
@@ -56,7 +67,8 @@ export interface IPlan {
 	repaymentText: string
 	acceptanceStatus: PlanAcceptanceStatus
 	acceptanceStatusText: string
-	description?: string | null
+	prepaymentText: string
+	guaranteeText: string
 	requiredDocuments: string[]
 	coverImage?: string | null
 	icon?: string | null

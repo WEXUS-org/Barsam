@@ -30,6 +30,8 @@ export interface SubmitApplicationDto {
 	applicantName: string
 	nationalId?: string | null
 	planId?: string | null
+	requestedAmount?: number | null
+	vehicleDetails?: string | null
 	notes?: string | null
 }
 
@@ -200,7 +202,16 @@ export class ApplicationService {
 		dto: SubmitApplicationDto,
 		context: { ip: string; userAgent: string },
 	): Promise<IApplication> {
-		const { phone, code, applicantName, nationalId, planId, notes } = dto
+		const {
+			phone,
+			code,
+			applicantName,
+			nationalId,
+			planId,
+			requestedAmount,
+			vehicleDetails,
+			notes,
+		} = dto
 
 		// 1. Verify and Burn OTP Code
 		const otpKey = `app:otp:${phone}`
@@ -268,6 +279,11 @@ export class ApplicationService {
 			nationalId: nationalId || null,
 			planId: planId ? new Types.ObjectId(planId) : null,
 			planTitle,
+			requestedAmount:
+				requestedAmount !== undefined && requestedAmount !== null
+					? Number(requestedAmount)
+					: null,
+			vehicleDetails: vehicleDetails || null,
 			notes: notes || null,
 			status: 'SUBMITTED',
 			userId: user._id,
@@ -297,6 +313,26 @@ export class ApplicationService {
 				phone,
 			},
 		)
+
+		// 8. Dispatch Confirmation SMS (Non-blocking / resilient)
+		try {
+			await smsService.sendSingleSms({
+				provider: env.SMS_PROVIDER,
+				mobile: phone,
+				templateId: env.SMS_APP_CONFIRM_TEMPLATE_ID,
+				parameters: [
+					{
+						name: 'NAME',
+						value: applicantName,
+					},
+				],
+			})
+		} catch (smsError: any) {
+			logger.warn(
+				`Failed to dispatch application confirmation SMS to ${phone}: ${smsError?.message || smsError}`,
+				'ApplicationService',
+			)
+		}
 
 		return application
 	}
@@ -411,6 +447,7 @@ export class ApplicationService {
 	): Promise<void> {
 		const query = this.buildFilterQuery(filter)
 		const cursor = ApplicationModel.find(query)
+			.populate('planId', 'title')
 			.sort({ createdAt: -1 })
 			.cursor()
 
@@ -429,6 +466,12 @@ export class ApplicationService {
 			{ header: 'شماره همراه', key: 'phone', width: 18 },
 			{ header: 'کد ملی', key: 'nationalId', width: 16 },
 			{ header: 'طرح تسهیلاتی', key: 'planTitle', width: 28 },
+			{
+				header: 'مبلغ درخواستی (تومان)',
+				key: 'requestedAmount',
+				width: 22,
+			},
+			{ header: 'مشخصات خودرو', key: 'vehicleDetails', width: 25 },
 			{ header: 'وضعیت', key: 'statusText', width: 18 },
 			{ header: 'توضیحات متقاضی', key: 'notes', width: 35 },
 			{ header: 'یادداشت مدیریت', key: 'adminNotes', width: 35 },
@@ -473,7 +516,14 @@ export class ApplicationService {
 				applicantName: app.applicantName,
 				phone: app.phone,
 				nationalId: app.nationalId || '-',
-				planTitle: app.planTitle || 'General Application',
+				planTitle:
+					app.planTitle ||
+					(app.planId as any)?.title ||
+					'ثبت‌نام عمومی تسهیلات',
+				requestedAmount: app.requestedAmount
+					? app.requestedAmount.toLocaleString('fa-IR')
+					: '-',
+				vehicleDetails: app.vehicleDetails || '-',
 				statusText,
 				notes: app.notes || '-',
 				adminNotes: app.adminNotes || '-',
@@ -550,7 +600,7 @@ export class ApplicationService {
 		const application = await ApplicationModel.findOne({
 			trackingNumber: trackingNumber.trim().toUpperCase(),
 		})
-			.populate('planId', 'title category minAmount maxAmount')
+			.populate('planId', 'title category maxAmountTomans maxAmountText')
 			.lean()
 
 		if (!application) {
@@ -581,7 +631,7 @@ export class ApplicationService {
 			planTitle:
 				application.planTitle ||
 				(application.planId as any)?.title ||
-				'General Financing Plan',
+				'ثبت‌نام عمومی تسهیلات',
 			notes: application.notes,
 			createdAt: application.createdAt,
 			timelineStep,

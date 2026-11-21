@@ -15,6 +15,7 @@ export interface FetchResult<T> {
 	data: T | null
 	error: string | null
 	status: number
+	meta?: Record<string, unknown>
 }
 
 /**
@@ -32,15 +33,20 @@ export interface ILeasingPlan {
 	_id: string
 	title: string
 	slug: string
+	subtitle: string
 	category: 'VEHICLE_LEASING' | 'WORKING_CAPITAL' | 'COMMERCIAL_VEHICLE' | 'OTHER'
-	minAmountTomans: number
 	maxAmountTomans: number
+	maxAmountText: string
 	minRepaymentMonths?: number | null
 	maxRepaymentMonths?: number | null
-	repaymentText?: string
-	interestRatePercent: number
-	description?: string
+	repaymentText: string
+	acceptanceStatus: 'ACCEPTING' | 'PAUSED' | 'COMPLETED'
+	acceptanceStatusText: string
+	prepaymentText: string
+	guaranteeText: string
 	requiredDocuments?: string[]
+	coverImage?: string | null
+	icon?: string | null
 	isActive: boolean
 	priority?: number
 	createdAt?: string
@@ -50,12 +56,18 @@ export interface IArticle {
 	_id: string
 	title: string
 	slug: string
-	summary: string
+	excerpt: string
+	summary?: string
 	content: string
+	coverImage?: string | null
 	coverImageUrl?: string
 	tags?: string[]
-	publishedAt: string
+	readTimeMinutes: number
 	readingTimeMinutes?: number
+	viewsCount?: number
+	isPublished?: boolean
+	publishedAt?: string
+	createdAt?: string
 }
 
 export interface IAnnouncement {
@@ -64,8 +76,11 @@ export interface IAnnouncement {
 	slug: string
 	summary: string
 	content: string
+	announcementNumber?: string | null
 	isPinned?: boolean
-	publishedAt: string
+	publishedAt?: string
+	createdAt?: string
+	updatedAt?: string
 }
 
 export interface ITrackingResult {

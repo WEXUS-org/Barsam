@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
 
 	return constructMetadata({
 		title: article.title,
-		description: article.summary || article.content?.slice(0, 150),
+		description: article.excerpt || article.summary || article.content?.slice(0, 150),
 		canonicalUrl: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/articles/${slug}`,
 	})
 }
@@ -37,12 +37,15 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
 
 	const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
 	const publishedDate = article.publishedAt || article.createdAt || new Date()
+	const coverImage = article.coverImage || article.coverImageUrl
+	const excerpt = article.excerpt || article.summary
+	const readTime = article.readTimeMinutes || article.readingTimeMinutes || 5
 
 	const articleSchema = {
 		'@context': 'https://schema.org',
 		'@type': 'Article',
 		headline: article.title,
-		description: article.summary,
+		description: excerpt,
 		datePublished: publishedDate,
 		publisher: {
 			'@type': 'Organization',
@@ -98,7 +101,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
 					</span>
 					<span className="flex items-center gap-1">
 						<Clock className="w-3.5 h-3.5 text-secondary" />
-						<span>{article.readingTimeMinutes || 5} دقیقه مطالعه</span>
+						<span>{readTime} دقیقه مطالعه</span>
 					</span>
 				</div>
 
@@ -106,17 +109,17 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
 					{article.title}
 				</h1>
 
-				{article.summary && (
+				{excerpt && (
 					<p className="text-sm sm:text-base text-text-muted leading-relaxed font-medium bg-surface p-4 sm:p-5 rounded-2xl border border-outline-variant/60">
-						{article.summary}
+						{excerpt}
 					</p>
 				)}
 			</header>
 
-			{article.coverImageUrl && (
+			{coverImage && (
 				<div className="relative aspect-[16/9] w-full rounded-3xl overflow-hidden mb-8 shadow-sm">
 					<Image
-						src={article.coverImageUrl}
+						src={coverImage}
 						alt={article.title}
 						fill
 						priority
@@ -126,7 +129,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
 				</div>
 			)}
 
-			<div className="prose prose-slate max-w-none text-primary text-sm sm:text-base leading-loose space-y-4">
+			<div className="prose prose-slate max-w-none text-primary text-sm sm:text-base leading-loose space-y-4 whitespace-pre-line">
 				<div dangerouslySetInnerHTML={{ __html: article.content || '' }} />
 			</div>
 		</div>

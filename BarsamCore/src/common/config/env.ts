@@ -44,6 +44,9 @@ export interface AppEnv {
 	APP_DAILY_LIMIT_PER_PHONE: number
 	APP_DAILY_LIMIT_PER_IP: number
 	CONTACT_DAILY_LIMIT_PER_IP: number
+	CONTACT_DAILY_LIMIT_PER_PHONE: number
+	SMS_APP_CONFIRM_TEMPLATE_ID: number
+	SMS_CONTACT_CONFIRM_TEMPLATE_ID: number
 	[key: string]: unknown
 }
 
@@ -120,6 +123,12 @@ const validateEnv = (): AppEnv => {
 			Number(process.env.APP_DAILY_LIMIT_PER_IP) || 10,
 		CONTACT_DAILY_LIMIT_PER_IP:
 			Number(process.env.CONTACT_DAILY_LIMIT_PER_IP) || 5,
+		CONTACT_DAILY_LIMIT_PER_PHONE:
+			Number(process.env.CONTACT_DAILY_LIMIT_PER_PHONE) || 3,
+		SMS_APP_CONFIRM_TEMPLATE_ID:
+			Number(process.env.SMS_APP_CONFIRM_TEMPLATE_ID) || 100001,
+		SMS_CONTACT_CONFIRM_TEMPLATE_ID:
+			Number(process.env.SMS_CONTACT_CONFIRM_TEMPLATE_ID) || 100002,
 	}
 }
 

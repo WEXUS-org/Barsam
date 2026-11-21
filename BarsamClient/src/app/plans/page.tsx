@@ -3,6 +3,7 @@ import { constructMetadata } from '@/lib/seo'
 import { JsonLd } from '@/components/common/JsonLd'
 import { PlanCard } from '@/components/modules/plans/PlanCard'
 import { PlanFilterTabs } from '@/components/modules/plans/PlanFilterTabs'
+import { ClientPagination } from '@/components/ui/pagination'
 
 export const metadata = constructMetadata({
 	title: 'طرح‌های تسهیلاتی و لیزینگ خودرو',
@@ -11,14 +12,34 @@ export const metadata = constructMetadata({
 	canonicalUrl: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/plans`,
 })
 
-export default async function PlansPage({
-	searchParams,
-}: {
-	searchParams?: Promise<{ category?: string }>
-}) {
+interface PageProps {
+	searchParams?: Promise<{
+		category?: string
+		page?: string
+	}>
+}
+
+interface PlanListResponse {
+	plans: any[]
+	total: number
+	totalPages: number
+	page: number
+}
+
+export default async function PlansPage({ searchParams }: PageProps) {
 	const params = searchParams ? await searchParams : {}
+	const page = parseInt(params.page || '1', 10)
+	const limit = 6
 	const queryCategory = params.category ? `&category=${params.category}` : ''
-	const { data: plans } = await serverFetch<any[]>(`/plans?isActive=true${queryCategory}`)
+
+	const { data, meta } = await serverFetch<PlanListResponse | any[]>(
+		`/plans?isActive=true&page=${page}&limit=${limit}${queryCategory}`,
+	)
+
+	const plans: any[] = Array.isArray(data) ? data : data?.plans || []
+	const totalPages: number =
+		(meta?.totalPages as number) ||
+		(Array.isArray(data) ? 1 : data?.totalPages || 1)
 
 	const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
 
@@ -26,13 +47,13 @@ export default async function PlansPage({
 		'@context': 'https://schema.org',
 		'@type': 'FinancialProduct',
 		name: p.title,
-		description: p.description,
+		description: p.subtitle || p.title,
 		provider: {
 			'@type': 'Organization',
 			name: 'برسام بازرگان ایرانیان',
 			url: appUrl,
 		},
-		feesAndCommissionsSpecification: `سود سالیانه ${p.interestRatePercent || 23}%`,
+		feesAndCommissionsSpecification: p.prepaymentText || 'مطابق ضوابط اعتبارسنجی',
 	}))
 
 	const breadcrumbSchema = {
@@ -55,7 +76,7 @@ export default async function PlansPage({
 	}
 
 	return (
-		<div className="w-full max-w-[1120px] mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-16">
+		<div className="w-full max-w-[1240px] mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-16">
 			<JsonLd data={[...productsSchema, breadcrumbSchema]} />
 
 			<header className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 px-2">
@@ -72,7 +93,7 @@ export default async function PlansPage({
 				<PlanFilterTabs currentCategory={params.category} />
 			</div>
 
-			<div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 w-full max-w-full">
+			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-full">
 				{plans && plans.length > 0 ? (
 					plans.map((plan, index) => (
 						<PlanCard key={plan._id} plan={plan} index={index} />
@@ -83,6 +104,8 @@ export default async function PlansPage({
 					</div>
 				)}
 			</div>
+
+			<ClientPagination currentPage={page} totalPages={totalPages} />
 		</div>
 	)
 }

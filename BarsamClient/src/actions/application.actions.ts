@@ -61,7 +61,6 @@ const SubmitApplicationSchema = z.object({
 		}),
 	phone: z.string().regex(/^(?:09|\+989)\d{9}$/, 'Invalid mobile phone number format'),
 	requestedAmount: z.coerce.number().positive('Requested amount must be greater than zero'),
-	repaymentPeriodMonths: z.coerce.number().int().min(6).max(60).optional(),
 	planId: z.string().optional(),
 	otpCode: z.string().length(5, 'OTP verification code must be exactly 5 digits'),
 	vehicleDetails: z.string().optional(),
@@ -78,8 +77,6 @@ export async function submitApplicationAction(
 	if (typeof raw.otpCode === 'string') raw.otpCode = toLatinDigits(raw.otpCode)
 	if (typeof raw.requestedAmount === 'string')
 		raw.requestedAmount = toLatinDigits(raw.requestedAmount)
-	if (typeof raw.repaymentPeriodMonths === 'string')
-		raw.repaymentPeriodMonths = toLatinDigits(raw.repaymentPeriodMonths)
 
 	const validated = SubmitApplicationSchema.safeParse(raw)
 
@@ -97,26 +94,19 @@ export async function submitApplicationAction(
 		planId,
 		otpCode,
 		requestedAmount,
-		repaymentPeriodMonths,
 		vehicleDetails,
 		description,
 	} = validated.data
 
 	const normalizedPhone = normalizeIranianPhone(phone)
 
-	const notesParts: string[] = []
-	if (requestedAmount)
-		notesParts.push(`Requested Amount: ${requestedAmount.toLocaleString()} Tomans`)
-	if (repaymentPeriodMonths) notesParts.push(`Repayment: ${repaymentPeriodMonths} Months`)
-	if (vehicleDetails) notesParts.push(`Vehicle: ${vehicleDetails}`)
-	if (description) notesParts.push(`Notes: ${description}`)
-	const consolidatedNotes = notesParts.join(' | ')
-
 	const payload: Record<string, unknown> = {
 		applicantName: fullName,
 		phone: normalizedPhone,
 		code: otpCode,
-		notes: consolidatedNotes || undefined,
+		requestedAmount,
+		vehicleDetails: vehicleDetails || undefined,
+		notes: description || undefined,
 	}
 
 	if (nationalId && nationalId.trim() !== '') {

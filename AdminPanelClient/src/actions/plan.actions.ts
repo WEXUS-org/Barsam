@@ -10,7 +10,13 @@ const optionalRepaymentMonth = z.preprocess((val) => {
 	if (val === '' || val === null || val === undefined) return undefined
 	const n = Number(val)
 	return isNaN(n) ? val : n
-}, z.number({ invalid_type_error: 'مدت بازپرداخت باید عدد باشد.' }).int('مدت بازپرداخت باید عدد صحیح باشد.').min(1, 'مدت بازپرداخت باید حداقل ۱ ماه باشد.').optional())
+}, z.number({ invalid_type_error: 'Repayment month must be a number.' }).int('Repayment month must be an integer.').min(1, 'Repayment month must be at least 1 month.').optional())
+
+const ACCEPTANCE_STATUS_TEXT_MAP: Record<string, string> = {
+	ACCEPTING: 'در حال پذیرش متقاضی',
+	PAUSED: 'توقف موقت پذیرش',
+	COMPLETED: 'تکمیل ظرفیت',
+}
 
 const PlanSchema = z
 	.object({
@@ -42,7 +48,8 @@ const PlanSchema = z
 		acceptanceStatusText: z
 			.string()
 			.min(1, 'Acceptance status text is required.'),
-		description: z.string().optional(),
+		prepaymentText: z.string().min(1, 'Prepayment text is required.').default('مطابق ضوابط اعتبارسنجی'),
+		guaranteeText: z.string().min(1, 'Guarantee text is required.').default('مطابق ضوابط اعتبارسنجی'),
 		requiredDocuments: z.string().optional(), // Comma-separated or newline
 		priority: z.coerce.number().int().default(0),
 		isActive: z.boolean().default(true),
@@ -59,13 +66,13 @@ const PlanSchema = z
 			ctx.addIssue({
 				code: z.ZodIssueCode.custom,
 				message:
-					'تکمیل حداقل یکی از فیلدهای حداقل یا حداکثر مدت بازپرداخت الزامی است.',
+					'At least one of minimum or maximum repayment months is required.',
 				path: ['minRepaymentMonths'],
 			})
 			ctx.addIssue({
 				code: z.ZodIssueCode.custom,
 				message:
-					'تکمیل حداقل یکی از فیلدهای حداقل یا حداکثر مدت بازپرداخت الزامی است.',
+					'At least one of minimum or maximum repayment months is required.',
 				path: ['maxRepaymentMonths'],
 			})
 		} else if (
@@ -76,7 +83,7 @@ const PlanSchema = z
 			ctx.addIssue({
 				code: z.ZodIssueCode.custom,
 				message:
-					'حداقل مدت بازپرداخت نمی‌تواند بیشتر از حداکثر مدت بازپرداخت باشد.',
+					'Minimum repayment months cannot be greater than maximum repayment months.',
 				path: ['minRepaymentMonths'],
 			})
 		}
@@ -86,6 +93,11 @@ export async function createPlanAction(
 	prevState: ActionResult<IPlan> | null,
 	formData: FormData,
 ): Promise<ActionResult<IPlan>> {
+	const acceptanceStatus =
+		(formData.get('acceptanceStatus') as string) || 'ACCEPTING'
+	const acceptanceStatusText =
+		ACCEPTANCE_STATUS_TEXT_MAP[acceptanceStatus] || 'در حال پذیرش متقاضی'
+
 	const raw = {
 		title: formData.get('title'),
 		slug: formData.get('slug'),
@@ -96,10 +108,10 @@ export async function createPlanAction(
 		minRepaymentMonths: formData.get('minRepaymentMonths'),
 		maxRepaymentMonths: formData.get('maxRepaymentMonths'),
 		repaymentText: formData.get('repaymentText'),
-		acceptanceStatus: formData.get('acceptanceStatus') || 'ACCEPTING',
-		acceptanceStatusText:
-			formData.get('acceptanceStatusText') || 'Accepting Applications',
-		description: formData.get('description') || '',
+		acceptanceStatus,
+		acceptanceStatusText,
+		prepaymentText: formData.get('prepaymentText'),
+		guaranteeText: formData.get('guaranteeText'),
 		requiredDocuments: formData.get('requiredDocuments') || '',
 		priority: formData.get('priority') || 0,
 		isActive: formData.get('isActive') !== 'false',
@@ -151,6 +163,11 @@ export async function updatePlanAction(
 	prevState: ActionResult<IPlan> | null,
 	formData: FormData,
 ): Promise<ActionResult<IPlan>> {
+	const acceptanceStatus =
+		(formData.get('acceptanceStatus') as string) || 'ACCEPTING'
+	const acceptanceStatusText =
+		ACCEPTANCE_STATUS_TEXT_MAP[acceptanceStatus] || 'در حال پذیرش متقاضی'
+
 	const raw = {
 		title: formData.get('title'),
 		slug: formData.get('slug'),
@@ -161,10 +178,10 @@ export async function updatePlanAction(
 		minRepaymentMonths: formData.get('minRepaymentMonths'),
 		maxRepaymentMonths: formData.get('maxRepaymentMonths'),
 		repaymentText: formData.get('repaymentText'),
-		acceptanceStatus: formData.get('acceptanceStatus') || 'ACCEPTING',
-		acceptanceStatusText:
-			formData.get('acceptanceStatusText') || 'Accepting Applications',
-		description: formData.get('description') || '',
+		acceptanceStatus,
+		acceptanceStatusText,
+		prepaymentText: formData.get('prepaymentText'),
+		guaranteeText: formData.get('guaranteeText'),
 		requiredDocuments: formData.get('requiredDocuments') || '',
 		priority: formData.get('priority') || 0,
 		isActive: formData.get('isActive') !== 'false',

@@ -3,8 +3,9 @@ import { serverFetch } from '@/lib/api-client'
 import { constructMetadata } from '@/lib/seo'
 import { JsonLd } from '@/components/common/JsonLd'
 import { PlanCard } from '@/components/modules/plans/PlanCard'
-import { ApplicationForm } from '@/components/modules/application/ApplicationForm'
+import { AnnouncementCard } from '@/components/modules/announcements/AnnouncementCard'
 import { ArticleCard } from '@/components/modules/articles/ArticleCard'
+import { ApplyModalTrigger } from '@/components/modules/application/ApplyModalTrigger'
 import { ShieldCheck, Zap, Headphones, ArrowLeft } from 'lucide-react'
 
 export const metadata = constructMetadata({
@@ -13,16 +14,17 @@ export const metadata = constructMetadata({
 		'معرفی شفاف طرح‌های تسهیلاتی و لیزینگ انواع خودرو صفر و کارکرده، ثبت آنلاین درخواست و پیگیری مستقیم پرونده توسط کارشناسان برسام.',
 })
 
-export default async function HomePage({
-	searchParams,
-}: {
-	searchParams?: Promise<{ planId?: string }>
-}) {
-	const params = searchParams ? await searchParams : {}
-	const [{ data: plans }, { data: articles }] = await Promise.all([
-		serverFetch<any[]>('/plans?isActive=true&limit=3'),
-		serverFetch<any[]>('/articles?limit=3'),
-	])
+export default async function HomePage() {
+	const [{ data: plans }, { data: announcementsData }, { data: articles }] =
+		await Promise.all([
+			serverFetch<any[]>('/plans?isActive=true&limit=3'),
+			serverFetch<any[]>('/announcements?limit=3'),
+			serverFetch<any[]>('/articles?limit=3'),
+		])
+
+	const announcementList = Array.isArray(announcementsData)
+		? announcementsData
+		: (announcementsData as any)?.announcements || []
 
 	const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
 
@@ -32,7 +34,7 @@ export default async function HomePage({
 			'@type': 'Organization',
 			name: 'برسام بازرگان ایرانیان',
 			url: appUrl,
-			logo: `${appUrl}/logo.png`,
+			logo: `${appUrl}/logo.jpg`,
 			contactPoint: {
 				'@type': 'ContactPoint',
 				telephone: '+98-21-88000000',
@@ -71,12 +73,9 @@ export default async function HomePage({
 				</p>
 
 				<div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-					<a
-						href="#apply"
-						className="w-full sm:w-auto inline-flex items-center justify-center bg-primary text-on-primary px-8 py-3.5 rounded-full font-medium shadow-sm hover:bg-primary/90 transition-colors min-h-[44px]"
-					>
+					<ApplyModalTrigger className="w-full sm:w-auto inline-flex items-center justify-center bg-primary text-on-primary px-8 py-3.5 rounded-full font-medium shadow-sm hover:bg-primary/90 transition-colors min-h-[44px] cursor-pointer">
 						ثبت درخواست تسهیلات
-					</a>
+					</ApplyModalTrigger>
 					<Link
 						href="/plans"
 						className="w-full sm:w-auto inline-flex items-center justify-center bg-surface text-primary border border-outline-variant px-8 py-3.5 rounded-full font-medium shadow-sm hover:bg-surface-container-low transition-colors min-h-[44px]"
@@ -103,7 +102,7 @@ export default async function HomePage({
 			</section>
 
 			{/* SECTION 2: ACTIVE SCHEMES */}
-			<section className="py-12 md:py-16 max-w-[1120px] mx-auto px-4 sm:px-6 w-full">
+			<section className="py-12 md:py-16 max-w-[1240px] mx-auto px-4 sm:px-6 w-full">
 				<div className="flex items-center justify-between mb-8">
 					<div>
 						<h2 className="text-2xl font-bold text-primary">طرح‌های تسهیلاتی فعال</h2>
@@ -120,9 +119,9 @@ export default async function HomePage({
 					</Link>
 				</div>
 
-				<div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 					{plans && plans.length > 0 ? (
-						plans.map((plan: any, index: number) => (
+						plans.slice(0, 3).map((plan: any, index: number) => (
 							<PlanCard key={plan._id} plan={plan} index={index} />
 						))
 					) : (
@@ -133,28 +132,40 @@ export default async function HomePage({
 				</div>
 			</section>
 
-			{/* SECTION 3: APPLICATION FORM */}
-			<section
-				id="apply"
-				className="py-12 md:py-16 max-w-[1120px] mx-auto px-4 sm:px-6 w-full"
-			>
-				<div className="text-center mb-8 max-w-xl mx-auto">
-					<h2 className="text-2xl font-bold text-primary mb-2">
-						فرم ثبت درخواست اولیه تسهیلات
-					</h2>
-					<p className="text-sm text-text-muted leading-relaxed">
-						اطلاعات خود را وارد کنید؛ پس از تایید پیامکی، پرونده اعتباری شما تشکیل خواهد
-						شد.
-					</p>
+			{/* SECTION 3: ANNOUNCEMENTS & NEWS */}
+			<section className="py-12 md:py-16 max-w-[1240px] mx-auto px-4 sm:px-6 w-full">
+				<div className="flex items-center justify-between mb-8">
+					<div>
+						<h2 className="text-2xl font-bold text-primary">اطلاعیه‌ها و اخبار</h2>
+						<p className="text-sm text-text-muted mt-1">
+							تازه‌ترین بخشنامه‌ها، زمان‌بندی ثبت‌نام و اخبار رسمی برسام
+						</p>
+					</div>
+					<Link
+						href="/announcements"
+						className="inline-flex items-center gap-1 text-sm font-medium text-secondary hover:underline min-h-[44px]"
+					>
+						<span>همه اطلاعیه‌ها</span>
+						<ArrowLeft className="w-4 h-4" />
+					</Link>
 				</div>
-				<div className="max-w-2xl mx-auto">
-					<ApplicationForm />
+
+				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+					{announcementList && announcementList.length > 0 ? (
+						announcementList.slice(0, 3).map((ann: any) => (
+							<AnnouncementCard key={ann._id} announcement={ann} />
+						))
+					) : (
+						<div className="col-span-full bg-surface rounded-3xl p-8 text-center text-text-muted border border-outline-variant/60">
+							در حال حاضر اطلاعیه جدیدی منتشر نشده است.
+						</div>
+					)}
 				</div>
 			</section>
 
 			{/* SECTION 4: ARTICLES PREVIEW */}
 			{articles && articles.length > 0 && (
-				<section className="py-12 md:py-16 max-w-[1120px] mx-auto px-4 sm:px-6 w-full">
+				<section className="py-12 md:py-16 max-w-[1240px] mx-auto px-4 sm:px-6 w-full">
 					<div className="flex items-center justify-between mb-8">
 						<div>
 							<h2 className="text-2xl font-bold text-primary">

@@ -4,6 +4,7 @@ import {
 	IPlan,
 	PlanCategory,
 	PlanAcceptanceStatus,
+	PLAN_ACCEPTANCE_STATUS_TEXT_MAP,
 } from './plan.model'
 import { CustomError } from '../../common/exceptions/customError'
 import { cleanPayload } from '../../common/tools/object.util'
@@ -22,8 +23,9 @@ export interface CreatePlanDto {
 	maxRepaymentMonths?: number | null
 	repaymentText: string
 	acceptanceStatus?: PlanAcceptanceStatus
-	acceptanceStatusText: string
-	description?: string | null
+	acceptanceStatusText?: string
+	prepaymentText: string
+	guaranteeText: string
 	requiredDocuments?: string[]
 	coverImage?: string | null
 	icon?: string | null
@@ -43,7 +45,8 @@ export interface UpdatePlanDto {
 	repaymentText?: string
 	acceptanceStatus?: PlanAcceptanceStatus
 	acceptanceStatusText?: string
-	description?: string | null
+	prepaymentText?: string
+	guaranteeText?: string
 	requiredDocuments?: string[]
 	coverImage?: string | null
 	icon?: string | null
@@ -86,11 +89,13 @@ export class PlanService {
 		}
 
 		const minMonths =
-			dto.minRepaymentMonths !== undefined && dto.minRepaymentMonths !== null
+			dto.minRepaymentMonths !== undefined &&
+			dto.minRepaymentMonths !== null
 				? Number(dto.minRepaymentMonths)
 				: null
 		const maxMonths =
-			dto.maxRepaymentMonths !== undefined && dto.maxRepaymentMonths !== null
+			dto.maxRepaymentMonths !== undefined &&
+			dto.maxRepaymentMonths !== null
 				? Number(dto.maxRepaymentMonths)
 				: null
 
@@ -108,6 +113,11 @@ export class PlanService {
 			)
 		}
 
+		const acceptanceStatus = dto.acceptanceStatus || 'ACCEPTING'
+		const acceptanceStatusText =
+			dto.acceptanceStatusText ||
+			PLAN_ACCEPTANCE_STATUS_TEXT_MAP[acceptanceStatus]
+
 		const plan = await PlanModel.create({
 			title: dto.title,
 			slug,
@@ -118,9 +128,10 @@ export class PlanService {
 			minRepaymentMonths: minMonths,
 			maxRepaymentMonths: maxMonths,
 			repaymentText: dto.repaymentText,
-			acceptanceStatus: dto.acceptanceStatus || 'ACCEPTING',
-			acceptanceStatusText: dto.acceptanceStatusText,
-			description: dto.description ?? null,
+			acceptanceStatus,
+			acceptanceStatusText,
+			prepaymentText: dto.prepaymentText || 'مطابق ضوابط اعتبارسنجی',
+			guaranteeText: dto.guaranteeText || 'مطابق ضوابط اعتبارسنجی',
 			requiredDocuments: dto.requiredDocuments || [],
 			coverImage: dto.coverImage ?? null,
 			icon: dto.icon ?? null,
@@ -201,6 +212,23 @@ export class PlanService {
 			)
 		}
 
+		const acceptanceStatus = dto.acceptanceStatus
+		let acceptanceStatusText = dto.acceptanceStatusText
+		if (acceptanceStatus && !acceptanceStatusText) {
+			acceptanceStatusText =
+				PLAN_ACCEPTANCE_STATUS_TEXT_MAP[acceptanceStatus]
+		}
+
+		const prepaymentText =
+			dto.prepaymentText !== undefined
+				? dto.prepaymentText.trim()
+				: existingPlan.prepaymentText || 'مطابق ضوابط اعتبارسنجی'
+
+		const guaranteeText =
+			dto.guaranteeText !== undefined
+				? dto.guaranteeText.trim()
+				: existingPlan.guaranteeText || 'مطابق ضوابط اعتبارسنجی'
+
 		const payload = cleanPayload({
 			title: dto.title,
 			slug: dto.slug?.toLowerCase().trim(),
@@ -224,9 +252,10 @@ export class PlanService {
 						: Number(dto.maxRepaymentMonths)
 					: undefined,
 			repaymentText: dto.repaymentText,
-			acceptanceStatus: dto.acceptanceStatus,
-			acceptanceStatusText: dto.acceptanceStatusText,
-			description: dto.description,
+			acceptanceStatus,
+			acceptanceStatusText,
+			prepaymentText,
+			guaranteeText,
 			requiredDocuments: dto.requiredDocuments,
 			coverImage: dto.coverImage,
 			icon: dto.icon,

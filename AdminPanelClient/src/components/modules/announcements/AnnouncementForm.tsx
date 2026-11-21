@@ -46,6 +46,11 @@ export function AnnouncementForm({ announcement }: AnnouncementFormProps) {
 				...prev,
 				[name]: (e.target as HTMLInputElement).checked,
 			}))
+		} else if (name === 'slug') {
+			setFormData((prev) => ({
+				...prev,
+				slug: value.replace(/\s+/g, '-'),
+			}))
 		} else {
 			setFormData((prev) => ({
 				...prev,

@@ -6,10 +6,12 @@ import { usePathname } from 'next/navigation'
 import { Menu, X, Landmark } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { motion, AnimatePresence } from 'motion/react'
+import { useApplicationModal } from '@/context/ApplicationModalContext'
 
 export function Navbar() {
 	const [isOpen, setIsOpen] = React.useState(false)
 	const pathname = usePathname()
+	const { openModal } = useApplicationModal()
 
 	const navLinks = [
 		{ href: '/', label: 'صفحه اصلی' },
@@ -42,9 +44,11 @@ export function Navbar() {
 			<div className="max-w-[1120px] mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
 				{/* Brand Logo & Name */}
 				<Link href="/" className="flex items-center gap-3 select-none">
-					<div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-sm">
-						<Landmark className="w-5 h-5 text-secondary" />
-					</div>
+					<img
+						src="/logo.jpg"
+						alt="لوگوی برسام بازرگان ایرانیان"
+						className="w-10 h-10 rounded-xl object-cover shadow-xs border border-outline-variant/60"
+					/>
 					<div className="flex flex-col">
 						<span className="font-extrabold text-base sm:text-lg text-primary tracking-tight">
 							برسام بازرگان ایرانیان
@@ -77,11 +81,14 @@ export function Navbar() {
 
 				{/* Actions: Direct CTA Pill Button & Mobile Hamburger */}
 				<div className="flex items-center gap-3">
-					<Link href="/#apply" className="hidden sm:inline-flex">
-						<Button size="md" variant="primary">
-							ثبت درخواست تسهیلات
-						</Button>
-					</Link>
+					<Button
+						size="md"
+						variant="primary"
+						onClick={() => openModal()}
+						className="hidden sm:inline-flex"
+					>
+						ثبت درخواست تسهیلات
+					</Button>
 
 					<button
 						onClick={() => setIsOpen(!isOpen)}
@@ -129,15 +136,17 @@ export function Navbar() {
 									</Link>
 								))}
 								<div className="pt-2">
-									<Link
-										href="/#apply"
-										onClick={() => setIsOpen(false)}
+									<Button
 										className="w-full"
+										size="lg"
+										variant="primary"
+										onClick={() => {
+											setIsOpen(false)
+											openModal()
+										}}
 									>
-										<Button className="w-full" size="lg" variant="primary">
-											ثبت درخواست تسهیلات
-										</Button>
-									</Link>
+										ثبت درخواست تسهیلات
+									</Button>
 								</div>
 							</div>
 						</motion.div>

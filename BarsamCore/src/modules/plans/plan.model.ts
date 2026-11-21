@@ -18,6 +18,15 @@ export const PLAN_ACCEPTANCE_STATUSES: PlanAcceptanceStatus[] = [
 	'COMPLETED',
 ]
 
+export const PLAN_ACCEPTANCE_STATUS_TEXT_MAP: Record<
+	PlanAcceptanceStatus,
+	string
+> = {
+	ACCEPTING: 'در حال پذیرش متقاضی',
+	PAUSED: 'توقف موقت پذیرش',
+	COMPLETED: 'تکمیل ظرفیت',
+}
+
 export interface IPlan extends Document {
 	title: string
 	slug: string
@@ -30,7 +39,8 @@ export interface IPlan extends Document {
 	repaymentText: string
 	acceptanceStatus: PlanAcceptanceStatus
 	acceptanceStatusText: string
-	description?: string | null
+	prepaymentText: string
+	guaranteeText: string
 	requiredDocuments: string[]
 	coverImage?: string | null
 	icon?: string | null
@@ -101,9 +111,17 @@ const PlanSchema = new Schema<IPlan>(
 			required: true,
 			trim: true,
 		},
-		description: {
+		prepaymentText: {
 			type: String,
-			default: null,
+			required: true,
+			default: 'مطابق ضوابط اعتبارسنجی',
+			trim: true,
+		},
+		guaranteeText: {
+			type: String,
+			required: true,
+			default: 'مطابق ضوابط اعتبارسنجی',
+			trim: true,
 		},
 		requiredDocuments: {
 			type: [String],

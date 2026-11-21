@@ -2,7 +2,8 @@ import { serverFetch } from '@/lib/api-client'
 import { constructMetadata } from '@/lib/seo'
 import { JsonLd } from '@/components/common/JsonLd'
 import { formatJalaliDate } from '@/lib/utils'
-import { Bell, Pin, Calendar } from 'lucide-react'
+import { AnnouncementCard } from '@/components/modules/announcements/AnnouncementCard'
+import { ClientPagination } from '@/components/ui/pagination'
 
 export const metadata = constructMetadata({
 	title: 'اطلاعیه‌ها و اخبار رسمی واسپاری و تسهیلات برسام',
@@ -11,8 +12,35 @@ export const metadata = constructMetadata({
 	canonicalUrl: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/announcements`,
 })
 
-export default async function AnnouncementsPage() {
-	const { data: announcements } = await serverFetch<any[]>('/announcements')
+interface PageProps {
+	searchParams?: Promise<{
+		page?: string
+	}>
+}
+
+interface AnnouncementListResponse {
+	announcements: any[]
+	total: number
+	totalPages: number
+	page: number
+}
+
+export default async function AnnouncementsPage({ searchParams }: PageProps) {
+	const params = searchParams ? await searchParams : {}
+	const page = parseInt(params.page || '1', 10)
+	const limit = 8
+
+	const { data, meta } = await serverFetch<AnnouncementListResponse | any[]>(
+		`/announcements?page=${page}&limit=${limit}`,
+	)
+
+	const announcements: any[] = Array.isArray(data)
+		? data
+		: data?.announcements || []
+	const totalPages: number =
+		(meta?.totalPages as number) ||
+		(Array.isArray(data) ? 1 : data?.totalPages || 1)
+
 	const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
 
 	const announcementsSchema = (announcements || []).map((ann) => ({
@@ -64,47 +92,7 @@ export default async function AnnouncementsPage() {
 			<div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 w-full max-w-full">
 				{announcements && announcements.length > 0 ? (
 					announcements.map((ann: any) => (
-						<article
-							key={ann._id}
-							className="bg-surface rounded-3xl p-6 sm:p-8 md:p-9 shadow-[0_10px_30px_-10px_rgba(11,19,43,0.05)] hover:shadow-xl border border-outline-variant/60 hover:border-outline-variant transition-all duration-300 flex flex-col justify-between h-full"
-						>
-							<div className="space-y-4">
-								<div className="flex items-center justify-between gap-3 text-xs sm:text-sm">
-									<div className="flex items-center gap-2">
-										{ann.isPinned && (
-											<span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-secondary-container text-secondary">
-												<Pin className="w-3 h-3" />
-												مهم و فوری
-											</span>
-										)}
-										<span className="flex items-center gap-1 text-xs text-text-muted">
-											<Calendar className="w-3.5 h-3.5 text-secondary" />
-											<span>
-												{formatJalaliDate(
-													ann.publishedAt || ann.createdAt || new Date(),
-												)}
-											</span>
-										</span>
-									</div>
-									{ann.announcementNumber ? (
-										<span className="text-[11px] font-mono text-text-muted bg-canvas px-2.5 py-1 rounded-md border border-outline-variant/60">
-											{ann.announcementNumber}
-										</span>
-									) : (
-										<Bell className="w-4 h-4 text-text-muted" />
-									)}
-								</div>
-
-								<div className="space-y-2">
-									<h3 className="text-xl sm:text-2xl font-bold leading-snug break-words text-[#0B132B]">
-										{ann.title}
-									</h3>
-									<p className="text-xs sm:text-sm text-text-muted leading-relaxed break-words">
-										{ann.summary || ann.content}
-									</p>
-								</div>
-							</div>
-						</article>
+						<AnnouncementCard key={ann._id} announcement={ann} />
 					))
 				) : (
 					<div className="col-span-full bg-surface rounded-2xl sm:rounded-3xl p-6 sm:p-12 text-center text-text-muted border border-outline-variant/60 break-words text-sm sm:text-base">
@@ -112,6 +100,8 @@ export default async function AnnouncementsPage() {
 					</div>
 				)}
 			</div>
+
+			<ClientPagination currentPage={page} totalPages={totalPages} />
 		</div>
 	)
 }

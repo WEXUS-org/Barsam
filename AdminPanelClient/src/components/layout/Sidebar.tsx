@@ -85,9 +85,11 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
 						className="flex items-center gap-3"
 						onClick={onClose}
 					>
-						<div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B132B] text-white shadow-sm font-bold text-lg">
-							ب
-						</div>
+						<img
+							src="/logo.jpg"
+							alt="لوگوی برسام بازرگان"
+							className="h-10 w-10 rounded-xl object-cover shadow-xs border border-gray-100"
+						/>
 						<div>
 							<h1 className="text-sm font-bold text-[#0B132B]">
 								برسام بازرگان

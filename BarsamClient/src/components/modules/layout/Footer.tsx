@@ -1,8 +1,12 @@
+'use client'
+
 import React from 'react'
 import Link from 'next/link'
 import { Landmark, Phone, Mail, MapPin, ShieldCheck } from 'lucide-react'
+import { useApplicationModal } from '@/context/ApplicationModalContext'
 
 export function Footer() {
+	const { openModal } = useApplicationModal()
 	return (
 		<footer className="bg-surface border-t border-outline-variant/60 pt-16 pb-12 mt-20">
 			<div className="max-w-[1120px] mx-auto px-4 sm:px-6">
@@ -10,9 +14,11 @@ export function Footer() {
 					{/* Brand Column */}
 					<div className="space-y-4 md:col-span-1">
 						<div className="flex items-center gap-3">
-							<div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary">
-								<Landmark className="w-5 h-5 text-secondary" />
-							</div>
+							<img
+								src="/logo.jpg"
+								alt="لوگوی برسام بازرگان ایرانیان"
+								className="w-10 h-10 rounded-xl object-cover shadow-xs border border-outline-variant/60"
+							/>
 							<span className="font-extrabold text-lg text-primary">
 								برسام بازرگان ایرانیان
 							</span>
@@ -88,12 +94,13 @@ export function Footer() {
 								</Link>
 							</li>
 							<li>
-								<Link
-									href="/#apply"
-									className="hover:text-primary transition-colors py-1 inline-block"
+								<button
+									type="button"
+									onClick={() => openModal()}
+									className="hover:text-primary transition-colors py-1 inline-block text-start cursor-pointer"
 								>
 									ثبت نام و درخواست اولیه
-								</Link>
+								</button>
 							</li>
 						</ul>
 					</div>

@@ -1,6 +1,7 @@
 'use client'
 
-import React, { useEffect, useCallback } from 'react'
+import React, { useEffect, useCallback, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'motion/react'
 import { X } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -22,6 +23,12 @@ export function Modal({
 	children,
 	maxWidth = 'md',
 }: ModalProps) {
+	const [mounted, setMounted] = useState(false)
+
+	useEffect(() => {
+		setMounted(true)
+	}, [])
+
 	const handleKeyDown = useCallback(
 		(event: KeyboardEvent) => {
 			if (event.key === 'Escape') {
@@ -53,7 +60,9 @@ export function Modal({
 		'2xl': 'sm:max-w-2xl',
 	}
 
-	return (
+	if (!mounted) return null
+
+	return createPortal(
 		<AnimatePresence>
 			{isOpen && (
 				<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
@@ -109,6 +118,7 @@ export function Modal({
 					</motion.div>
 				</div>
 			)}
-		</AnimatePresence>
+		</AnimatePresence>,
+		document.body,
 	)
 }

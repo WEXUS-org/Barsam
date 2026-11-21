@@ -106,7 +106,10 @@ export function ApplicationTable({ applications }: ApplicationTableProps) {
 										{app.phone}
 									</td>
 									<td className="px-5 py-4 text-xs text-gray-600">
-										{app.planTitle || 'سایر طرح‌ها'}
+										{app.planTitle ||
+											(typeof app.planId === 'object' &&
+												app.planId?.title) ||
+											'ثبت‌نام عمومی تسهیلات'}
 									</td>
 									<td className="px-5 py-4 text-xs text-gray-400">
 										{formatJalaliDate(app.createdAt)}
@@ -198,7 +201,10 @@ export function ApplicationTable({ applications }: ApplicationTableProps) {
 										طرح تسهیلاتی:
 									</span>
 									<p className="font-medium text-gray-700 mt-0.5 truncate">
-										{app.planTitle || 'سایر طرح‌ها'}
+										{app.planTitle ||
+											(typeof app.planId === 'object' &&
+												app.planId?.title) ||
+											'ثبت‌نام عمومی تسهیلات'}
 									</p>
 								</div>
 								<div>

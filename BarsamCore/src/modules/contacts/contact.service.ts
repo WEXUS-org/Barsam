@@ -12,6 +12,7 @@ import { logger } from '../../common/tools/logger'
 import { auditLogService } from '../audit-logs/audit-log.service'
 import { redisClient } from '../../common/config/redis'
 import { env } from '../../common/config/env'
+import { smsService } from '../sms/sms.service'
 
 export interface SubmitContactDto {
 	fullName: string
@@ -50,15 +51,29 @@ export class ContactService {
 		dto: SubmitContactDto,
 		context: { ip: string; userAgent: string },
 	): Promise<IContact> {
-		// 1. IP Rate Limiting via Redis
+		// 1. Rate Limiting via Redis (both IP and Phone)
 		const ipLimitKey = `contact:ratelimit:ip:${context.ip}`
-		const currentCountStr = await redisClient.get(ipLimitKey)
-		const currentCount = Number(currentCountStr || 0)
+		const phoneLimitKey = `contact:ratelimit:phone:${dto.phone}`
 
-		if (currentCount >= env.CONTACT_DAILY_LIMIT_PER_IP) {
+		const [currentIpCountStr, currentPhoneCountStr] = await Promise.all([
+			redisClient.get(ipLimitKey),
+			redisClient.get(phoneLimitKey),
+		])
+
+		const currentIpCount = Number(currentIpCountStr || 0)
+		const currentPhoneCount = Number(currentPhoneCountStr || 0)
+
+		if (currentIpCount >= env.CONTACT_DAILY_LIMIT_PER_IP) {
 			throw new CustomError(
 				429,
 				'Daily contact message submission limit exceeded for this IP address.',
+			)
+		}
+
+		if (currentPhoneCount >= env.CONTACT_DAILY_LIMIT_PER_PHONE) {
+			throw new CustomError(
+				429,
+				'Daily contact message submission limit exceeded for this phone number.',
 			)
 		}
 
@@ -73,10 +88,37 @@ export class ContactService {
 			userAgent: context.userAgent,
 		})
 
-		// 3. Increment Rate Limit Counter in Redis
-		const newCount = await redisClient.incr(ipLimitKey)
-		if (newCount === 1) {
+		// 3. Increment Rate Limit Counters in Redis
+		const [newIpCount, newPhoneCount] = await Promise.all([
+			redisClient.incr(ipLimitKey),
+			redisClient.incr(phoneLimitKey),
+		])
+
+		if (newIpCount === 1) {
 			await redisClient.expire(ipLimitKey, 86400)
+		}
+		if (newPhoneCount === 1) {
+			await redisClient.expire(phoneLimitKey, 86400)
+		}
+
+		// 4. Dispatch Confirmation SMS (Non-blocking / resilient)
+		try {
+			await smsService.sendSingleSms({
+				provider: env.SMS_PROVIDER,
+				mobile: dto.phone,
+				templateId: env.SMS_CONTACT_CONFIRM_TEMPLATE_ID,
+				parameters: [
+					{
+						name: 'NAME',
+						value: dto.fullName,
+					},
+				],
+			})
+		} catch (smsError: any) {
+			logger.warn(
+				`Failed to dispatch contact confirmation SMS to ${dto.phone}: ${smsError?.message || smsError}`,
+				'ContactService',
+			)
 		}
 
 		logger.info('Contact message submitted', 'ContactService', {

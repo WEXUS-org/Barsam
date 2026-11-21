@@ -13,6 +13,7 @@ export function ContactForm() {
 	const [phone, setPhone] = React.useState('')
 	const [subject, setSubject] = React.useState('leasing-plans')
 	const [message, setMessage] = React.useState('')
+	const [honeypot, setHoneypot] = React.useState('')
 	const [isSubmitting, setIsSubmitting] = React.useState(false)
 	const [errors, setErrors] = React.useState<Record<string, boolean>>({})
 
@@ -46,6 +47,7 @@ export function ContactForm() {
 		formData.append('phone', cleanPhone)
 		formData.append('subject', subject)
 		formData.append('message', message.trim())
+		formData.append('website_hp', honeypot)
 
 		const result = await submitContactAction(null, formData)
 		setIsSubmitting(false)
@@ -57,6 +59,7 @@ export function ContactForm() {
 			setFullName('')
 			setPhone('')
 			setMessage('')
+			setHoneypot('')
 		} else {
 			toast.error(
 				'خطا در ثبت پیام. لطفاً صحت اطلاعات وارد شده را بررسی نموده و مجدداً تلاش فرمایید.',
@@ -65,10 +68,29 @@ export function ContactForm() {
 	}
 
 	return (
-		<div className="bg-surface rounded-3xl p-6 sm:p-10 shadow-sm border border-outline-variant/60">
-			<h2 className="text-xl font-bold text-primary mb-6">ارسال پیام یا درخواست مشاوره</h2>
+		<div className="bg-surface rounded-3xl p-6 sm:p-10 shadow-sm border border-outline-variant/60 h-full flex flex-col justify-between">
+			<div>
+				<h2 className="text-xl font-bold text-primary mb-6">ارسال پیام یا درخواست مشاوره</h2>
 
-			<form onSubmit={handleSubmit} noValidate className="space-y-4">
+				<form onSubmit={handleSubmit} noValidate className="space-y-4">
+				{/* Invisible honeypot field for anti-spam bot trap */}
+				<div
+					className="opacity-0 absolute -z-50 select-none pointer-events-none h-0 w-0 overflow-hidden"
+					aria-hidden="true"
+					tabIndex={-1}
+				>
+					<label htmlFor="website_hp">Do not fill this field</label>
+					<input
+						type="text"
+						id="website_hp"
+						name="website_hp"
+						value={honeypot}
+						onChange={(e) => setHoneypot(e.target.value)}
+						tabIndex={-1}
+						autoComplete="off"
+					/>
+				</div>
+
 				<div className="space-y-1.5">
 					<label className="block text-sm font-medium text-primary">
 						نام و نام خانوادگی
@@ -141,6 +163,7 @@ export function ContactForm() {
 					ارسال پیام به کارشناسان
 				</Button>
 			</form>
+			</div>
 		</div>
 	)
 }

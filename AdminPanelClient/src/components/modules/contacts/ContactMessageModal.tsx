@@ -22,6 +22,15 @@ const statusOptions: { value: ContactStatus; label: string }[] = [
 	{ value: 'CLOSED', label: 'بسته شده' },
 ]
 
+const subjectLabels: Record<string, string> = {
+	'leasing-plans': 'طرح‌های تسهیلاتی',
+	tracking: 'پیگیری پرونده',
+	partnership: 'همکاری تجاری',
+	collaboration: 'همکاری تجاری',
+	complaints: 'شکایات و انتقادات',
+	other: 'سایر موضوعات',
+}
+
 export function ContactMessageModal({
 	contact,
 	isOpen,
@@ -80,7 +89,10 @@ export function ContactMessageModal({
 					</div>
 
 					<div className="flex items-center justify-between text-[11px] text-gray-400 px-1">
-						<span>موضوع: {contact.subject}</span>
+						<span>
+							موضوع:{' '}
+							{subjectLabels[contact.subject] || contact.subject}
+						</span>
 						<span>
 							تاریخ: {formatJalaliDateTime(contact.createdAt)}
 						</span>

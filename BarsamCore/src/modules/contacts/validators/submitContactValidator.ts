@@ -31,4 +31,13 @@ export const submitContactValidator: ValidationChain[] = [
 		.withMessage('Message is required.')
 		.isLength({ min: 5, max: 2000 })
 		.withMessage('Message must be between 5 and 2000 characters.'),
+
+	body('website_hp')
+		.optional()
+		.custom((val) => {
+			if (val && String(val).trim() !== '') {
+				throw new Error('Spam bot activity detected.')
+			}
+			return true
+		}),
 ]

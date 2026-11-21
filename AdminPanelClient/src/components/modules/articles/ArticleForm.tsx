@@ -1,16 +1,18 @@
 'use client'
 
-import React, { useState, useActionState, useEffect } from 'react'
+import React, { useState, useActionState, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import {
 	createArticleAction,
 	updateArticleAction,
 } from '@/actions/article.actions'
+import { getPresignedUploadUrlAction } from '@/actions/media.actions'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
+import { RichTextEditor } from './RichTextEditor'
 import { toast } from 'sonner'
 import Link from 'next/link'
-import { ArrowRight, Eye, Code2 } from 'lucide-react'
+import { ArrowRight, Upload, Trash2, Loader2 } from 'lucide-react'
 import { IArticle } from '@/types/domain'
 
 interface ArticleFormProps {
@@ -19,7 +21,6 @@ interface ArticleFormProps {
 
 export function ArticleForm({ article }: ArticleFormProps) {
 	const router = useRouter()
-	const [activeTab, setActiveTab] = useState<'editor' | 'preview'>('editor')
 	const [content, setContent] = useState(article?.content || '')
 
 	const boundAction = article
@@ -39,6 +40,71 @@ export function ArticleForm({ article }: ArticleFormProps) {
 		isPublished: article?.isPublished ?? true,
 	})
 
+	const coverFileInputRef = useRef<HTMLInputElement>(null)
+	const [isUploadingCover, setIsUploadingCover] = useState(false)
+	const [showManualCoverUrl, setShowManualCoverUrl] = useState(false)
+
+	const handleCoverFileUpload = async (
+		e: React.ChangeEvent<HTMLInputElement>,
+	) => {
+		const file = e.target.files?.[0]
+		if (!file) return
+
+		if (!file.type.startsWith('image/')) {
+			toast.error('لطفاً فقط فایل تصویر انتخاب فرمایید.')
+			return
+		}
+
+		if (file.size > 10 * 1024 * 1024) {
+			toast.error('حداکثر حجم فایل تصویر ۱۰ مگابایت است.')
+			return
+		}
+
+		setIsUploadingCover(true)
+		try {
+			const res = await getPresignedUploadUrlAction(
+				file.name,
+				file.type,
+				file.size,
+			)
+
+			if (!res.success || !res.data) {
+				toast.error(res.message || 'خطا در دریافت نشانی بارگذاری تصویر.')
+				setIsUploadingCover(false)
+				return
+			}
+
+			const { uploadUrl, publicUrl } = res.data
+
+			const uploadRes = await fetch(uploadUrl, {
+				method: 'PUT',
+				body: file,
+				headers: {
+					'Content-Type': file.type,
+				},
+			})
+
+			if (!uploadRes.ok) {
+				toast.error('بارگذاری به ذخیره‌ساز ابری با خطا مواجه شد.')
+				setIsUploadingCover(false)
+				return
+			}
+
+			setFormData((prev) => ({
+				...prev,
+				coverImage: publicUrl,
+			}))
+			toast.success('تصویر شاخص مقاله با موفقیت بارگذاری شد.')
+		} catch (err) {
+			toast.error('خطای شبکه در بارگذاری تصویر شاخص.')
+		} finally {
+			setIsUploadingCover(false)
+			if (coverFileInputRef.current) {
+				coverFileInputRef.current.value = ''
+			}
+		}
+	}
+
 	const handleChange = (
 		e: React.ChangeEvent<
 			HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
@@ -49,6 +115,11 @@ export function ArticleForm({ article }: ArticleFormProps) {
 			setFormData((prev) => ({
 				...prev,
 				[name]: (e.target as HTMLInputElement).checked,
+			}))
+		} else if (name === 'slug') {
+			setFormData((prev) => ({
+				...prev,
+				slug: value.replace(/\s+/g, '-'),
 			}))
 		} else {
 			setFormData((prev) => ({
@@ -148,17 +219,149 @@ export function ArticleForm({ article }: ArticleFormProps) {
 						/>
 					</div>
 
-					<div>
+					<div className="sm:col-span-2">
 						<label className="mb-1.5 block text-xs font-semibold text-gray-700">
-							آدرس تصویر شاخص (URL)
+							تصویر شاخص مقاله
 						</label>
-						<Input
+						<input
+							type="hidden"
 							name="coverImage"
-							dir="ltr"
 							value={formData.coverImage}
-							onChange={handleChange}
-							placeholder="https://example.com/cover.jpg"
 						/>
+						<input
+							type="file"
+							ref={coverFileInputRef}
+							onChange={handleCoverFileUpload}
+							accept="image/png,image/jpeg,image/webp,image/svg+xml"
+							className="hidden"
+						/>
+
+						{formData.coverImage ? (
+							<div className="relative overflow-hidden rounded-2xl border border-gray-200 bg-gray-50/70 p-4 transition">
+								<div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+									<div className="relative h-28 w-44 shrink-0 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xs">
+										<img
+											src={formData.coverImage}
+											alt="پیش‌نمایش تصویر شاخص مقاله"
+											className="h-full w-full object-cover"
+										/>
+									</div>
+									<div className="flex-1 min-w-0 space-y-1.5">
+										<div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
+											<span className="inline-block h-2 w-2 rounded-full bg-emerald-500" />
+											<span>تصویر شاخص با موفقیت بارگذاری گردید</span>
+										</div>
+										<p
+											className="text-[11px] text-gray-500 truncate font-mono"
+											dir="ltr"
+										>
+											{formData.coverImage}
+										</p>
+										<div className="flex flex-wrap items-center gap-2 pt-1.5">
+											<button
+												type="button"
+												onClick={(e) => {
+													e.preventDefault()
+													e.stopPropagation()
+													coverFileInputRef.current?.click()
+												}}
+												disabled={isUploadingCover}
+												className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 shadow-xs hover:bg-gray-50 transition"
+											>
+												{isUploadingCover ? (
+													<Loader2 className="h-3.5 w-3.5 animate-spin" />
+												) : (
+													<Upload className="h-3.5 w-3.5 text-gray-500" />
+												)}
+												<span>تغییر تصویر شاخص</span>
+											</button>
+											<button
+												type="button"
+												onClick={(e) => {
+													e.preventDefault()
+													e.stopPropagation()
+													setFormData((prev) => ({
+														...prev,
+														coverImage: '',
+													}))
+												}}
+												className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-medium text-red-700 shadow-xs hover:bg-red-100 transition"
+											>
+												<Trash2 className="h-3.5 w-3.5" />
+												<span>حذف تصویر</span>
+											</button>
+										</div>
+									</div>
+								</div>
+							</div>
+						) : (
+							<div
+								onClick={(e) => {
+									e.preventDefault()
+									e.stopPropagation()
+									if (!isUploadingCover) {
+										coverFileInputRef.current?.click()
+									}
+								}}
+								className="group relative flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gray-200 bg-gray-50/60 p-6 text-center cursor-pointer hover:border-gray-400 hover:bg-gray-50 transition"
+							>
+								{isUploadingCover ? (
+									<div className="flex flex-col items-center gap-2 py-3">
+										<Loader2 className="h-8 w-8 animate-spin text-[#0B132B]" />
+										<p className="text-xs font-medium text-gray-700">
+											در حال بارگذاری تصویر در ذخیره‌ساز ابری...
+										</p>
+									</div>
+								) : (
+									<div className="flex flex-col items-center gap-2">
+										<div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white border border-gray-200 text-gray-600 shadow-xs group-hover:scale-105 transition">
+											<Upload className="h-6 w-6 text-gray-600" />
+										</div>
+										<div>
+											<p className="text-xs font-semibold text-gray-800">
+												انتخاب و بارگذاری تصویر شاخص از دستگاه
+											</p>
+											<p className="text-[11px] text-gray-400 mt-1">
+												فرمت‌های مجاز: PNG, JPG, WebP تا سقف ۱۰ مگابایت
+											</p>
+										</div>
+									</div>
+								)}
+							</div>
+						)}
+
+						<div className="mt-2 flex items-center justify-between">
+							<button
+								type="button"
+								onClick={(e) => {
+									e.preventDefault()
+									e.stopPropagation()
+									setShowManualCoverUrl((prev) => !prev)
+								}}
+								className="text-[11px] text-gray-500 hover:text-gray-800 underline transition"
+							>
+								{showManualCoverUrl
+									? 'بستن تنظیم مستقیم URL'
+									: 'یا تنظیم مستقیم آدرس اینترنتی تصویر'}
+							</button>
+						</div>
+
+						{showManualCoverUrl && (
+							<div className="mt-2 rounded-xl border border-gray-200 bg-white p-3">
+								<Input
+									name="coverImageUrlInput"
+									dir="ltr"
+									value={formData.coverImage}
+									onChange={(e) =>
+										setFormData((prev) => ({
+											...prev,
+											coverImage: e.target.value,
+										}))
+									}
+									placeholder="https://example.com/cover.jpg"
+								/>
+							</div>
+						)}
 					</div>
 
 					<div>
@@ -201,57 +404,16 @@ export function ArticleForm({ article }: ArticleFormProps) {
 						</label>
 					</div>
 
-					{/* Markdown / Text Content with Preview Tabs */}
+					{/* Rich Text Content with WYSIWYG & Image Upload */}
 					<div className="sm:col-span-2 space-y-2">
-						<div className="flex items-center justify-between border-b border-gray-100 pb-2">
-							<label className="block text-xs font-semibold text-gray-700">
-								متن اصلی مقاله
-							</label>
-							<div className="flex items-center gap-1 bg-gray-100 p-0.5 rounded-lg text-xs">
-								<button
-									type="button"
-									onClick={() => setActiveTab('editor')}
-									className={`flex items-center gap-1 min-h-[44px] px-3 rounded-md transition ${
-										activeTab === 'editor'
-											? 'bg-white font-bold text-[#0B132B] shadow-sm'
-											: 'text-gray-500 hover:text-gray-900'
-									}`}
-								>
-									<Code2 className="h-3.5 w-3.5" />
-									<span>ویرایشگر</span>
-								</button>
-								<button
-									type="button"
-									onClick={() => setActiveTab('preview')}
-									className={`flex items-center gap-1 min-h-[44px] px-3 rounded-md transition ${
-										activeTab === 'preview'
-											? 'bg-white font-bold text-[#0B132B] shadow-sm'
-											: 'text-gray-500 hover:text-gray-900'
-									}`}
-								>
-									<Eye className="h-3.5 w-3.5" />
-									<span>پیش‌نمایش زنده</span>
-								</button>
-							</div>
-						</div>
-
-						<textarea
-							name="content"
-							rows={12}
+						<label className="block text-xs font-semibold text-gray-700">
+							محتوای اصلی مقاله (همراه با قابلیت درج تصویر، تیتر و پیوند)
+						</label>
+						<RichTextEditor
 							value={content}
-							onChange={(e) => setContent(e.target.value)}
-							placeholder="متن مقاله را اینجا وارد نمایید (پشتیبانی از ساختار پاراگراف و نشانه‌گذاری)..."
-							className={`w-full rounded-2xl border border-gray-200 bg-white p-4 text-xs text-[#0B132B] placeholder:text-gray-400 focus:border-[#0B132B] focus:outline-none focus:ring-2 focus:ring-[#0B132B]/10 leading-relaxed font-sans ${
-								activeTab === 'editor' ? 'block' : 'hidden'
-							}`}
-							required
+							onChange={setContent}
+							name="content"
 						/>
-						{activeTab === 'preview' && (
-							<div className="min-h-[280px] rounded-2xl border border-gray-100 bg-[#F8FAFC] p-6 text-xs text-gray-800 leading-relaxed whitespace-pre-wrap">
-								{content ||
-									'متنی برای پیش‌نمایش وارد نشده است.'}
-							</div>
-						)}
 					</div>
 				</div>
 

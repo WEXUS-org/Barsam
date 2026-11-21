@@ -50,6 +50,11 @@ export function constructMetadata({
 					description,
 					images: [image],
 				},
+		icons: {
+			icon: '/logo.jpg',
+			shortcut: '/logo.jpg',
+			apple: '/logo.jpg',
+		},
 		robots: noIndex
 			? {
 					index: false,

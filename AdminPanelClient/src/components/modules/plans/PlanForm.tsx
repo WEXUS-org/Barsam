@@ -40,10 +40,13 @@ export function PlanForm({ plan }: PlanFormProps) {
 				? plan.maxRepaymentMonths.toString()
 				: '',
 		repaymentText: plan?.repaymentText || '',
+		prepaymentText:
+			plan?.prepaymentText || (plan ? 'مطابق ضوابط اعتبارسنجی' : ''),
+		guaranteeText:
+			plan?.guaranteeText || (plan ? 'مطابق ضوابط اعتبارسنجی' : ''),
 		priority: (plan?.priority ?? 0).toString(),
 		isActive: plan?.isActive ?? true,
 		requiredDocuments: plan?.requiredDocuments?.join('\n') || '',
-		description: plan?.description || '',
 	})
 
 	const handleChange = (
@@ -56,6 +59,11 @@ export function PlanForm({ plan }: PlanFormProps) {
 			setFormData((prev) => ({
 				...prev,
 				[name]: (e.target as HTMLInputElement).checked,
+			}))
+		} else if (name === 'slug') {
+			setFormData((prev) => ({
+				...prev,
+				slug: value.replace(/\s+/g, '-'),
 			}))
 		} else {
 			setFormData((prev) => ({
@@ -228,11 +236,6 @@ export function PlanForm({ plan }: PlanFormProps) {
 							placeholder="مثال: ۱۲"
 							hasError={!!state?.errors?.minRepaymentMonths}
 						/>
-						{state?.errors?.minRepaymentMonths && (
-							<p className="mt-1 text-xs text-red-500">
-								{state.errors.minRepaymentMonths[0]}
-							</p>
-						)}
 					</div>
 
 					<div>
@@ -251,14 +254,9 @@ export function PlanForm({ plan }: PlanFormProps) {
 							placeholder="مثال: ۳۶"
 							hasError={!!state?.errors?.maxRepaymentMonths}
 						/>
-						{state?.errors?.maxRepaymentMonths && (
-							<p className="mt-1 text-xs text-red-500">
-								{state.errors.maxRepaymentMonths[0]}
-							</p>
-						)}
 					</div>
 
-					<div className="sm:col-span-2">
+					<div>
 						<label className="mb-1.5 block text-xs font-semibold text-gray-700">
 							نمایش متنی شرایط بازپرداخت
 						</label>
@@ -268,6 +266,34 @@ export function PlanForm({ plan }: PlanFormProps) {
 							onChange={handleChange}
 							placeholder="۱۲ الی ۳۶ ماهه با اقساط منعطف"
 							hasError={!!state?.errors?.repaymentText}
+							required
+						/>
+					</div>
+
+					<div>
+						<label className="mb-1.5 block text-xs font-semibold text-gray-700">
+							پیش‌پرداخت / کارمزد
+						</label>
+						<Input
+							name="prepaymentText"
+							value={formData.prepaymentText}
+							onChange={handleChange}
+							placeholder="مثال: حداقل ۴۰ درصد ارزش خودرو یا طبق مصوبه"
+							hasError={!!state?.errors?.prepaymentText}
+							required
+						/>
+					</div>
+
+					<div>
+						<label className="mb-1.5 block text-xs font-semibold text-gray-700">
+							نوع ضمانت
+						</label>
+						<Input
+							name="guaranteeText"
+							value={formData.guaranteeText}
+							onChange={handleChange}
+							placeholder="مثال: چک صیادی بنفش + اعتبارسنجی بانکی"
+							hasError={!!state?.errors?.guaranteeText}
 							required
 						/>
 					</div>
@@ -309,20 +335,6 @@ export function PlanForm({ plan }: PlanFormProps) {
 							value={formData.requiredDocuments}
 							onChange={handleChange}
 							placeholder="تصویر کارت ملی&#10;گواهی اشتغال به کار&#10;پرینت حساب بانکی ۳ ماهه"
-							className="block w-full rounded-xl border border-gray-200 bg-white p-3 text-xs text-[#0B132B] placeholder:text-gray-400 focus:border-[#0B132B] focus:outline-none focus:ring-2 focus:ring-[#0B132B]/10"
-						/>
-					</div>
-
-					<div className="sm:col-span-2">
-						<label className="mb-1.5 block text-xs font-semibold text-gray-700">
-							توضیحات تکمیلی طرح
-						</label>
-						<textarea
-							name="description"
-							rows={4}
-							value={formData.description}
-							onChange={handleChange}
-							placeholder="توضیحات و شرایط اختصاصی اعطای تسهیلات..."
 							className="block w-full rounded-xl border border-gray-200 bg-white p-3 text-xs text-[#0B132B] placeholder:text-gray-400 focus:border-[#0B132B] focus:outline-none focus:ring-2 focus:ring-[#0B132B]/10"
 						/>
 					</div>

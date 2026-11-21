@@ -2,6 +2,7 @@ import { serverFetch } from '@/lib/api-client'
 import { constructMetadata } from '@/lib/seo'
 import { JsonLd } from '@/components/common/JsonLd'
 import { ArticleCard } from '@/components/modules/articles/ArticleCard'
+import { ClientPagination } from '@/components/ui/pagination'
 
 export const metadata = constructMetadata({
 	title: 'مقالات و راهنمای جامع تسهیلات و لیزینگ خودرو',
@@ -10,15 +11,40 @@ export const metadata = constructMetadata({
 	canonicalUrl: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/articles`,
 })
 
-export default async function ArticlesPage() {
-	const { data: articles } = await serverFetch<any[]>('/articles')
+interface PageProps {
+	searchParams?: Promise<{
+		page?: string
+	}>
+}
+
+interface ArticleListResponse {
+	articles: any[]
+	total: number
+	totalPages: number
+	page: number
+}
+
+export default async function ArticlesPage({ searchParams }: PageProps) {
+	const params = searchParams ? await searchParams : {}
+	const page = parseInt(params.page || '1', 10)
+	const limit = 9
+
+	const { data, meta } = await serverFetch<ArticleListResponse | any[]>(
+		`/articles?page=${page}&limit=${limit}`,
+	)
+
+	const articles: any[] = Array.isArray(data) ? data : data?.articles || []
+	const totalPages: number =
+		(meta?.totalPages as number) ||
+		(Array.isArray(data) ? 1 : data?.totalPages || 1)
+
 	const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
 
 	const articlesSchema = (articles || []).map((art) => ({
 		'@context': 'https://schema.org',
 		'@type': 'Article',
 		headline: art.title,
-		description: art.summary,
+		description: art.excerpt || art.summary,
 		url: `${appUrl}/articles/${art.slug || art._id}`,
 		publisher: {
 			'@type': 'Organization',
@@ -69,6 +95,8 @@ export default async function ArticlesPage() {
 					</div>
 				)}
 			</div>
+
+			<ClientPagination currentPage={page} totalPages={totalPages} />
 		</div>
 	)
 }

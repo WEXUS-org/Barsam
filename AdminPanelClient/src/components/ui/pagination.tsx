@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react'
+import { useRouter, useSearchParams, usePathname } from 'next/navigation'
 import { ChevronRight, ChevronLeft } from 'lucide-react'
 import { toPersianDigits } from '@/lib/utils'
 
@@ -105,5 +106,35 @@ export function Pagination({
 				</div>
 			</div>
 		</div>
+	)
+}
+
+export interface AdminPaginationProps {
+	currentPage: number
+	totalPages: number
+}
+
+export function AdminPagination({
+	currentPage,
+	totalPages,
+}: AdminPaginationProps) {
+	const router = useRouter()
+	const pathname = usePathname()
+	const searchParams = useSearchParams()
+
+	const handlePageChange = (page: number) => {
+		const params = new URLSearchParams(
+			searchParams ? searchParams.toString() : '',
+		)
+		params.set('page', String(page))
+		router.push(`${pathname}?${params.toString()}`)
+	}
+
+	return (
+		<Pagination
+			currentPage={currentPage}
+			totalPages={totalPages}
+			onPageChange={handlePageChange}
+		/>
 	)
 }

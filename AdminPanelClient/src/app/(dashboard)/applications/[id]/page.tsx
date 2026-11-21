@@ -4,7 +4,7 @@ import { serverFetch } from '@/lib/api-client'
 import { constructMetadata } from '@/lib/seo'
 import { IApplication, ApplicationStatus } from '@/types/domain'
 import { Badge } from '@/components/ui/badge'
-import { formatJalaliDate, formatJalaliDateTime } from '@/lib/utils'
+import { formatJalaliDate, formatJalaliDateTime, formatPrice } from '@/lib/utils'
 import {
 	ChevronRight,
 	User,
@@ -57,6 +57,11 @@ export default async function ApplicationDetailPage({ params }: PageProps) {
 		label: application.status,
 		variant: 'default',
 	}
+
+	const displayPlanTitle =
+		application.planTitle ||
+		(typeof application.planId === 'object' && application.planId?.title) ||
+		'ثبت‌نام عمومی تسهیلات'
 
 	return (
 		<div className="space-y-6">
@@ -114,7 +119,7 @@ export default async function ApplicationDetailPage({ params }: PageProps) {
 					<div className="flex items-center gap-2 border-b border-gray-100 pb-3">
 						<User className="h-5 w-5 text-gray-400" />
 						<h3 className="font-bold text-sm text-[#0B132B]">
-							مشخصات هویتی متقاضی
+							مشخصات هویتی و درخواست تسهیلات
 						</h3>
 					</div>
 
@@ -147,14 +152,34 @@ export default async function ApplicationDetailPage({ params }: PageProps) {
 								{application.nationalId || 'ثبت نشده'}
 							</span>
 						</div>
-						<div className="flex items-center justify-between py-1">
+						<div className="flex items-center justify-between py-1 border-b border-gray-50">
 							<span className="text-gray-500">
 								طرح تسهیلاتی درخواستی:
 							</span>
 							<span className="font-semibold text-gray-900">
-								{application.planTitle || 'سایر طرح‌ها'}
+								{displayPlanTitle}
 							</span>
 						</div>
+						{application.requestedAmount != null && (
+							<div className="flex items-center justify-between py-1 border-b border-gray-50">
+								<span className="text-gray-500">
+									مبلغ تسهیلات درخواستی:
+								</span>
+								<span className="font-semibold text-emerald-700">
+									{formatPrice(application.requestedAmount)} تومان
+								</span>
+							</div>
+						)}
+						{application.vehicleDetails && (
+							<div className="flex items-start justify-between gap-4 py-1.5">
+								<span className="text-gray-500 shrink-0">
+									مشخصات خودرو / تجهیزات:
+								</span>
+								<span className="font-semibold text-gray-900 text-end break-words max-w-[65%]">
+									{application.vehicleDetails}
+								</span>
+							</div>
+						)}
 					</div>
 				</div>
 

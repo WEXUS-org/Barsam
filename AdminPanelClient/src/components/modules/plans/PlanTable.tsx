@@ -17,6 +17,52 @@ const categoryLabels: Record<string, string> = {
 	OTHER: 'طرح‌های اختصاصی',
 }
 
+function getAcceptanceBadge(plan: IPlan) {
+	const status = plan.acceptanceStatus
+	let text = plan.acceptanceStatusText
+
+	if (status === 'COMPLETED') {
+		if (
+			!text ||
+			text === 'COMPLETED' ||
+			text === 'ACCEPTING' ||
+			text === 'Accepting Applications' ||
+			text === 'در حال پذیرش متقاضی'
+		) {
+			text = 'تکمیل ظرفیت'
+		}
+		return (
+			<span className="inline-flex rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-700">
+				{text}
+			</span>
+		)
+	}
+	if (status === 'PAUSED') {
+		if (
+			!text ||
+			text === 'PAUSED' ||
+			text === 'ACCEPTING' ||
+			text === 'Accepting Applications' ||
+			text === 'در حال پذیرش متقاضی'
+		) {
+			text = 'توقف موقت پذیرش'
+		}
+		return (
+			<span className="inline-flex rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-700">
+				{text}
+			</span>
+		)
+	}
+	if (!text || text === 'ACCEPTING' || text === 'Accepting Applications') {
+		text = 'در حال پذیرش متقاضی'
+	}
+	return (
+		<span className="inline-flex rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
+			{text}
+		</span>
+	)
+}
+
 export function PlanTable({ plans }: PlanTableProps) {
 	if (plans.length === 0) {
 		return (
@@ -89,10 +135,7 @@ export function PlanTable({ plans }: PlanTableProps) {
 													: '-')}
 								</td>
 								<td className="px-5 py-4 text-xs">
-									<span className="inline-flex rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-700">
-										{plan.acceptanceStatusText ||
-											plan.acceptanceStatus}
-									</span>
+									{getAcceptanceBadge(plan)}
 								</td>
 								<td className="px-5 py-4">
 									<Badge
@@ -151,10 +194,9 @@ export function PlanTable({ plans }: PlanTableProps) {
 								<span className="text-gray-400">
 									وضعیت پذیرش:
 								</span>
-								<p className="font-medium text-blue-700 mt-0.5">
-									{plan.acceptanceStatusText ||
-										plan.acceptanceStatus}
-								</p>
+								<div className="mt-0.5">
+									{getAcceptanceBadge(plan)}
+								</div>
 							</div>
 							<div>
 								<span className="text-gray-400">

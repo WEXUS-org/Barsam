@@ -11,9 +11,17 @@ interface ModalProps {
 	title: string
 	children: React.ReactNode
 	className?: string
+	zIndex?: string
 }
 
-export function Modal({ isOpen, onClose, title, children, className }: ModalProps) {
+export function Modal({
+	isOpen,
+	onClose,
+	title,
+	children,
+	className,
+	zIndex = 'z-50',
+}: ModalProps) {
 	// Dismissal Guarantee 1: Escape Key
 	React.useEffect(() => {
 		const handleKeyDown = (e: KeyboardEvent) => {
@@ -32,7 +40,12 @@ export function Modal({ isOpen, onClose, title, children, className }: ModalProp
 	return (
 		<AnimatePresence>
 			{isOpen && (
-				<div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+				<div
+					className={cn(
+						'fixed inset-0 flex items-center justify-center p-4 sm:p-6 overflow-y-auto',
+						zIndex,
+					)}
+				>
 					{/* Dismissal Guarantee 2: Outside Backdrop Click */}
 					<motion.div
 						initial={{ opacity: 0 }}

@@ -3,6 +3,7 @@ import { serverFetch } from '@/lib/api-client'
 import { constructMetadata } from '@/lib/seo'
 import { IAnnouncement } from '@/types/domain'
 import { AnnouncementTable } from '@/components/modules/announcements/AnnouncementTable'
+import { AdminPagination } from '@/components/ui/pagination'
 import { Plus } from 'lucide-react'
 
 export const metadata = constructMetadata({
@@ -11,6 +12,14 @@ export const metadata = constructMetadata({
 	noIndex: true,
 })
 
+interface PageProps {
+	searchParams: Promise<{
+		page?: string
+		limit?: string
+		search?: string
+	}>
+}
+
 interface AnnouncementListResponse {
 	announcements: IAnnouncement[]
 	total: number
@@ -18,14 +27,27 @@ interface AnnouncementListResponse {
 	page: number
 }
 
-export default async function AnnouncementsPage() {
-	const { data, error } = await serverFetch<
+export default async function AnnouncementsPage({ searchParams }: PageProps) {
+	const params = await searchParams
+	const page = parseInt(params.page || '1', 10)
+	const limit = parseInt(params.limit || '10', 10)
+
+	const query = new URLSearchParams()
+	query.set('page', String(page))
+	query.set('limit', String(limit))
+	if (params.search) query.set('search', params.search)
+
+	const { data, error, meta } = await serverFetch<
 		AnnouncementListResponse | IAnnouncement[]
-	>('/announcements/admin/all')
+	>(`/announcements/admin/all?${query.toString()}`)
 
 	const announcements: IAnnouncement[] = Array.isArray(data)
 		? data
 		: data?.announcements || []
+
+	const totalPages: number =
+		(meta?.totalPages as number) ||
+		(Array.isArray(data) ? 1 : data?.totalPages || 1)
 
 	return (
 		<div className="space-y-6">
@@ -55,7 +77,13 @@ export default async function AnnouncementsPage() {
 					خطا در دریافت اطلاعیه‌ها: {error}
 				</div>
 			) : (
-				<AnnouncementTable announcements={announcements} />
+				<>
+					<AnnouncementTable announcements={announcements} />
+					<AdminPagination
+						currentPage={page}
+						totalPages={totalPages}
+					/>
+				</>
 			)}
 		</div>
 	)

@@ -3,6 +3,7 @@ import { Toaster } from 'sonner'
 import { vazirmatnFont } from '@/lib/fonts'
 import { Navbar } from '@/components/modules/layout/Navbar'
 import { Footer } from '@/components/modules/layout/Footer'
+import { ApplicationModalProvider } from '@/context/ApplicationModalContext'
 import { constructMetadata } from '@/lib/seo'
 import './globals.css'
 
@@ -21,9 +22,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 						style: { fontFamily: 'var(--font-vazirmatn), system-ui, sans-serif' },
 					}}
 				/>
-				<Navbar />
-				<main className="flex-1 pt-20 w-full max-w-full overflow-x-clip">{children}</main>
-				<Footer />
+				<ApplicationModalProvider>
+					<Navbar />
+					<main className="flex-1 pt-20 w-full max-w-full overflow-x-clip">{children}</main>
+					<Footer />
+				</ApplicationModalProvider>
 			</body>
 		</html>
 	)

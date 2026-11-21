@@ -6,22 +6,35 @@ import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { OtpModal } from './OtpModal'
 import { ApplicationSuccessCard } from './ApplicationSuccessCard'
-import { requestApplicationOtpAction, submitApplicationAction } from '@/actions/application.actions'
-import { formatPrice, toLatinDigits } from '@/lib/utils'
+import {
+	requestApplicationOtpAction,
+	submitApplicationAction,
+} from '@/actions/application.actions'
+import { formatPrice, toLatinDigits, cn } from '@/lib/utils'
 
 interface PlanOption {
 	_id: string
 	title: string
+	slug?: string
 	maxAmountTomans?: number
-	minAmountTomans?: number
+	maxAmountText?: string
 }
 
 interface ApplicationFormProps {
 	plans?: PlanOption[]
 	preSelectedPlanId?: string
+	isInsideModal?: boolean
+	className?: string
 }
 
-export function ApplicationForm({}: ApplicationFormProps = {}) {
+export function ApplicationForm({
+	plans = [],
+	preSelectedPlanId,
+	isInsideModal = false,
+	className,
+}: ApplicationFormProps = {}) {
+	const [availablePlans, setAvailablePlans] = React.useState<PlanOption[]>(plans)
+	const [selectedPlanId, setSelectedPlanId] = React.useState(preSelectedPlanId || '')
 	const [fullName, setFullName] = React.useState('')
 	const [nationalId, setNationalId] = React.useState('')
 	const [phone, setPhone] = React.useState('')
@@ -33,6 +46,64 @@ export function ApplicationForm({}: ApplicationFormProps = {}) {
 	const [isSubmittingOtp, setIsSubmittingOtp] = React.useState(false)
 	const [isOtpModalOpen, setIsOtpModalOpen] = React.useState(false)
 	const [trackingResult, setTrackingResult] = React.useState<string | null>(null)
+
+	const hasFetchedPlans = React.useRef(false)
+
+	React.useEffect(() => {
+		if (plans && plans.length > 0) {
+			setAvailablePlans(plans)
+			return
+		}
+		if (hasFetchedPlans.current) return
+		hasFetchedPlans.current = true
+
+		fetch('/api/plans')
+			.then((res) => res.json())
+			.then((json) => {
+				if (json?.success && Array.isArray(json?.data)) {
+					setAvailablePlans(json.data)
+				}
+			})
+			.catch(() => {})
+	}, [plans?.length])
+
+	React.useEffect(() => {
+		if (preSelectedPlanId) {
+			setSelectedPlanId(preSelectedPlanId)
+		}
+	}, [preSelectedPlanId])
+
+	React.useEffect(() => {
+		const updateFromUrl = () => {
+			if (typeof window === 'undefined') return
+			const urlParams = new URLSearchParams(window.location.search)
+			const qPlanId = urlParams.get('planId')
+			if (qPlanId) {
+				setSelectedPlanId(qPlanId)
+				return
+			}
+			const hash = window.location.hash
+			if (hash && hash.includes('planId=')) {
+				const match = hash.match(/planId=([^&]+)/)
+				if (match && match[1]) {
+					setSelectedPlanId(match[1])
+				}
+			}
+		}
+
+		if (preSelectedPlanId) {
+			setSelectedPlanId(preSelectedPlanId)
+		} else {
+			updateFromUrl()
+		}
+
+		window.addEventListener('popstate', updateFromUrl)
+		window.addEventListener('hashchange', updateFromUrl)
+		return () => {
+			window.removeEventListener('popstate', updateFromUrl)
+			window.removeEventListener('hashchange', updateFromUrl)
+		}
+	}, [preSelectedPlanId])
 
 	const handleRequestOtp = async (e: React.FormEvent) => {
 		e.preventDefault()
@@ -84,6 +155,7 @@ export function ApplicationForm({}: ApplicationFormProps = {}) {
 		formData.append('phone', phone)
 		formData.append('requestedAmount', requestedAmount)
 		formData.append('otpCode', otpCode)
+		if (selectedPlanId) formData.append('planId', selectedPlanId)
 		if (vehicleDetails) formData.append('vehicleDetails', vehicleDetails)
 		if (description) formData.append('description', description)
 
@@ -100,6 +172,7 @@ export function ApplicationForm({}: ApplicationFormProps = {}) {
 
 	const handleReset = () => {
 		setTrackingResult(null)
+		setSelectedPlanId(preSelectedPlanId || '')
 		setFullName('')
 		setNationalId('')
 		setPhone('')
@@ -110,11 +183,25 @@ export function ApplicationForm({}: ApplicationFormProps = {}) {
 	}
 
 	if (trackingResult) {
-		return <ApplicationSuccessCard trackingNumber={trackingResult} onReset={handleReset} />
+		return (
+			<ApplicationSuccessCard
+				trackingNumber={trackingResult}
+				onReset={handleReset}
+				isInsideModal={isInsideModal}
+			/>
+		)
 	}
 
 	return (
-		<div className="w-full bg-surface rounded-3xl p-6 sm:p-10 shadow-sm border border-outline-variant/60">
+		<div
+			className={cn(
+				'w-full',
+				isInsideModal
+					? 'space-y-4'
+					: 'bg-surface rounded-3xl p-6 sm:p-10 shadow-sm border border-outline-variant/60',
+				className,
+			)}
+		>
 			<form onSubmit={handleRequestOtp} noValidate className="space-y-6">
 				{/* 2-Column Responsive Form Grid */}
 				<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -195,6 +282,24 @@ export function ApplicationForm({}: ApplicationFormProps = {}) {
 							placeholder="500000000"
 							required
 						/>
+					</div>
+
+					<div className="space-y-1.5 sm:col-span-2">
+						<label className="block text-sm font-medium text-primary">
+							طرح تسهیلاتی مدنظر
+						</label>
+						<select
+							value={selectedPlanId}
+							onChange={(e) => setSelectedPlanId(e.target.value)}
+							className="w-full min-h-[44px] h-11 px-4 rounded-xl border border-outline-variant bg-surface text-primary text-xs sm:text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"
+						>
+							<option value="">سایر طرح‌ها / مشاوره عمومی تسهیلات</option>
+							{availablePlans.map((p) => (
+								<option key={p._id} value={p._id}>
+									{p.title}
+								</option>
+							))}
+						</select>
 					</div>
 				</div>
 

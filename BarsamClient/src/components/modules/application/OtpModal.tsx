@@ -40,7 +40,7 @@ export function OtpModal({ isOpen, phone, onClose, onVerify, onResendOtp }: OtpM
 	}
 
 	return (
-		<Modal isOpen={isOpen} onClose={onClose} title="تایید شماره همراه">
+		<Modal isOpen={isOpen} onClose={onClose} title="تایید شماره همراه" zIndex="z-[60]">
 			<form onSubmit={handleSubmit} noValidate className="space-y-5">
 				<p className="text-sm text-text-muted leading-relaxed">
 					کد تایید ۵ رقمی به شماره{' '}

@@ -89,7 +89,8 @@ export const updatePlanValidator: ValidationChain[] = [
 			hasMax &&
 			!isNaN(Number(req.body.minRepaymentMonths)) &&
 			!isNaN(Number(req.body.maxRepaymentMonths)) &&
-			Number(req.body.minRepaymentMonths) > Number(req.body.maxRepaymentMonths)
+			Number(req.body.minRepaymentMonths) >
+				Number(req.body.maxRepaymentMonths)
 		) {
 			throw new Error(
 				'Minimum repayment months cannot be greater than maximum repayment months.',
@@ -119,10 +120,17 @@ export const updatePlanValidator: ValidationChain[] = [
 		.notEmpty()
 		.withMessage('Acceptance status text cannot be empty.'),
 
-	body('description')
-		.optional({ nullable: true })
-		.isString()
-		.withMessage('Description must be a string.'),
+	body('prepaymentText')
+		.optional()
+		.trim()
+		.notEmpty()
+		.withMessage('Prepayment text cannot be empty.'),
+
+	body('guaranteeText')
+		.optional()
+		.trim()
+		.notEmpty()
+		.withMessage('Guarantee text cannot be empty.'),
 
 	body('requiredDocuments')
 		.optional()

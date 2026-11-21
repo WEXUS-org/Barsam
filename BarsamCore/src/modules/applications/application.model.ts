@@ -18,6 +18,8 @@ export interface IApplication extends Document {
 	nationalId?: string | null
 	planId?: Types.ObjectId | null
 	planTitle?: string | null
+	requestedAmount?: number | null
+	vehicleDetails?: string | null
 	notes?: string | null
 	status: ApplicationStatus
 	userId: Types.ObjectId
@@ -63,6 +65,15 @@ const ApplicationSchema = new Schema<IApplication>(
 			default: null,
 		},
 		planTitle: {
+			type: String,
+			default: null,
+			trim: true,
+		},
+		requestedAmount: {
+			type: Number,
+			default: null,
+		},
+		vehicleDetails: {
 			type: String,
 			default: null,
 			trim: true,

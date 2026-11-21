@@ -21,6 +21,15 @@ const statusMap: Record<
 	CLOSED: { label: 'بسته شده', variant: 'default' },
 }
 
+const subjectLabels: Record<string, string> = {
+	'leasing-plans': 'طرح‌های تسهیلاتی',
+	tracking: 'پیگیری پرونده',
+	partnership: 'همکاری تجاری',
+	collaboration: 'همکاری تجاری',
+	complaints: 'شکایات و انتقادات',
+	other: 'سایر موضوعات',
+}
+
 export function ContactTable({ contacts }: ContactTableProps) {
 	const [selectedContact, setSelectedContact] = useState<IContact | null>(
 		null,
@@ -91,7 +100,8 @@ export function ContactTable({ contacts }: ContactTableProps) {
 										{contact.phone}
 									</td>
 									<td className="px-5 py-4 text-xs text-gray-600">
-										{contact.subject}
+										{subjectLabels[contact.subject] ||
+											contact.subject}
 									</td>
 									<td className="px-5 py-4 text-xs text-gray-500 max-w-xs truncate">
 										{contact.message}
@@ -157,7 +167,8 @@ export function ContactTable({ contacts }: ContactTableProps) {
 										موضوع:{' '}
 									</span>
 									<span className="font-semibold text-gray-700">
-										{contact.subject}
+										{subjectLabels[contact.subject] ||
+											contact.subject}
 									</span>
 								</div>
 								<div className="rounded-xl bg-gray-50 p-3 text-gray-700 leading-relaxed line-clamp-3">

@@ -9,25 +9,31 @@ interface ArticleCardProps {
 		_id: string
 		title: string
 		slug: string
-		summary: string
-		coverImageUrl?: string
+		excerpt?: string
+		summary?: string
+		coverImage?: string | null
+		coverImageUrl?: string | null
 		publishedAt?: string | Date
 		createdAt?: string | Date
+		readTimeMinutes?: number
 		readingTimeMinutes?: number
 	}
 }
 
 export function ArticleCard({ article }: ArticleCardProps) {
 	const publishedDate = article.publishedAt || article.createdAt || new Date()
+	const coverImage = article.coverImage || article.coverImageUrl
+	const excerpt = article.excerpt || article.summary || ''
+	const readTime = article.readTimeMinutes || article.readingTimeMinutes || 5
 
 	return (
 		<article className="bg-surface rounded-3xl overflow-hidden shadow-sm border border-outline-variant/60 flex flex-col justify-between hover:shadow-md transition-shadow">
 			<div>
 				{/* Cover Image or Thematic Banner */}
 				<div className="relative aspect-[16/9] w-full bg-surface-container overflow-hidden">
-					{article.coverImageUrl ? (
+					{coverImage ? (
 						<Image
-							src={article.coverImageUrl}
+							src={coverImage}
 							alt={article.title}
 							fill
 							className="object-cover"
@@ -49,7 +55,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
 						</span>
 						<span className="flex items-center gap-1">
 							<Clock className="w-3.5 h-3.5 text-secondary" />
-							<span>{article.readingTimeMinutes || 5} دقیقه مطالعه</span>
+							<span>{readTime} دقیقه مطالعه</span>
 						</span>
 					</div>
 
@@ -64,7 +70,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
 					</h3>
 
 					<p className="text-xs sm:text-sm text-text-muted leading-relaxed line-clamp-3">
-						{article.summary}
+						{excerpt}
 					</p>
 				</div>
 			</div>

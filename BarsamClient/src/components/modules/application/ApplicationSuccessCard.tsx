@@ -1,24 +1,34 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
 import { toast } from 'sonner'
-import { CheckCircle2, Copy, Search, ArrowRight } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { CheckCircle2, Copy } from 'lucide-react'
+import { cn } from '@/lib/utils'
 
 interface ApplicationSuccessCardProps {
 	trackingNumber: string
-	onReset: () => void
+	onReset?: () => void
+	isInsideModal?: boolean
 }
 
-export function ApplicationSuccessCard({ trackingNumber, onReset }: ApplicationSuccessCardProps) {
+export function ApplicationSuccessCard({
+	trackingNumber,
+	isInsideModal = false,
+}: ApplicationSuccessCardProps) {
 	const handleCopy = () => {
 		navigator.clipboard.writeText(trackingNumber)
 		toast.success('کد رهگیری در حافظه کپی شد.')
 	}
 
 	return (
-		<div className="w-full bg-surface rounded-3xl p-6 sm:p-10 shadow-sm border border-outline-variant/60 text-center space-y-6">
+		<div
+			className={cn(
+				'w-full text-center space-y-6',
+				isInsideModal
+					? 'py-4'
+					: 'bg-surface rounded-3xl p-6 sm:p-10 shadow-sm border border-outline-variant/60',
+			)}
+		>
 			<div className="w-16 h-16 rounded-full bg-tertiary/10 text-tertiary flex items-center justify-center mx-auto">
 				<CheckCircle2 className="w-8 h-8" />
 			</div>
@@ -50,20 +60,6 @@ export function ApplicationSuccessCard({ trackingNumber, onReset }: ApplicationS
 					<Copy className="w-4 h-4 text-secondary" />
 					<span className="hidden sm:inline">کپی کد</span>
 				</button>
-			</div>
-
-			<div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
-				{/* Temporarily commented out tracking link per user request */}
-				{/* <Link href="/tracking" className="w-full sm:w-auto">
-					<Button size="md" variant="primary" className="w-full">
-						<Search className="w-4 h-4 me-2" />
-						پیگیری وضعیت در سامانه
-					</Button>
-				</Link> */}
-				<Button size="md" variant="primary" onClick={onReset} className="w-full sm:w-auto">
-					<ArrowRight className="w-4 h-4 me-2" />
-					ثبت درخواست جدید
-				</Button>
 			</div>
 		</div>
 	)

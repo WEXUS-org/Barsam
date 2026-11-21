@@ -31,6 +31,15 @@ export async function submitContactAction(
 	formData: FormData,
 ): Promise<ActionResult> {
 	const raw = Object.fromEntries(formData.entries())
+
+	// Honeypot bot trap: silently drop bot submissions without hitting backend or SMS gateway
+	if (raw.website_hp && String(raw.website_hp).trim() !== '') {
+		return {
+			success: true,
+			message: 'Contact message received successfully.',
+		}
+	}
+
 	if (typeof raw.phone === 'string') raw.phone = toLatinDigits(raw.phone)
 	const validated = ContactSchema.safeParse(raw)
 
@@ -50,6 +59,7 @@ export async function submitContactAction(
 			phone: normalizedPhone,
 			subject: validated.data.subject,
 			message: validated.data.message,
+			website_hp: raw.website_hp || '',
 		}),
 	})
 
