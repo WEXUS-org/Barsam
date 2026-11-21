@@ -81,14 +81,6 @@ export function AnnouncementCard({ announcement }: AnnouncementCardProps) {
 						</span>
 					</div>
 
-					{announcement.summary && (
-						<div className="p-4 bg-surface-container rounded-2xl border border-outline-variant/50">
-							<p className="text-xs sm:text-sm font-medium text-text-muted leading-relaxed">
-								{announcement.summary}
-							</p>
-						</div>
-					)}
-
 					<div className="text-xs sm:text-sm text-primary leading-loose whitespace-pre-line space-y-3 break-words">
 						{announcement.content || announcement.summary}
 					</div>
