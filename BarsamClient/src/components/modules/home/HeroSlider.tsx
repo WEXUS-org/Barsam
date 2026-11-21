@@ -128,18 +128,8 @@ export function HeroSlider({ banners = [] }: HeroSliderProps) {
 					)
 				})}
 
-				{/* Left and Right Smooth Fading into Pure White Page Canvas */}
-				<div
-					aria-hidden="true"
-					className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-16 md:w-24 bg-gradient-to-r from-white via-white/70 to-transparent z-20"
-				/>
-				<div
-					aria-hidden="true"
-					className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-16 md:w-24 bg-gradient-to-l from-white via-white/70 to-transparent z-20"
-				/>
-
-				{/* Bottom 1/3 Frosted Gradient Text Overlay (denser at bottom, softly fading into image towards top) */}
-				<div className="absolute bottom-0 inset-x-0 z-30 min-h-[42%] sm:min-h-[45%] md:min-h-[48%] bg-gradient-to-t from-white/95 via-white/75 to-transparent backdrop-blur-[6px] px-5 py-5 sm:px-8 sm:py-6 md:px-10 md:py-8 flex flex-col justify-end">
+				{/* Bottom Frosted Gradient Text Overlay (tightly hugging the text and buttons, fading smoothly right above the heading) */}
+				<div className="absolute bottom-0 inset-x-0 z-30 pt-8 sm:pt-10 pb-5 sm:pb-6 px-5 sm:px-8 md:px-10 bg-gradient-to-t from-white/95 via-white/80 to-transparent backdrop-blur-[6px] flex flex-col justify-end">
 					<div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 w-full">
 						{/* Main Text & Complementary Subtitle */}
 						<div className="space-y-1.5 sm:space-y-2 max-w-3xl">
