@@ -138,8 +138,14 @@ export function HeroSlider({ banners = [] }: HeroSliderProps) {
 					className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-16 md:w-24 bg-gradient-to-l from-white via-white/70 to-transparent z-15"
 				/>
 
-				{/* Bottom 1/3 Frosted Glass Text Overlay */}
-				<div className="absolute bottom-0 inset-x-0 z-20 min-h-[36%] sm:min-h-[38%] md:min-h-[40%] bg-white/85 backdrop-blur-md border-t border-white/70 shadow-[0_-10px_30px_rgba(11,19,43,0.06)] px-5 py-4 sm:px-8 sm:py-6 md:px-10 md:py-7 flex flex-col justify-end">
+				{/* Bottom Dynamic Frosted Gradient Fade Layer (more opaque at bottom, seamlessly fading out towards top) */}
+				<div
+					aria-hidden="true"
+					className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] sm:h-[52%] md:h-[48%] bg-gradient-to-t from-white/85 via-white/45 to-transparent backdrop-blur-[6px] [mask-image:linear-gradient(to_top,black_35%,rgba(0,0,0,0.7)_65%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_top,black_35%,rgba(0,0,0,0.7)_65%,transparent_100%)] z-15"
+				/>
+
+				{/* Content Container (Layered above backdrop for 100% crisp typography) */}
+				<div className="absolute bottom-0 inset-x-0 z-20 min-h-[36%] sm:min-h-[38%] md:min-h-[40%] px-5 py-4 sm:px-8 sm:py-6 md:px-10 md:py-7 flex flex-col justify-end">
 					<div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 w-full">
 						{/* Main Text & Complementary Subtitle */}
 						<div className="space-y-1.5 sm:space-y-2 max-w-3xl">
