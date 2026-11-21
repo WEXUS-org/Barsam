@@ -129,7 +129,7 @@ export function HeroSlider({ banners = [] }: HeroSliderProps) {
 				})}
 
 				{/* Bottom Frosted Gradient Text Overlay (tightly hugging the text and buttons, fading smoothly right above the heading) */}
-				<div className="absolute bottom-0 inset-x-0 z-30 pt-8 sm:pt-10 pb-8 sm:pb-10 md:pb-12 px-5 sm:px-8 md:px-10 bg-gradient-to-t from-white/95 via-white/80 to-transparent backdrop-blur-[6px] flex flex-col justify-end">
+				<div className="absolute bottom-0 inset-x-0 z-20 pt-8 sm:pt-10 pb-8 sm:pb-10 md:pb-12 px-5 sm:px-8 md:px-10 bg-gradient-to-t from-white/95 via-white/80 to-transparent backdrop-blur-[6px] flex flex-col justify-end">
 					<div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 w-full">
 						{/* Main Text & Complementary Subtitle */}
 						<div className="space-y-1.5 sm:space-y-2 max-w-3xl">
@@ -184,7 +184,7 @@ export function HeroSlider({ banners = [] }: HeroSliderProps) {
 							type="button"
 							onClick={prevSlide}
 							aria-label="اسلاید قبلی"
-							className="absolute top-1/2 -translate-y-1/2 right-3 sm:right-6 z-40 p-2 sm:p-2.5 rounded-full bg-white/80 backdrop-blur-md border border-white/60 text-[#0B132B] shadow-md hover:bg-white hover:scale-105 active:scale-95 transition-all cursor-pointer"
+							className="absolute top-1/2 -translate-y-1/2 right-3 sm:right-6 z-30 p-2 sm:p-2.5 rounded-full bg-white/80 backdrop-blur-md border border-white/60 text-[#0B132B] shadow-md hover:bg-white hover:scale-105 active:scale-95 transition-all cursor-pointer"
 						>
 							<ChevronRight className="w-5 h-5 text-[#0B132B]" />
 						</button>
@@ -192,13 +192,13 @@ export function HeroSlider({ banners = [] }: HeroSliderProps) {
 							type="button"
 							onClick={nextSlide}
 							aria-label="اسلاید بعدی"
-							className="absolute top-1/2 -translate-y-1/2 left-3 sm:left-6 z-40 p-2 sm:p-2.5 rounded-full bg-white/80 backdrop-blur-md border border-white/60 text-[#0B132B] shadow-md hover:bg-white hover:scale-105 active:scale-95 transition-all cursor-pointer"
+							className="absolute top-1/2 -translate-y-1/2 left-3 sm:left-6 z-30 p-2 sm:p-2.5 rounded-full bg-white/80 backdrop-blur-md border border-white/60 text-[#0B132B] shadow-md hover:bg-white hover:scale-105 active:scale-95 transition-all cursor-pointer"
 						>
 							<ChevronLeft className="w-5 h-5 text-[#0B132B]" />
 						</button>
 
 						{/* Bottom Pagination Dots */}
-						<div className="absolute bottom-2.5 sm:bottom-3 inset-x-0 z-40 flex justify-center items-center gap-2 pointer-events-none">
+						<div className="absolute bottom-2.5 sm:bottom-3 inset-x-0 z-30 flex justify-center items-center gap-2 pointer-events-none">
 							<div className="flex items-center gap-1.5 bg-black/20 backdrop-blur-xs px-2.5 py-1 rounded-full pointer-events-auto">
 								{slides.map((_, dotIndex) => {
 									const isCurrent = dotIndex === currentIndex

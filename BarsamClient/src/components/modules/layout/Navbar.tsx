@@ -40,7 +40,7 @@ export function Navbar() {
 	}, [isOpen])
 
 	return (
-		<header className="fixed top-0 start-0 end-0 z-40 bg-white/85 backdrop-blur-md border-b border-outline-variant/80 shadow-xs">
+		<header className="fixed top-0 start-0 end-0 z-50 bg-white/85 backdrop-blur-md border-b border-outline-variant/80 shadow-xs">
 			<div className="max-w-[1120px] mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
 				{/* Brand Logo & Name */}
 				<Link href="/" className="flex items-center gap-3 select-none">
@@ -110,7 +110,7 @@ export function Navbar() {
 							animate={{ opacity: 1 }}
 							exit={{ opacity: 0 }}
 							onClick={() => setIsOpen(false)}
-							className="fixed inset-0 top-20 bg-primary/40 backdrop-blur-sm lg:hidden z-30"
+							className="fixed inset-0 top-20 bg-primary/40 backdrop-blur-sm lg:hidden z-40"
 						/>
 
 						{/* Drawer Content */}
@@ -118,7 +118,7 @@ export function Navbar() {
 							initial={{ opacity: 0, height: 0 }}
 							animate={{ opacity: 1, height: 'auto' }}
 							exit={{ opacity: 0, height: 0 }}
-							className="lg:hidden fixed top-20 start-0 end-0 bg-surface border-b border-outline-variant/60 overflow-hidden shadow-xl z-40"
+							className="lg:hidden fixed top-20 start-0 end-0 bg-surface border-b border-outline-variant/60 overflow-hidden shadow-xl z-50"
 						>
 							<div className="p-6 space-y-4 max-h-[calc(100vh-80px)] overflow-y-auto">
 								{navLinks.map((link) => (
