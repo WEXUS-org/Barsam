@@ -192,7 +192,11 @@ export function BannerForm({ banner, currentCount = 0 }: BannerFormProps) {
 								) : (
 									<>
 										<Upload className="h-4 w-4" />
-										<span>انتخاب فایل تصویر</span>
+										<span>
+											{formData.imageUrl
+												? 'تغییر تصویر'
+												: 'انتخاب و آپلود فایل تصویر'}
+										</span>
 									</>
 								)}
 							</Button>
@@ -210,33 +214,28 @@ export function BannerForm({ banner, currentCount = 0 }: BannerFormProps) {
 										unoptimized
 									/>
 									<div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3 text-white text-[11px]">
-										پیش‌نمایش تصویر انتخابی
+										پیش‌نمایش تصویر بارگذاری‌شده
 									</div>
 								</>
 							) : (
 								<div className="text-center text-gray-400 p-4">
 									<ImageIcon className="h-8 w-8 mx-auto mb-1 opacity-50" />
-									<span className="text-xs">هنوز تصویری انتخاب نشده است</span>
+									<span className="text-xs">هنوز تصویری بارگذاری نشده است</span>
 								</div>
 							)}
 						</div>
 					</div>
 
-					{/* Direct URL Input fallback */}
-					<div className="pt-1">
-						<label className="mb-1 block text-[11px] text-gray-500">
-							یا آدرس مستقیم تصویر (URL):
-						</label>
-						<Input
-							name="imageUrl"
-							dir="ltr"
-							value={formData.imageUrl}
-							onChange={handleChange}
-							placeholder="https://example.com/banner.jpg"
-							hasError={!!state?.errors?.imageUrl}
-							required
-						/>
-					</div>
+					<input
+						type="hidden"
+						name="imageUrl"
+						value={formData.imageUrl}
+					/>
+					{state?.errors?.imageUrl && (
+						<p className="text-xs text-red-500 font-medium">
+							بارگذاری تصویر بنر الزامی است. لطفاً یک فایل تصویر انتخاب و آپلود نمایید.
+						</p>
+					)}
 				</div>
 
 				{/* Texts Section */}

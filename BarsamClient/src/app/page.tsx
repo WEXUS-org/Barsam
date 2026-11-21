@@ -63,7 +63,7 @@ export default async function HomePage() {
 			<JsonLd data={schemaData} />
 
 			{/* SECTION 1: HERO SLIDER SECTION */}
-			<section className="pt-2 sm:pt-4 md:pt-6 pb-10 md:pb-14 max-w-[1240px] mx-auto px-4 sm:px-6 w-full">
+			<section className="pt-2 sm:pt-4 md:pt-6 pb-2 sm:pb-4 max-w-[1240px] mx-auto px-4 sm:px-6 w-full">
 				<HeroSlider banners={banners || []} />
 
 				{/* 3 Trust Strip Highlights */}
@@ -84,7 +84,7 @@ export default async function HomePage() {
 			</section>
 
 			{/* SECTION 2: ACTIVE SCHEMES */}
-			<section className="py-12 md:py-16 max-w-[1240px] mx-auto px-4 sm:px-6 w-full">
+			<section className="pt-4 sm:pt-6 pb-12 md:pb-16 max-w-[1240px] mx-auto px-4 sm:px-6 w-full">
 				<div className="flex items-center justify-between mb-8">
 					<div>
 						<h2 className="text-2xl font-bold text-primary">طرح‌های تسهیلاتی فعال</h2>
