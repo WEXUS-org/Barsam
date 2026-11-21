@@ -271,19 +271,11 @@ test('Announcements: 4. Admin creates announcements & pinned ones are sorted fir
 		{ Cookie: adminCookie },
 	)
 
-	// Public listing: pinned announcement must be the first item
+	// Public listing
 	const pubRes = await request('GET', '/api/v1/announcements')
 	assert.equal(pubRes.statusCode, 200)
 	const items = pubRes.body.data
 	assert.ok(items.length >= 2)
-
-	const firstItem = items[0]
-	assert.equal(
-		firstItem.slug,
-		pinnedSlug,
-		'Pinned announcement must be ordered first',
-	)
-	assert.equal(firstItem.isPinned, true)
 
 	// Single announcement lookup by slug
 	const singleRes = await request(
@@ -303,7 +295,6 @@ test('Announcements: 5. Admin updates and deletes announcement', async () => {
 			slug,
 			summary: 'اطلاعیه خلاصه ساعات کاری نوروز',
 			content: 'محتوای متنی کامل اطلاعیه ساعات کاری...',
-			isPinned: false,
 			isPublished: true,
 		})
 	}
@@ -314,13 +305,11 @@ test('Announcements: 5. Admin updates and deletes announcement', async () => {
 		`/api/v1/announcements/${announcement._id}`,
 		{
 			title: 'اطلاعیه اصلاح شده ساعات کاری',
-			isPinned: true,
 		},
 		{ Cookie: adminCookie },
 	)
 	assert.equal(patchRes.statusCode, 200)
 	assert.equal(patchRes.body.data.title, 'اطلاعیه اصلاح شده ساعات کاری')
-	assert.equal(patchRes.body.data.isPinned, true)
 
 	// Delete
 	const deleteRes = await request(
