@@ -16,6 +16,7 @@ export async function getPresignedUploadUrlAction(
 	fileName: string,
 	fileType: string,
 	fileSize: number,
+	folder: string = 'articles',
 ): Promise<ActionResult<{ uploadUrl: string; publicUrl: string }>> {
 	try {
 		const { data, error } = await serverFetch<PresignedUrlResponse>(
@@ -26,7 +27,7 @@ export async function getPresignedUploadUrlAction(
 					fileName,
 					fileType,
 					fileSize,
-					folder: 'articles',
+					folder,
 				}),
 			},
 		)

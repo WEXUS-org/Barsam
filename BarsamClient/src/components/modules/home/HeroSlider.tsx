@@ -136,10 +136,14 @@ export function HeroSlider({ banners = [] }: HeroSliderProps) {
 							{currentSlide.title ? (
 								<h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-[#0B132B] leading-snug md:leading-snug tracking-tight">
 									{currentSlide.title}
+									{!currentSlide.title.includes('برسام') && (
+										<span className="sr-only"> - شرکت برسام بازرگان ایرانیان</span>
+									)}
 								</h1>
 							) : (
 								<h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-[#0B132B] leading-snug tracking-tight">
 									تسهیلات مالی و لیزینگ خودرو، شفاف و قانون‌مند
+									<span className="sr-only"> - شرکت برسام بازرگان ایرانیان</span>
 								</h1>
 							)}
 

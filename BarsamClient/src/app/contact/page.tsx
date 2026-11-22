@@ -23,6 +23,48 @@ export default function ContactPage() {
 		url: `${appUrl}/contact`,
 	}
 
+	const financialServiceSchema = {
+		'@context': 'https://schema.org',
+		'@type': 'FinancialService',
+		name: 'شرکت برسام بازرگان ایرانیان',
+		alternateName: ['برسام بازرگان', 'برسام'],
+		description:
+			'ارائه تسهیلات مالی، تامین سرمایه و لیزینگ خودرو صفر و کارکرده در تهران و سراسر کشور.',
+		url: appUrl,
+		logo: `${appUrl}/logo.jpg`,
+		image: `${appUrl}/og-image.png`,
+		telephone: '+98-21-91098183',
+		email: 'info@barsamco.ir',
+		address: {
+			'@type': 'PostalAddress',
+			streetAddress: 'فاز ۲، بلوار ولایت، خیابان گل میخک، پلاک ۱',
+			addressLocality: 'اندیشه',
+			addressRegion: 'تهران',
+			addressCountry: 'IR',
+		},
+		geo: {
+			'@type': 'GeoCoordinates',
+			latitude: 35.698467,
+			longitude: 50.993759,
+		},
+		hasMap: 'https://www.google.com/maps?q=35.698467,50.993759',
+		openingHoursSpecification: [
+			{
+				'@type': 'OpeningHoursSpecification',
+				dayOfWeek: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday'],
+				opens: '08:00',
+				closes: '16:30',
+			},
+			{
+				'@type': 'OpeningHoursSpecification',
+				dayOfWeek: ['Thursday'],
+				opens: '08:00',
+				closes: '12:30',
+			},
+		],
+		priceRange: '$$$',
+	}
+
 	const breadcrumbSchema = {
 		'@context': 'https://schema.org',
 		'@type': 'BreadcrumbList',
@@ -44,7 +86,7 @@ export default function ContactPage() {
 
 	return (
 		<div className="w-full max-w-[1120px] mx-auto px-4 sm:px-6 pt-8 sm:pt-12 md:pt-14 pb-6 sm:pb-8 md:pb-10">
-			<JsonLd data={[contactSchema, breadcrumbSchema]} />
+			<JsonLd data={[contactSchema, financialServiceSchema, breadcrumbSchema]} />
 
 			<header className="text-center max-w-2xl mx-auto mb-12">
 				<h1 className="text-3xl sm:text-4xl font-extrabold text-primary mb-3">

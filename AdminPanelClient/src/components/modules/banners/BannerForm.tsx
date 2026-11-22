@@ -6,6 +6,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { createBannerAction, updateBannerAction } from '@/actions/banner.actions'
 import { getPresignedUploadUrlAction } from '@/actions/media.actions'
+import { optimizeImage } from '@/lib/image-optimizer'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { toast } from 'sonner'
@@ -53,10 +54,14 @@ export function BannerForm({ banner, currentCount = 0 }: BannerFormProps) {
 
 		try {
 			setIsUploading(true)
+			// Optimize and convert to WebP client-side prior to upload
+			const optimizedFile = await optimizeImage(file)
+
 			const res = await getPresignedUploadUrlAction(
-				file.name,
-				file.type,
-				file.size,
+				optimizedFile.name,
+				optimizedFile.type,
+				optimizedFile.size,
+				'banners',
 			)
 
 			if (!res.success || !res.data) {
@@ -69,9 +74,9 @@ export function BannerForm({ banner, currentCount = 0 }: BannerFormProps) {
 
 			const uploadRes = await fetch(uploadUrl, {
 				method: 'PUT',
-				body: file,
+				body: optimizedFile,
 				headers: {
-					'Content-Type': file.type,
+					'Content-Type': optimizedFile.type,
 				},
 			})
 

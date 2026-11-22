@@ -22,6 +22,32 @@ export default function AboutPage() {
 		url: `${appUrl}/about`,
 	}
 
+	const financialServiceSchema = {
+		'@context': 'https://schema.org',
+		'@type': 'FinancialService',
+		name: 'شرکت برسام بازرگان ایرانیان',
+		alternateName: ['برسام بازرگان', 'برسام'],
+		description:
+			'تسهیل دسترسی عادلانه به خدمات مالی، تامین سرمایه و لیزینگ تخصصی خودرو با بالاترین ضوابط قانون‌مداری و شفافیت.',
+		url: appUrl,
+		logo: `${appUrl}/logo.jpg`,
+		image: `${appUrl}/og-image.png`,
+		telephone: '+98-21-91098183',
+		address: {
+			'@type': 'PostalAddress',
+			streetAddress: 'فاز ۲، بلوار ولایت، خیابان گل میخک، پلاک ۱',
+			addressLocality: 'اندیشه',
+			addressRegion: 'تهران',
+			addressCountry: 'IR',
+		},
+		geo: {
+			'@type': 'GeoCoordinates',
+			latitude: 35.698467,
+			longitude: 50.993759,
+		},
+		hasMap: 'https://www.google.com/maps?q=35.698467,50.993759',
+	}
+
 	const breadcrumbSchema = {
 		'@context': 'https://schema.org',
 		'@type': 'BreadcrumbList',
@@ -43,7 +69,7 @@ export default function AboutPage() {
 
 	return (
 		<div className="w-full max-w-[1120px] mx-auto px-4 sm:px-6 pt-8 sm:pt-12 md:pt-14 pb-6 sm:pb-8 md:pb-10">
-			<JsonLd data={[aboutSchema, breadcrumbSchema]} />
+			<JsonLd data={[aboutSchema, financialServiceSchema, breadcrumbSchema]} />
 
 			{/* Hero Banner Section */}
 			<header className="relative w-full overflow-hidden rounded-3xl sm:rounded-4xl border border-slate-200/80 shadow-crystal bg-slate-100 h-[340px] sm:h-[380px] md:h-[420px] mb-12 sm:mb-16 group">

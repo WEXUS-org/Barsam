@@ -25,6 +25,7 @@ import { Modal } from '@/components/ui/modal'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { getPresignedUploadUrlAction } from '@/actions/media.actions'
+import { optimizeImage } from '@/lib/image-optimizer'
 
 interface RichTextEditorProps {
 	value: string
@@ -152,7 +153,15 @@ export function RichTextEditor({
 
 		setIsUploading(true)
 		try {
-			const res = await getPresignedUploadUrlAction(file.name, file.type, file.size)
+			// Optimize and convert to WebP client-side prior to upload
+			const optimizedFile = await optimizeImage(file)
+
+			const res = await getPresignedUploadUrlAction(
+				optimizedFile.name,
+				optimizedFile.type,
+				optimizedFile.size,
+				'articles',
+			)
 			if (!res.success || !res.data) {
 				toast.error(res.message || 'خطا در دریافت نشانی بارگذاری تصویر.')
 				setIsUploading(false)
@@ -161,9 +170,9 @@ export function RichTextEditor({
 
 			const uploadRes = await fetch(res.data.uploadUrl, {
 				method: 'PUT',
-				body: file,
+				body: optimizedFile,
 				headers: {
-					'Content-Type': file.type,
+					'Content-Type': optimizedFile.type,
 				},
 			})
 

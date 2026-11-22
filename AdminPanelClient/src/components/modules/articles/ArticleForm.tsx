@@ -7,6 +7,7 @@ import {
 	updateArticleAction,
 } from '@/actions/article.actions'
 import { getPresignedUploadUrlAction } from '@/actions/media.actions'
+import { optimizeImage } from '@/lib/image-optimizer'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { RichTextEditor } from './RichTextEditor'
@@ -62,10 +63,14 @@ export function ArticleForm({ article }: ArticleFormProps) {
 
 		setIsUploadingCover(true)
 		try {
+			// Optimize and convert to WebP client-side prior to upload
+			const optimizedFile = await optimizeImage(file)
+
 			const res = await getPresignedUploadUrlAction(
-				file.name,
-				file.type,
-				file.size,
+				optimizedFile.name,
+				optimizedFile.type,
+				optimizedFile.size,
+				'articles',
 			)
 
 			if (!res.success || !res.data) {
@@ -78,9 +83,9 @@ export function ArticleForm({ article }: ArticleFormProps) {
 
 			const uploadRes = await fetch(uploadUrl, {
 				method: 'PUT',
-				body: file,
+				body: optimizedFile,
 				headers: {
-					'Content-Type': file.type,
+					'Content-Type': optimizedFile.type,
 				},
 			})
 
