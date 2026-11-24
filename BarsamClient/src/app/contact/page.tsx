@@ -98,8 +98,8 @@ export default function ContactPage() {
 			<JsonLd data={[contactSchema, financialServiceSchema, breadcrumbSchema]} />
 
 			<header className="text-center max-w-2xl mx-auto mb-12">
-				<h1 className="text-3xl sm:text-4xl font-extrabold text-primary mb-3">
-					تماس با کارشناسان برسام بازرگان
+				<h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-primary mb-3 leading-tight break-words">
+					تماس با کارشناسان <span className="gold-gradient-text">برسام بازرگان</span>
 				</h1>
 				<p className="text-text-muted text-sm sm:text-base leading-relaxed">
 					برای دریافت مشاوره اختصاصی تسهیلات، پیگیری پرونده یا اعلام پیشنهادات با ما در
