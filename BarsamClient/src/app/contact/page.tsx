@@ -5,9 +5,9 @@ import { Phone, MapPin, Clock, Share2, ExternalLink, Smartphone } from 'lucide-r
 import { OFFICIAL_SOCIAL_NETWORKS } from '@/components/common/SocialIcons'
 
 const CONTACT_PHONES = [
-	{ href: 'tel:09001271339', display: '0900 1271 339', type: 'mobile' },
-	{ href: 'tel:09001271349', display: '0900 1271 349', type: 'mobile' },
-	{ href: 'tel:09001271346', display: '0900 1271 346', type: 'mobile' },
+	{ href: 'tel:09001271339', display: '0900 127 1339', type: 'mobile' },
+	{ href: 'tel:09001271349', display: '0900 127 1349', type: 'mobile' },
+	{ href: 'tel:09001271346', display: '0900 127 1346', type: 'mobile' },
 	{ href: 'tel:02191098183', display: '021-91098183', type: 'landline' },
 	{ href: 'tel:02165543605', display: '021-65543605', type: 'landline' },
 	{ href: 'tel:02165542791', display: '021-65542791', type: 'landline' },

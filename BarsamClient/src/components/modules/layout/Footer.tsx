@@ -133,15 +133,15 @@ export function Footer() {
 										<span className="text-[10px] text-text-muted block">خطوط همراه:</span>
 										<div dir="ltr" className="flex flex-wrap items-center justify-end gap-1.5 text-[11px] text-text-muted">
 											<a href="tel:09001271339" className="hover:text-secondary transition-colors">
-												0900 1271 339
+												0900 127 1339
 											</a>
 											<span>•</span>
 											<a href="tel:09001271349" className="hover:text-secondary transition-colors">
-												0900 1271 349
+												0900 127 1349
 											</a>
 											<span>•</span>
 											<a href="tel:09001271346" className="hover:text-secondary transition-colors">
-												0900 1271 346
+												0900 127 1346
 											</a>
 										</div>
 									</div>
