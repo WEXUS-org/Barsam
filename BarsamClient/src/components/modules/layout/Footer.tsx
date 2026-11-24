@@ -112,27 +112,43 @@ export function Footer() {
 						<ul className="space-y-2.5 text-xs text-text-muted">
 							<li className="flex items-start gap-2">
 								<Phone className="w-4 h-4 text-secondary shrink-0 mt-0.5" />
-								<div className="flex flex-col gap-1 dir-ltr text-start">
-									<a
-										href="tel:02191098183"
-										className="font-medium text-primary hover:text-secondary transition-colors"
-									>
-										021-91098183
-									</a>
-									<div className="flex items-center gap-2 text-[11px] text-text-muted">
+								<div className="space-y-1.5 text-start w-full">
+									<div>
+										<span className="text-[10px] text-text-muted block">خط ویژه سازمانی:</span>
 										<a
-											href="tel:02165543605"
-											className="hover:text-secondary transition-colors"
+											href="tel:02191098183"
+											className="font-bold text-primary hover:text-secondary transition-colors dir-ltr inline-block text-sm"
 										>
-											021-65543605
+											021-91098183
 										</a>
-										<span>-</span>
-										<a
-											href="tel:02165542791"
-											className="hover:text-secondary transition-colors"
-										>
-											021-65542791
-										</a>
+									</div>
+									<div>
+										<span className="text-[10px] text-text-muted block">خطوط مستقیم دفتر:</span>
+										<div className="flex items-center gap-2 text-[11px] dir-ltr text-text-muted">
+											<a href="tel:02165543605" className="hover:text-secondary transition-colors">
+												021-65543605
+											</a>
+											<span>-</span>
+											<a href="tel:02165542791" className="hover:text-secondary transition-colors">
+												021-65542791
+											</a>
+										</div>
+									</div>
+									<div>
+										<span className="text-[10px] text-text-muted block">خطوط همراه کارشناسان:</span>
+										<div className="flex flex-wrap items-center gap-2 text-[11px] dir-ltr text-text-muted">
+											<a href="tel:09001271339" className="hover:text-secondary transition-colors">
+												09001271339
+											</a>
+											<span>•</span>
+											<a href="tel:09001271349" className="hover:text-secondary transition-colors">
+												09001271349
+											</a>
+											<span>•</span>
+											<a href="tel:09001271346" className="hover:text-secondary transition-colors">
+												09001271346
+											</a>
+										</div>
 									</div>
 								</div>
 							</li>
