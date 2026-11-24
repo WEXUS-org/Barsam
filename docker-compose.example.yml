@@ -57,9 +57,9 @@ services:
       - redis
     extra_hosts:
       - "host.docker.internal:host-gateway"
-    ports:
-      # Port 4507 mapped to avoid conflict with other apps (Sade 4501-4503, Javan 4504-4506)
-      - "4507:4001"
+    # Internal only (BFF architecture - accessible only within barsam-network)
+    expose:
+      - "4001"
     environment:
       - PORT=4001
       - NODE_ENV=production
