@@ -52,14 +52,14 @@ export default function ContactPage() {
 			{
 				'@type': 'OpeningHoursSpecification',
 				dayOfWeek: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday'],
-				opens: '08:00',
-				closes: '16:30',
+				opens: '09:00',
+				closes: '18:00',
 			},
 			{
 				'@type': 'OpeningHoursSpecification',
 				dayOfWeek: ['Thursday'],
-				opens: '08:00',
-				closes: '12:30',
+				opens: '09:00',
+				closes: '14:00',
 			},
 		],
 		priceRange: '$$$',
@@ -169,10 +169,10 @@ export default function ContactPage() {
 										ساعات پاسخگویی
 									</span>
 									<span className="text-primary text-xs block">
-										شنبه تا چهارشنبه: ۸:۰۰ الی ۱۶:۳۰
+										شنبه تا چهارشنبه: ۹:۰۰ الی ۱۸:۰۰
 									</span>
 									<span className="text-text-muted text-xs block">
-										پنج‌شنبه‌ها: ۸:۰۰ الی ۱۲:۳۰
+										پنج‌شنبه‌ها: ۹:۰۰ الی ۱۴:۰۰
 									</span>
 								</div>
 							</div>
