@@ -119,14 +119,16 @@ export function PlanCard({ plan }: PlanCardProps) {
 				</div>
 
 				{/* Title & Description with consistent min-height for uniform card alignment */}
-				<div className="space-y-1.5 min-h-[4rem]">
+				<div className="space-y-1.5 min-h-[5rem]">
 					<h3
-						className={`text-lg sm:text-xl font-bold leading-snug break-words line-clamp-1 ${theme.titleColor}`}
+						className={`text-lg sm:text-xl font-bold leading-snug break-words line-clamp-2 ${theme.titleColor}`}
+						title={plan.title}
 					>
 						{plan.title}
 					</h3>
 					<p
 						className={`text-xs sm:text-sm leading-relaxed line-clamp-2 break-words ${theme.descColor}`}
+						title={plan.subtitle || plan.description}
 					>
 						{plan.subtitle || plan.description || '\u00A0'}
 					</p>
@@ -134,35 +136,35 @@ export function PlanCard({ plan }: PlanCardProps) {
 
 				{/* Structured Key-Value Pairs */}
 				<dl className={`pt-2 divide-y ${theme.divideColor} text-xs sm:text-sm`}>
-					<div className="py-2.5 flex justify-between items-center gap-3 min-h-[44px]">
-						<dt className={`${theme.dtColor} shrink-0 font-medium whitespace-nowrap`}>
+					<div className="py-2.5 flex justify-between items-start gap-3 min-h-[44px]">
+						<dt className={`${theme.dtColor} shrink-0 font-medium whitespace-nowrap pt-0.5`}>
 							سقف تسهیلات
 						</dt>
-						<dd className={`${theme.amountColor} text-end truncate`}>
+						<dd className={`${theme.amountColor} text-end leading-relaxed break-words`}>
 							{maxAmount}
 						</dd>
 					</div>
-					<div className="py-2.5 flex justify-between items-center gap-3 min-h-[44px]">
-						<dt className={`${theme.dtColor} shrink-0 font-medium whitespace-nowrap`}>
+					<div className="py-2.5 flex justify-between items-start gap-3 min-h-[44px]">
+						<dt className={`${theme.dtColor} shrink-0 font-medium whitespace-nowrap pt-0.5`}>
 							مدت بازپرداخت
 						</dt>
-						<dd className={`${theme.ddColor} text-end truncate`}>
+						<dd className={`${theme.ddColor} text-end leading-relaxed break-words`}>
 							{repayment}
 						</dd>
 					</div>
-					<div className="py-2.5 flex justify-between items-center gap-3 min-h-[44px]">
-						<dt className={`${theme.dtColor} shrink-0 font-medium whitespace-nowrap`}>
+					<div className="py-2.5 flex justify-between items-start gap-3 min-h-[44px]">
+						<dt className={`${theme.dtColor} shrink-0 font-medium whitespace-nowrap pt-0.5`}>
 							پیش‌پرداخت / کارمزد
 						</dt>
-						<dd className={`${theme.ddColor} text-end truncate`}>
+						<dd className={`${theme.ddColor} text-end leading-relaxed break-words`}>
 							{prepayment}
 						</dd>
 					</div>
-					<div className="py-2.5 flex justify-between items-center gap-3 min-h-[44px]">
-						<dt className={`${theme.dtColor} shrink-0 font-medium whitespace-nowrap`}>
+					<div className="py-2.5 flex justify-between items-start gap-3 min-h-[44px]">
+						<dt className={`${theme.dtColor} shrink-0 font-medium whitespace-nowrap pt-0.5`}>
 							نوع ضمانت
 						</dt>
-						<dd className={`${theme.ddColor} text-end truncate`}>
+						<dd className={`${theme.ddColor} text-end leading-relaxed break-words`}>
 							{guarantee}
 						</dd>
 					</div>
