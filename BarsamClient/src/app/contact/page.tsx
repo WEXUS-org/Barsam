@@ -1,8 +1,17 @@
 import { constructMetadata } from '@/lib/seo'
 import { JsonLd } from '@/components/common/JsonLd'
 import { ContactForm } from '@/components/modules/contact/ContactForm'
-import { Phone, MapPin, Clock, Share2, ExternalLink, Smartphone, PhoneCall } from 'lucide-react'
+import { Phone, MapPin, Clock, Share2, ExternalLink, Smartphone } from 'lucide-react'
 import { OFFICIAL_SOCIAL_NETWORKS } from '@/components/common/SocialIcons'
+
+const CONTACT_PHONES = [
+	{ href: 'tel:09001271339', display: '0900 1271 339', type: 'mobile' },
+	{ href: 'tel:09001271349', display: '0900 1271 349', type: 'mobile' },
+	{ href: 'tel:09001271346', display: '0900 1271 346', type: 'mobile' },
+	{ href: 'tel:02191098183', display: '021-91098183', type: 'landline' },
+	{ href: 'tel:02165543605', display: '021-65543605', type: 'landline' },
+	{ href: 'tel:02165542791', display: '021-65542791', type: 'landline' },
+] as const
 
 export const metadata = constructMetadata({
 	title: 'تماس با کارشناسان و امور مشتریان',
@@ -104,100 +113,34 @@ export default function ContactPage() {
 					<div className="glass-crystal rounded-3xl p-6 sm:p-7 space-y-5">
 						<h2 className="text-lg sm:text-xl font-bold text-primary">راه‌های ارتباطی مستقیم</h2>
 
-						<div className="space-y-3.5 text-sm">
-							{/* Primary VIP Phone Card */}
-							<div className="rounded-2xl border border-secondary/30 bg-gradient-to-br from-secondary/5 via-white to-secondary/10 p-4 space-y-3 shadow-xs">
-								<div className="flex items-center justify-between">
-									<span className="inline-flex items-center gap-1.5 text-xs font-bold text-primary">
-										<PhoneCall className="w-4 h-4 text-secondary" />
-										<span>خط ویژه ارتباطات (چندکاناله)</span>
-									</span>
-									<span className="text-[10px] font-semibold text-[#8C7117] bg-[#FDFBF5] border border-[#D4AF37]/30 px-2 py-0.5 rounded-full">
-										پاسخگویی سریع
-									</span>
-								</div>
-								<div className="flex items-center justify-between gap-3">
-									<a
-										href="tel:02191098183"
-										className="text-lg sm:text-xl font-extrabold text-primary hover:text-secondary transition-colors dir-ltr tracking-wider"
-									>
-										021-91098183
-									</a>
-									<a
-										href="tel:02191098183"
-										className="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-xl bg-primary text-white hover:bg-primary/90 transition-all shadow-xs"
-									>
-										<span>تماس مستقیم</span>
-									</a>
-								</div>
-							</div>
-
-							{/* Secondary Active Lines */}
-							<div className="space-y-2 pt-1">
+						<div className="space-y-4 text-sm">
+							<div className="space-y-2.5">
 								<span className="text-xs text-text-muted block font-medium">
-									سایر خطوط مستقیم و پشتیبان (در صورت اشغال بودن خط ویژه):
+									شماره‌های تماس و مشاوره
 								</span>
-								<div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-									<a
-										href="tel:09001271339"
-										className="flex items-center justify-between p-2.5 rounded-xl bg-surface border border-outline-variant/60 hover:border-secondary hover:text-secondary transition-all group"
-									>
-										<span className="flex items-center gap-1.5 text-text-muted group-hover:text-secondary">
-											<Smartphone className="w-3.5 h-3.5 text-secondary" />
-											<span>خط همراه</span>
-										</span>
-										<span className="font-bold text-primary group-hover:text-secondary dir-ltr">
-											0900 1271 339
-										</span>
-									</a>
-									<a
-										href="tel:09001271349"
-										className="flex items-center justify-between p-2.5 rounded-xl bg-surface border border-outline-variant/60 hover:border-secondary hover:text-secondary transition-all group"
-									>
-										<span className="flex items-center gap-1.5 text-text-muted group-hover:text-secondary">
-											<Smartphone className="w-3.5 h-3.5 text-secondary" />
-											<span>خط همراه</span>
-										</span>
-										<span className="font-bold text-primary group-hover:text-secondary dir-ltr">
-											0900 1271 349
-										</span>
-									</a>
-									<a
-										href="tel:09001271346"
-										className="flex items-center justify-between p-2.5 rounded-xl bg-surface border border-outline-variant/60 hover:border-secondary hover:text-secondary transition-all group"
-									>
-										<span className="flex items-center gap-1.5 text-text-muted group-hover:text-secondary">
-											<Smartphone className="w-3.5 h-3.5 text-secondary" />
-											<span>خط همراه</span>
-										</span>
-										<span className="font-bold text-primary group-hover:text-secondary dir-ltr">
-											0900 1271 346
-										</span>
-									</a>
-									<a
-										href="tel:02165543605"
-										className="flex items-center justify-between p-2.5 rounded-xl bg-surface border border-outline-variant/60 hover:border-secondary hover:text-secondary transition-all group"
-									>
-										<span className="flex items-center gap-1.5 text-text-muted group-hover:text-secondary">
-											<Phone className="w-3.5 h-3.5 text-secondary" />
-											<span>تلفن دفتر</span>
-										</span>
-										<span className="font-bold text-primary group-hover:text-secondary dir-ltr">
-											021-65543605
-										</span>
-									</a>
-									<a
-										href="tel:02165542791"
-										className="flex items-center justify-between p-2.5 rounded-xl bg-surface border border-outline-variant/60 hover:border-secondary hover:text-secondary transition-all group sm:col-span-2"
-									>
-										<span className="flex items-center gap-1.5 text-text-muted group-hover:text-secondary">
-											<Phone className="w-3.5 h-3.5 text-secondary" />
-											<span>تلفن دفتر</span>
-										</span>
-										<span className="font-bold text-primary group-hover:text-secondary dir-ltr">
-											021-65542791
-										</span>
-									</a>
+								<div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+									{CONTACT_PHONES.map((item) => (
+										<a
+											key={item.href}
+											href={item.href}
+											className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-surface border border-outline-variant/60 hover:border-secondary hover:text-secondary transition-all group"
+										>
+											<span className="flex items-center gap-1.5 text-text-muted group-hover:text-secondary shrink-0">
+												{item.type === 'mobile' ? (
+													<Smartphone className="w-3.5 h-3.5 text-secondary" />
+												) : (
+													<Phone className="w-3.5 h-3.5 text-secondary" />
+												)}
+												<span>{item.type === 'mobile' ? 'خط همراه' : 'تلفن ثابت'}</span>
+											</span>
+											<span
+												dir="ltr"
+												className="font-bold text-primary group-hover:text-secondary tabular-nums tracking-tight"
+											>
+												{item.display}
+											</span>
+										</a>
+									))}
 								</div>
 							</div>
 
@@ -241,13 +184,10 @@ export default function ContactPage() {
 
 					{/* Official Social Media Channels Card */}
 					<div className="glass-crystal rounded-3xl p-5 sm:p-6 space-y-4">
-						<div className="flex items-center justify-between">
-							<h3 className="text-base font-bold text-primary flex items-center gap-2">
-								<Share2 className="w-4 h-4 text-secondary" />
-								<span>شبکه‌ها و پیام‌رسان‌های رسمی</span>
-							</h3>
-							<span className="text-[11px] text-text-muted">ارتباط آنلاین</span>
-						</div>
+						<h3 className="text-base font-bold text-primary flex items-center gap-2">
+							<Share2 className="w-4 h-4 text-secondary" />
+							<span>شبکه‌ها و پیام‌رسان‌های رسمی</span>
+						</h3>
 
 						<div className="space-y-2.5">
 							{OFFICIAL_SOCIAL_NETWORKS.map((social) => {
