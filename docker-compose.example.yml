@@ -1,0 +1,177 @@
+name: barsam
+
+networks:
+  barsam-network:
+    driver: bridge
+
+services:
+  # ==========================================================
+  # 1. MongoDB Database (Barsam)
+  # ==========================================================
+  mongo:
+    image: mongo:latest
+    container_name: barsam_mongo
+    restart: always
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=barsam_db_user
+      - MONGO_INITDB_ROOT_PASSWORD=your_mongodb_password
+    volumes:
+      - barsam-mongodb-data:/data/db
+    deploy:
+      resources:
+        limits:
+          cpus: '1.5'
+          memory: 1000M
+    networks:
+      - barsam-network
+
+  # ==========================================================
+  # 2. Redis Cache & Session Store (Barsam)
+  # ==========================================================
+  redis:
+    image: redis:alpine
+    container_name: barsam_redis
+    restart: always
+    command: redis-server --requirepass your_redis_password
+    volumes:
+      - barsam-redis-data:/data
+    deploy:
+      resources:
+        limits:
+          cpus: '0.25'
+          memory: 100M
+    networks:
+      - barsam-network
+
+  # ==========================================================
+  # 3. Barsam API Backend Service
+  # ==========================================================
+  barsam-api:
+    build:
+      context: ./BarsamApi
+      dockerfile: Dockerfile
+    container_name: barsam_api
+    restart: always
+    depends_on:
+      - mongo
+      - redis
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      # Port 4507 mapped to avoid conflict with other apps (Sade 4501-4503, Javan 4504-4506)
+      - "4507:4001"
+    environment:
+      - PORT=4001
+      - NODE_ENV=production
+      - MONGO_URI=mongodb://barsam_db_user:your_mongodb_password@mongo:27017/barsam_db?authSource=admin
+      - REDIS_URI=redis://:your_redis_password@redis:6379
+      - SESSION_SECRET=your_session_secret
+      - SESSION_NAME=barsam_sid
+      - LOG_LEVEL=info
+      # MinIO Configuration
+      - MINIO_ENDPOINT=files.example.com
+      - MINIO_PORT=443
+      - MINIO_USE_SSL=true
+      - MINIO_ACCESS_KEY=your_minio_access_key
+      - MINIO_SECRET_KEY=your_minio_secret_key
+      - MINIO_BUCKET_NAME=barsam
+      - MINIO_PUBLIC_URL=https://files.example.com
+      - MEDIA_MAX_FILE_SIZE_MB=10
+      # SMS Gateway Configuration (sms.ir)
+      - SMS_PROVIDER=SMS_IR
+      - SMS_URL=https://api.sms.ir
+      - SMS_IR_API_KEY=your_sms_ir_api_key
+      - SMS_OTP_TEMPLATE_ID=100000
+      - SMS_OTP_PARAM_NAME=Code
+      # Initial Super Admin Account
+      - ADMIN_DEFAULT_PHONE=+989120000000
+      - ADMIN_DEFAULT_PASSWORD=your_admin_password
+      - ADMIN_DEFAULT_NAME=Super Admin
+      - ADMIN_DEFAULT_EMAIL=admin@example.com
+      # Anti-Spam Rate Limits
+      - APP_DAILY_LIMIT_PER_PHONE=3
+      - APP_DAILY_LIMIT_PER_IP=10
+      - CONTACT_DAILY_LIMIT_PER_IP=5
+    deploy:
+      resources:
+        limits:
+          cpus: '1.5'
+          memory: 900M
+    networks:
+      - barsam-network
+
+  # ==========================================================
+  # 4. Admin Panel Client (Console)
+  # ==========================================================
+  admin-panel-client:
+    build:
+      context: ./AdminPanelClient
+      dockerfile: Dockerfile
+      args:
+        - INTERNAL_BACKEND_URL=http://barsam-api:4001/api/v1
+        - NEXT_PUBLIC_APP_URL=https://adm.example.com
+        - NEXT_PUBLIC_APP_NAME=سامانه مدیریت برسام بازرگان
+        - SESSION_COOKIE_NAME=barsam_sid
+        - IS_ADMIN=true
+    container_name: barsam_admin_panel_client
+    restart: always
+    depends_on:
+      - barsam-api
+    ports:
+      # Port 4508 mapped to host (reverse-proxied via Nginx)
+      - "4508:3001"
+    environment:
+      - PORT=3001
+      - NODE_ENV=production
+      - INTERNAL_BACKEND_URL=http://barsam-api:4001/api/v1
+      - NEXT_PUBLIC_APP_URL=https://adm.example.com
+      - NEXT_PUBLIC_APP_NAME=سامانه مدیریت برسام بازرگان
+      - SESSION_COOKIE_NAME=barsam_sid
+      - IS_ADMIN=true
+    deploy:
+      resources:
+        limits:
+          cpus: '0.75'
+          memory: 600M
+    networks:
+      - barsam-network
+
+  # ==========================================================
+  # 5. Barsam Client (Storefront & Portal)
+  # ==========================================================
+  barsam-client:
+    build:
+      context: ./BarsamClient
+      dockerfile: Dockerfile
+      args:
+        - INTERNAL_BACKEND_URL=http://barsam-api:4001/api/v1
+        - NEXT_PUBLIC_APP_URL=https://example.com
+        - NEXT_PUBLIC_APP_NAME=شرکت برسام بازرگان ایرانیان
+        - SESSION_COOKIE_NAME=barsam_session
+        - IS_ADMIN=false
+    container_name: barsam_client
+    restart: always
+    depends_on:
+      - barsam-api
+    ports:
+      # Port 4509 mapped to host (reverse-proxied via Nginx)
+      - "4509:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - INTERNAL_BACKEND_URL=http://barsam-api:4001/api/v1
+      - NEXT_PUBLIC_APP_URL=https://example.com
+      - NEXT_PUBLIC_APP_NAME=شرکت برسام بازرگان ایرانیان
+      - SESSION_COOKIE_NAME=barsam_session
+      - IS_ADMIN=false
+    deploy:
+      resources:
+        limits:
+          cpus: '0.75'
+          memory: 600M
+    networks:
+      - barsam-network
+
+volumes:
+  barsam-mongodb-data:
+  barsam-redis-data:
