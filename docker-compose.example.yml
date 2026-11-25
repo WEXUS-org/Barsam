@@ -62,6 +62,8 @@ services:
       - SMS_IR_API_KEY=your_sms_ir_api_key
       - SMS_OTP_TEMPLATE_ID=100000
       - SMS_OTP_PARAM_NAME=Code
+      - SMS_APP_CONFIRM_TEMPLATE_ID=100001
+      - SMS_CONTACT_CONFIRM_TEMPLATE_ID=100002
       # Initial Super Admin Account
       - ADMIN_DEFAULT_PHONE=+989120000000
       - ADMIN_DEFAULT_PASSWORD=your_admin_password
@@ -71,6 +73,7 @@ services:
       - APP_DAILY_LIMIT_PER_PHONE=3
       - APP_DAILY_LIMIT_PER_IP=10
       - CONTACT_DAILY_LIMIT_PER_IP=5
+      - CONTACT_DAILY_LIMIT_PER_PHONE=3
     deploy:
       resources:
         limits:
