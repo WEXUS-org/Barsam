@@ -128,15 +128,15 @@ export function HeroSlider({ banners = [] }: HeroSliderProps) {
 					)
 				})}
 
-				{/* Bottom Frosted Gradient Text Overlay (masked backdrop fades smoothly above the heading) */}
-				<div className="absolute bottom-0 inset-x-0 z-20 pt-5 sm:pt-6 pb-8 sm:pb-10 md:pb-12 px-5 sm:px-8 md:px-10 flex flex-col justify-end">
+				{/* Bottom Frosted Gradient Text Overlay (starts fading smoothly from above buttons up to top) */}
+				<div className="absolute bottom-0 inset-x-0 z-20 pt-12 sm:pt-14 pb-8 sm:pb-10 md:pb-12 px-5 sm:px-8 md:px-10 flex flex-col justify-end">
 					<div
 						aria-hidden="true"
-						className="pointer-events-none absolute inset-x-0 bottom-0 -top-16 z-0 frosted-bottom-fade"
+						className="pointer-events-none absolute inset-0 z-0 frosted-bottom-fade"
 					/>
 					<div className="relative z-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 w-full">
 						{/* Main Text & Complementary Subtitle */}
-						<div className="space-y-1.5 sm:space-y-2 max-w-3xl">
+						<div className="space-y-1.5 sm:space-y-2 max-w-3xl [text-shadow:0_1px_12px_rgba(255,255,255,0.85)]">
 							{currentSlide.title ? (
 								<h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-[#0B132B] leading-snug md:leading-snug tracking-tight">
 									{currentSlide.title}
