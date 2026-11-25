@@ -129,7 +129,7 @@ export function HeroSlider({ banners = [] }: HeroSliderProps) {
 				})}
 
 				{/* Bottom Frosted Gradient Text Overlay (starts fading smoothly from above buttons up to top) */}
-				<div className="absolute bottom-0 inset-x-0 z-20 pt-16 sm:pt-20 pb-8 sm:pb-10 md:pb-12 px-5 sm:px-8 md:px-10 flex flex-col justify-end">
+				<div className="absolute bottom-0 inset-x-0 z-20 pt-24 sm:pt-20 pb-8 sm:pb-10 md:pb-12 px-5 sm:px-8 md:px-10 flex flex-col justify-end">
 					<div
 						aria-hidden="true"
 						className="pointer-events-none absolute inset-0 z-0 frosted-bottom-fade"

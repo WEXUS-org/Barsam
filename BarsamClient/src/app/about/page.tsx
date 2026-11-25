@@ -87,7 +87,7 @@ export default function AboutPage() {
 				<div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/35 pointer-events-none" />
 
 				{/* Frosted Glass Gradient Overlay at bottom for text readability */}
-				<div className="absolute bottom-0 inset-x-0 z-20 pt-16 sm:pt-20 pb-6 sm:pb-8 md:pb-10 px-5 sm:px-8 md:px-10 flex flex-col justify-end">
+				<div className="absolute bottom-0 inset-x-0 z-20 pt-24 sm:pt-20 pb-6 sm:pb-8 md:pb-10 px-5 sm:px-8 md:px-10 flex flex-col justify-end">
 					<div
 						aria-hidden="true"
 						className="pointer-events-none absolute inset-0 z-0 frosted-bottom-fade"
