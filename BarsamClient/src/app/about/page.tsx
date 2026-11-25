@@ -87,8 +87,12 @@ export default function AboutPage() {
 				<div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/35 pointer-events-none" />
 
 				{/* Frosted Glass Gradient Overlay at bottom for text readability */}
-				<div className="absolute bottom-0 inset-x-0 z-20 pt-8 sm:pt-10 pb-6 sm:pb-8 md:pb-10 px-5 sm:px-8 md:px-10 bg-gradient-to-t from-white/95 via-white/85 to-transparent backdrop-blur-[6px] flex flex-col justify-end">
-					<div className="space-y-1.5 sm:space-y-2 max-w-3xl">
+				<div className="absolute bottom-0 inset-x-0 z-20 pt-5 sm:pt-6 pb-6 sm:pb-8 md:pb-10 px-5 sm:px-8 md:px-10 flex flex-col justify-end">
+					<div
+						aria-hidden="true"
+						className="pointer-events-none absolute inset-x-0 bottom-0 -top-16 z-0 frosted-bottom-fade"
+					/>
+					<div className="relative z-10 space-y-1.5 sm:space-y-2 max-w-3xl">
 						<h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-[#0B132B] leading-snug tracking-tight">
 							درباره شرکت برسام بازرگان ایرانیان
 						</h1>
