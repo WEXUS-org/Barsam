@@ -194,7 +194,7 @@ test('Patch 5: updateUserStatusValidator validates id and status properly', asyn
 	// 1. Login as Super Admin
 	const loginRes = await request('POST', '/api/v1/auth/login/password', {
 		phone: process.env.ADMIN_DEFAULT_PHONE || '+989120000000',
-		password: process.env.ADMIN_DEFAULT_PASSWORD || 'AdminPass@2026!',
+		password: process.env.ADMIN_DEFAULT_PASSWORD || 'ChangeMe123!',
 	})
 	assert.equal(loginRes.statusCode, 200)
 
@@ -259,7 +259,7 @@ test('Patch 3: resetAdminPassword executes updateOne with runValidators: true an
 	const adminPhone = '+989129990011'
 	await UserModel.deleteOne({ phone: adminPhone })
 
-	const initialHash = await bcrypt.hash('OldAdminPass@2026!', 10)
+	const initialHash = await bcrypt.hash('OldChangeMe123!', 10)
 	const adminUser = await UserModel.create({
 		phone: adminPhone,
 		name: 'Patch Admin',
@@ -282,7 +282,7 @@ test('Patch 3: resetAdminPassword executes updateOne with runValidators: true an
 		300,
 	)
 
-	const newPassword = 'NewAdminPass@2026!'
+	const newPassword = 'NewChangeMe123!'
 	const result = await adminService.resetAdminPassword({
 		preAuthToken,
 		password: newPassword,

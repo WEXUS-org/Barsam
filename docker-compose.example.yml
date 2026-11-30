@@ -42,7 +42,7 @@ services:
     environment:
       - PORT=4001
       - NODE_ENV=production
-      - MONGO_URI=mongodb://your_username:your_password@host.docker.internal:27018/barsam_db?authSource=admin
+      - MONGO_URI=mongodb://your_username:your_password@host.docker.internal:27017/barsam_db?authSource=admin
       - REDIS_URI=redis://:your_redis_password@redis:6379
       - SESSION_SECRET=your_session_secret
       - SESSION_NAME=barsam_sid
@@ -100,8 +100,8 @@ services:
     depends_on:
       - barsam-api
     ports:
-      # Port 4508 mapped to host (reverse-proxied via Nginx)
-      - "4508:3001"
+      # Port 3001 mapped to host (reverse-proxied via Nginx)
+      - "3001:3001"
     environment:
       - PORT=3001
       - NODE_ENV=production
@@ -136,8 +136,8 @@ services:
     depends_on:
       - barsam-api
     ports:
-      # Port 4509 mapped to host (reverse-proxied via Nginx)
-      - "4509:3000"
+      # Port 3000 mapped to host (reverse-proxied via Nginx)
+      - "3000:3000"
     environment:
       - PORT=3000
       - NODE_ENV=production

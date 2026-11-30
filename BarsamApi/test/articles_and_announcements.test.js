@@ -79,7 +79,7 @@ test.before(async () => {
 
 	const loginRes = await request('POST', '/api/v1/auth/login/password', {
 		phone: process.env.ADMIN_DEFAULT_PHONE || '+989120000000',
-		password: process.env.ADMIN_DEFAULT_PASSWORD || 'AdminPass@2026!',
+		password: process.env.ADMIN_DEFAULT_PASSWORD || 'ChangeMe123!',
 	})
 	assert.equal(loginRes.statusCode, 200)
 	const setCookie = loginRes.headers['set-cookie']

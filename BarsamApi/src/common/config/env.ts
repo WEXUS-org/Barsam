@@ -7,6 +7,8 @@ const REQUIRED_ENV_VARS = [
 	'MONGO_URI',
 	'REDIS_URI',
 	'SESSION_SECRET',
+	'MINIO_ACCESS_KEY',
+	'MINIO_SECRET_KEY',
 	'SMS_PROVIDER',
 	'SMS_OTP_TEMPLATE_ID',
 	'SMS_OTP_PARAM_NAME',
@@ -94,8 +96,8 @@ const validateEnv = (): AppEnv => {
 		MINIO_ENDPOINT: process.env.MINIO_ENDPOINT?.trim() || 'localhost',
 		MINIO_PORT: minioPort,
 		MINIO_USE_SSL: process.env.MINIO_USE_SSL === 'true',
-		MINIO_ACCESS_KEY: process.env.MINIO_ACCESS_KEY?.trim() || 'minioadmin',
-		MINIO_SECRET_KEY: process.env.MINIO_SECRET_KEY?.trim() || 'minioadmin',
+		MINIO_ACCESS_KEY: process.env.MINIO_ACCESS_KEY!.trim(),
+		MINIO_SECRET_KEY: process.env.MINIO_SECRET_KEY!.trim(),
 		MINIO_BUCKET_NAME: minioBucket,
 		MINIO_PUBLIC_URL: (
 			process.env.MINIO_PUBLIC_URL?.trim() || defaultMinioPublicUrl
