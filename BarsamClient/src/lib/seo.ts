@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 
 interface MetadataOptions {
 	title?: string
+	absoluteTitle?: string
 	description?: string
 	image?: string
 	canonicalUrl?: string
@@ -20,26 +21,32 @@ const DEFAULT_DESCRIPTION =
  */
 export function constructMetadata({
 	title,
+	absoluteTitle,
 	description = DEFAULT_DESCRIPTION,
 	image = '/og-image.png',
 	canonicalUrl,
 	keywords = [],
 	noIndex = process.env.IS_ADMIN === 'true',
 }: MetadataOptions = {}): Metadata {
-	const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
-	const formattedTitle = title ? `${title} | ${DEFAULT_BRAND_NAME}` : DEFAULT_BRAND_NAME
+	const appUrl = (process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000').replace(/\/+$/, '')
+	const formattedTitle =
+		absoluteTitle || (title ? `${title} | ${DEFAULT_BRAND_NAME}` : DEFAULT_BRAND_NAME)
 
 	return {
-		title: {
-			default: formattedTitle,
-			template: `%s | ${DEFAULT_BRAND_NAME}`,
-		},
+		title: absoluteTitle
+			? { absolute: absoluteTitle }
+			: {
+					default: formattedTitle,
+					template: `%s | ${DEFAULT_BRAND_NAME}`,
+				},
 		description,
 		keywords: [
+			'برسام بازرگان',
+			'برسام بازرگان ایرانیان',
+			'شرکت برسام بازرگان ایرانیان',
 			'لیزینگ خودرو',
 			'تسهیلات مالی',
 			'سرمایه در گردش',
-			'برسام بازرگان ایرانیان',
 			'ثبت درخواست تسهیلات',
 			'خرید اقساطی خودرو',
 			DEFAULT_BRAND_NAME,

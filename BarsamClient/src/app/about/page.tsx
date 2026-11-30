@@ -4,7 +4,7 @@ import { JsonLd } from '@/components/common/JsonLd'
 import { ShieldCheck, Target, Award, MapPin, Navigation } from 'lucide-react'
 
 export const metadata = constructMetadata({
-	title: 'درباره ما | شرکت برسام بازرگان ایرانیان',
+	title: 'درباره ما',
 	description:
 		'آشنایی با تاریخچه، ماموریت و استانداردهای اعتبارسنجی و واسپاری شرکت برسام بازرگان ایرانیان در حوزه تسهیلات خودرو و تامین مالی خرد و کلان.',
 	canonicalUrl: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/about`,

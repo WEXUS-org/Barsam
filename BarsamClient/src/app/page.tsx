@@ -6,13 +6,14 @@ import { PlanCard } from '@/components/modules/plans/PlanCard'
 import { AnnouncementCard } from '@/components/modules/announcements/AnnouncementCard'
 import { ArticleCard } from '@/components/modules/articles/ArticleCard'
 import { HeroSlider } from '@/components/modules/home/HeroSlider'
+import { OFFICIAL_SOCIAL_NETWORKS } from '@/components/common/SocialIcons'
 import { IBanner } from '@/types/api'
 import { ShieldCheck, Zap, Headphones, ArrowLeft } from 'lucide-react'
 
 export const metadata = constructMetadata({
-	title: 'دریافت تسهیلات مالی و لیزینگ خودرو، شفاف و بدون پیچیدگی',
+	absoluteTitle: 'شرکت برسام بازرگان ایرانیان | تسهیلات مالی و لیزینگ خودرو',
 	description:
-		'معرفی شفاف طرح‌های تسهیلاتی و لیزینگ انواع خودرو صفر و کارکرده، ثبت آنلاین درخواست و پیگیری مستقیم پرونده توسط کارشناسان برسام.',
+		'شرکت برسام بازرگان ایرانیان؛ ارائه دهنده تسهیلات مالی و لیزینگ انواع خودرو صفر و کارکرده، ثبت آنلاین درخواست و پیگیری مستقیم پرونده توسط کارشناسان برسام.',
 })
 
 export default async function HomePage() {
@@ -32,15 +33,26 @@ export default async function HomePage() {
 		? announcementsData
 		: (announcementsData as any)?.announcements || []
 
-	const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
+	const appUrl = (process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000').replace(/\/+$/, '')
 
 	const schemaData = [
 		{
 			'@context': 'https://schema.org',
 			'@type': 'Organization',
-			name: 'برسام بازرگان ایرانیان',
+			name: 'شرکت برسام بازرگان ایرانیان',
+			alternateName: ['برسام بازرگان', 'برسام بازرگان ایرانیان', 'برسام'],
+			description:
+				'ارائه دهنده خدمات تسهیلات مالی و لیزینگ انواع خودروهای سواری، کار و تجاری با شفافیت کامل و فرآیند آنلاین.',
 			url: appUrl,
 			logo: `${appUrl}/logo.jpg`,
+			sameAs: OFFICIAL_SOCIAL_NETWORKS.map((social) => social.url),
+			address: {
+				'@type': 'PostalAddress',
+				streetAddress: 'فاز ۲، بلوار ولایت، خیابان گل میخک، پلاک ۱',
+				addressLocality: 'اندیشه',
+				addressRegion: 'تهران',
+				addressCountry: 'IR',
+			},
 			contactPoint: {
 				'@type': 'ContactPoint',
 				telephone: '+98-21-91098183',
@@ -52,8 +64,8 @@ export default async function HomePage() {
 		{
 			'@context': 'https://schema.org',
 			'@type': 'WebSite',
-			name: 'برسام بازرگان ایرانیان',
-			alternateName: 'برسام',
+			name: 'شرکت برسام بازرگان ایرانیان',
+			alternateName: ['برسام بازرگان', 'برسام'],
 			url: appUrl,
 		},
 	]
